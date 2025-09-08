@@ -2,7 +2,7 @@
 // import 'dart:io';
 // import 'dart:typed_data';
 
-// import 'package:camera/camera.dart';
+import 'package:camera/camera.dart';
 // import 'package:flutter/material.dart';
 // import 'package:qrpay/backend/utils/custom_loading_api.dart';
 // // import 'package:flutter_liveness_detection/flutter_liveness_detection.dart';
@@ -925,7 +925,7 @@ import 'package:qrpay/backend/local_storage/local_storage.dart';
 
 import 'dart:convert';
 
-import 'package:camera/camera.dart';
+// import 'package:camera/camera.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_liveness_detection/flutter_liveness_detection.dart';
