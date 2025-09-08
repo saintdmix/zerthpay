@@ -50,6 +50,7 @@ class WithdrawScreen extends StatelessWidget {
           isLoading: controller.isInsertLoading.obs,
           buttonText: Strings.withdraw,
           onTap: () {
+            
             try {
               debugPrint('Withdraw button tapped');
               debugPrint('Amount: ${controller.amountTextController.text}');

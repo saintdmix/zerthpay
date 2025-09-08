@@ -3,7 +3,6 @@ import 'package:get/get.dart';
 import 'package:qrpay/utils/custom_color.dart';
 import 'package:qrpay/widgets/text_labels/title_heading3_widget.dart';
 import 'package:qrpay/widgets/text_labels/title_heading4_widget.dart';
-
 import '../../language/english.dart';
 import '../../language/language_controller.dart';
 import '../../utils/dimensions.dart';
@@ -83,11 +82,7 @@ class TransactionWidget extends StatelessWidget {
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   TitleHeading3Widget(
-                    text: Get.find<LanguageController>().getTranslation(
-                      snakeCaseToCamelCase(title) == 'transferMoney'
-                          ? Strings.transferMoneyAppL
-                          : snakeCaseToCamelCase(title),
-                    ),
+                    text: _getTransactionTitle(title),
                     fontSize: Dimensions.headingTextSize4,
                     maxLines: 1,
                     textOverflow: TextOverflow.ellipsis,
@@ -168,6 +163,25 @@ class TransactionWidget extends StatelessWidget {
         ),
       ),
     );
+  }
+
+  String _getTransactionTitle(String title) {
+    // Handle crypto transaction types
+    switch (title) {
+      case 'sub_account_top_up':
+        return 'Crypto Top Up';
+      case 'sub_account_transafer':
+        return 'Crypto Transfer';
+      case 'sub_account_withdraw':
+        return 'Crypto Withdraw';
+      default:
+        // Handle regular transactions
+        return Get.find<LanguageController>().getTranslation(
+          snakeCaseToCamelCase(title) == 'transferMoney'
+              ? Strings.transferMoneyAppL
+              : snakeCaseToCamelCase(title),
+        );
+    }
   }
 
   String snakeCaseToCamelCase(String input) {

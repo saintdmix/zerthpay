@@ -585,8 +585,8 @@ class UpdateKycController extends GetxController {
   }
 
   final _isUpdateLoading = false.obs;
-
-  bool get isUpdateLoading => _isUpdateLoading.value;
+  RxBool get isUpdateLoading => _isUpdateLoading;
+  bool get isUpdateLoadingValue => _isUpdateLoading.value;
 
   late CommonSuccessModel _kycUpdateModel;
 

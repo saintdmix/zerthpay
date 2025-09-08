@@ -2,7 +2,7 @@
 // import 'dart:io';
 // import 'dart:typed_data';
 
-// import 'package:camera/camera.dart';
+import 'package:camera/camera.dart';
 // import 'package:flutter/material.dart';
 // import 'package:qrpay/backend/utils/custom_loading_api.dart';
 // // import 'package:flutter_liveness_detection/flutter_liveness_detection.dart';
@@ -925,11 +925,11 @@ import 'package:qrpay/backend/local_storage/local_storage.dart';
 
 import 'dart:convert';
 
-import 'package:camera/camera.dart';
+// import 'package:camera/camera.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_liveness_detection/flutter_liveness_detection.dart';
 import 'package:get/get.dart';
-// import 'package:camera/camera.dart';
 import 'package:http/http.dart' as http;
 import 'package:qrpay/backend/services/api_endpoint.dart';
 import 'package:qrpay/controller/profile/update_profile_controller.dart';
@@ -969,20 +969,25 @@ class _UpdateKycScreennState extends State<UpdateKycScreenn> {
   // RxString idCaptureStep = "front".obs; // front, back, complete
   // List<String> capturedImages = [];
   
-  // Date of birth controller
+  // Form controllers
   final TextEditingController dateOfBirthController = TextEditingController();
   final TextEditingController bvnController = TextEditingController();
+  final TextEditingController ninController = TextEditingController();
   
   // Countries list
   List<Map<String, dynamic>> countries = [];
   String selectedCountryIso3 = '';
+  
+  // KYC fields from API
+  RxBool isLoadingKycFields = false.obs;
+  Map<String, dynamic> kycFieldsData = {};
 
   @override
   void initState() {
     Future.delayed(const Duration(seconds: 2),
         () => Get.bottomSheet(_KYCTypeSheet(context)));
     _initializeTTS();
-
+    _loadKycFields();
     super.initState();
   }
 
@@ -995,10 +1000,9 @@ class _UpdateKycScreennState extends State<UpdateKycScreenn> {
 
   @override
   void dispose() {
-    // cameraController?.dispose();
-    // controller.idNumberController.text = "";
     dateOfBirthController.dispose();
-    // bvnController.dispose();
+    bvnController.dispose();
+    ninController.dispose();
     super.dispose();
   }
 
@@ -1117,7 +1121,7 @@ class _UpdateKycScreennState extends State<UpdateKycScreenn> {
           ),
           const SizedBox(height: 10),
           Text(
-            'Please provide your personal details to continue.',
+            'Please provide your personal details to continue. You must provide either your BVN or NIN along with your date of birth.',
             style: TextStyle(
               fontSize: 14,
               color: Colors.grey.shade600,
@@ -1143,27 +1147,123 @@ class _UpdateKycScreennState extends State<UpdateKycScreenn> {
                 ),
                 verticalSpace(Dimensions.heightSize * 0.9),
                 
-                // // NIN Field (Optional) - COMMENTED OUT
-                // PrimaryInputWidget(
-                //   hint: 'Enter your NIN (Optional)',
-                //   label: 'NIN',
-                //   controller: controller.idNumberController,
-                // ),
-                // verticalSpace(Dimensions.heightSize * 0.9),
+                // BVN Field
+                Container(
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(8),
+                    border: Border.all(
+                      color: bvnController.text.isNotEmpty 
+                          ? Colors.green.shade300 
+                          : Colors.grey.shade300,
+                      width: 1,
+                    ),
+                  ),
+                  child: PrimaryInputWidget(
+                    hint: 'Enter your 11-digit BVN',
+                    label: 'BVN (provide either BVN or NIN)',
+                    controller: bvnController,
+                    keyboardType: TextInputType.number,
+                    inputFormatters: [LengthLimitingTextInputFormatter(11)],
+                    onChanged: (value) => setState(() {}),
+                  ),
+                ),
+                verticalSpace(Dimensions.heightSize * 0.9),
                 
-                // // BVN Field (Optional) - COMMENTED OUT
-                // PrimaryInputWidget(
-                //   hint: 'Enter your BVN (Optional)',
-                //   label: 'BVN',
-                //   controller: bvnController,
-                // ),
+                // OR divider
+                Row(
+                  children: [
+                    Expanded(child: Divider(color: Colors.grey.shade400)),
+                    Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 16),
+                      child: Text(
+                        'OR',
+                        style: TextStyle(
+                          color: Colors.grey.shade600,
+                          fontWeight: FontWeight.w500,
+                        ),
+                      ),
+                    ),
+                    Expanded(child: Divider(color: Colors.grey.shade400)),
+                  ],
+                ),
+                verticalSpace(Dimensions.heightSize * 0.9),
+                
+                // NIN Field
+                Container(
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(8),
+                    border: Border.all(
+                      color: ninController.text.isNotEmpty 
+                          ? Colors.green.shade300 
+                          : Colors.grey.shade300,
+                      width: 1,
+                    ),
+                  ),
+                  child: PrimaryInputWidget(
+                    hint: 'Enter your 11-digit NIN',
+                    label: 'NIN (provide either BVN or NIN)',
+                    controller: ninController,
+                    keyboardType: TextInputType.number,
+                    inputFormatters: [LengthLimitingTextInputFormatter(11)],
+                    onChanged: (value) => setState(() {}),
+                  ),
+                ),
+                
+                verticalSpace(Dimensions.heightSize * 0.5),
+                
+                // Status indicator
+                Container(
+                  padding: const EdgeInsets.all(12),
+                  decoration: BoxDecoration(
+                    color: (bvnController.text.isNotEmpty || ninController.text.isNotEmpty)
+                        ? Colors.green.shade50
+                        : Colors.orange.shade50,
+                    borderRadius: BorderRadius.circular(8),
+                    border: Border.all(
+                      color: (bvnController.text.isNotEmpty || ninController.text.isNotEmpty)
+                          ? Colors.green.shade200
+                          : Colors.orange.shade200,
+                    ),
+                  ),
+                  child: Row(
+                    children: [
+                      Icon(
+                        (bvnController.text.isNotEmpty || ninController.text.isNotEmpty)
+                            ? Icons.check_circle
+                            : Icons.info,
+                        color: (bvnController.text.isNotEmpty || ninController.text.isNotEmpty)
+                            ? Colors.green.shade600
+                            : Colors.orange.shade600,
+                        size: 20,
+                      ),
+                      const SizedBox(width: 8),
+                      Expanded(
+                        child: Text(
+                          (bvnController.text.isNotEmpty || ninController.text.isNotEmpty)
+                              ? 'ID verification details provided ✓'
+                              : 'Please provide either your BVN or NIN to continue',
+                          style: TextStyle(
+                            fontSize: 12,
+                            color: (bvnController.text.isNotEmpty || ninController.text.isNotEmpty)
+                                ? Colors.green.shade700
+                                : Colors.orange.shade700,
+                            fontWeight: FontWeight.w500,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
               ],
             ),
           ),
-          _buildNavigationButton(
-            'Continue to Face Verification',
-            () => _goToFaceVerification(),
-          ),
+          Obx(() => controller.isUpdateLoading.value
+              ? const CustomLoadingAPI()
+              : _buildNavigationButton(
+                  'Continue to Face Verification',
+                  () => _submitKycAndProceed(),
+                )),
+          verticalSpace(Dimensions.heightSize),
         ],
       ),
     );
@@ -1882,17 +1982,181 @@ class _UpdateKycScreennState extends State<UpdateKycScreenn> {
     );
   }
 
-  void _goToFaceVerification() {
+  Future<void> _loadKycFields() async {
+    try {
+      isLoadingKycFields.value = true;
+      final response = await http.get(
+        Uri.parse('${ApiEndpoint.baseUrl}/user/kyc'),
+        headers: {
+          'Authorization': 'Bearer ${LocalStorages.getToken()}',
+          'Content-Type': 'application/json',
+        },
+      );
+      
+      if (response.statusCode == 200) {
+        kycFieldsData = jsonDecode(response.body);
+        print('KYC Fields loaded: $kycFieldsData');
+      }
+    } catch (e) {
+      print('Error loading KYC fields: $e');
+    } finally {
+      isLoadingKycFields.value = false;
+    }
+  }
+  
+  Future<void> _submitKycAndProceed() async {
+    // Validation
     if (dateOfBirthController.text.isEmpty) {
-      Get.snackbar('Error', 'Please select your date of birth');
+      Get.snackbar(
+        'Validation Error',
+        'Please select your date of birth',
+        backgroundColor: Colors.orange.shade100,
+        colorText: Colors.orange.shade800,
+      );
       return;
     }
     
-    currentStep.value = 1;
-    pageController.nextPage(
-      duration: const Duration(milliseconds: 300),
-      curve: Curves.easeInOut,
-    );
+    // Check if at least one ID field is provided
+    if (bvnController.text.isEmpty && ninController.text.isEmpty) {
+      Get.snackbar(
+        'Validation Error',
+        'Please provide either your BVN or NIN',
+        backgroundColor: Colors.orange.shade100,
+        colorText: Colors.orange.shade800,
+      );
+      return;
+    }
+    
+    // Validate BVN format if provided
+    if (bvnController.text.isNotEmpty && bvnController.text.length != 11) {
+      Get.snackbar(
+        'Validation Error',
+        'BVN must be exactly 11 digits',
+        backgroundColor: Colors.orange.shade100,
+        colorText: Colors.orange.shade800,
+      );
+      return;
+    }
+    
+    // Validate NIN format if provided
+    if (ninController.text.isNotEmpty && ninController.text.length != 11) {
+      Get.snackbar(
+        'Validation Error',
+        'NIN must be exactly 11 digits',
+        backgroundColor: Colors.orange.shade100,
+        colorText: Colors.orange.shade800,
+      );
+      return;
+    }
+    
+    try {
+      controller.isUpdateLoading.value = true;
+      
+      // Prepare the request body
+      Map<String, String> requestBody = {
+        'date_of_birth': dateOfBirthController.text,
+      };
+      
+      // Add BVN if provided
+      if (bvnController.text.isNotEmpty) {
+        requestBody['bvn'] = bvnController.text.trim();
+      }
+      
+      // Add NIN if provided
+      if (ninController.text.isNotEmpty) {
+        requestBody['nin'] = ninController.text.trim();
+      }
+      
+      print('Submitting KYC data: $requestBody');
+      
+      // Submit KYC data
+      final response = await http.post(
+        Uri.parse('${ApiEndpoint.baseUrl}/user/kyc/submit'),
+        headers: {
+          'Authorization': 'Bearer ${LocalStorages.getToken()}',
+          'Content-Type': 'application/json',
+        },
+        body: jsonEncode(requestBody),
+      );
+      
+      print('KYC Submit Response Status: ${response.statusCode}');
+      print('KYC Submit Response Body: ${response.body}');
+      
+      if (response.statusCode == 200) {
+        final responseData = jsonDecode(response.body);
+        
+        // Check if submission was successful
+        if (responseData['status'] == true || responseData['success'] == true || 
+            (responseData['message'] != null && responseData['message']['success'] != null)) {
+          Get.snackbar(
+            'Success',
+            'Personal information submitted successfully',
+            backgroundColor: Colors.green.shade100,
+            colorText: Colors.green.shade800,
+            duration: const Duration(seconds: 2),
+          );
+          
+          // Small delay to show success message
+          await Future.delayed(const Duration(milliseconds: 500));
+          
+          // Proceed to face verification
+          currentStep.value = 1;
+          pageController.nextPage(
+            duration: const Duration(milliseconds: 300),
+            curve: Curves.easeInOut,
+          );
+        } else {
+          // Handle API error response
+          String errorMessage = 'Failed to submit personal information';
+          if (responseData['message'] != null) {
+            if (responseData['message'] is String) {
+              errorMessage = responseData['message'];
+            } else if (responseData['message']['error'] != null) {
+              errorMessage = responseData['message']['error'][0] ?? errorMessage;
+            }
+          }
+          
+          Get.snackbar(
+            'Error',
+            errorMessage,
+            backgroundColor: Colors.red.shade100,
+            colorText: Colors.red.shade800,
+          );
+        }
+      } else {
+        // Handle HTTP error
+        String errorMessage = 'Failed to submit personal information';
+        try {
+          final errorData = jsonDecode(response.body);
+          if (errorData['message'] != null) {
+            if (errorData['message'] is String) {
+              errorMessage = errorData['message'];
+            } else if (errorData['message']['error'] != null) {
+              errorMessage = errorData['message']['error'][0] ?? errorMessage;
+            }
+          }
+        } catch (e) {
+          print('Error parsing error response: $e');
+        }
+        
+        Get.snackbar(
+          'Error',
+          errorMessage,
+          backgroundColor: Colors.red.shade100,
+          colorText: Colors.red.shade800,
+        );
+      }
+    } catch (e) {
+      print('Error submitting KYC: $e');
+      Get.snackbar(
+        'Error',
+        'Network error. Please check your connection and try again.',
+        backgroundColor: Colors.red.shade100,
+        colorText: Colors.red.shade800,
+      );
+    } finally {
+      controller.isUpdateLoading.value = false;
+    }
   }
   
   Future<void> _selectDateOfBirth() async {

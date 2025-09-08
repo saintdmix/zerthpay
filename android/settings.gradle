@@ -18,16 +18,11 @@ pluginManagement {
 }
 
 plugins {
-
     id "dev.flutter.flutter-plugin-loader" version "1.0.0"
-    id "com.android.application" version '8.9.3' apply false  //7.3.0
-    // START: FlutterFire Configuration
-    id "com.google.gms.google-services" version "4.4.3" apply false
-    // id "com.google.gms:google-services" version "4.3.14" apply false
-    // END: FlutterFire Configuration  1/7.10
-    id "org.jetbrains.kotlin.android" version "2.0.20" apply false
+    id "com.android.application" version "7.4.2" apply false
+    id "com.google.gms.google-services" version "4.4.0" apply false
+    id "org.jetbrains.kotlin.android" version "1.8.22" apply false
 }
-
 
 def flutterProjectRoot = rootProject.projectDir.parentFile.toPath()
 def plugins = new Properties()
@@ -41,6 +36,5 @@ plugins.each { name, path ->
     include ":$name"
     project(":$name").projectDir = pluginDirectory
 }
-
 
 include ":app"

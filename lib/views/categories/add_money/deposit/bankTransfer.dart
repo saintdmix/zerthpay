@@ -85,10 +85,9 @@ class _BankTransferScreenState extends State<BankTransferScreen> {
           }
           
           if (provider.accountDetails != null) {
-            final successfulAccount = provider.accountDetails!['wallet']['data']
-                ['successfulVirtualAccounts'][0];
-            final accountNumber = successfulAccount['virtualAccountNumber'];
-            final accountName = successfulAccount['virtualAccountName'];
+            final wallet = provider.accountDetails!['wallet'];
+            final accountNumber = wallet['virtual_account_number'];
+            final accountName = wallet['virtual_account_name'];
             
             return BankTransferDetails(
               accountNumber: accountNumber,

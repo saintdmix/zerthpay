@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:qrpay/userProviders/virtualAccProv.dart';
+import 'package:qrpay/views/advKYC/multiKycstep.dart';
 import 'package:qrpay/views/profile/update_kyc_screen.dart';
 
 import '../../../utils/custom_color.dart';
@@ -571,7 +572,7 @@ Widget _buildOtpAndDobWidget(
           ElevatedButton(
             onPressed: () {
               Navigator.push(context,
-                  MaterialPageRoute(builder: (context) => UpdateKycScreen()));
+                  MaterialPageRoute(builder: (context) => UpdateKycScreenn()));
             },
             style: ElevatedButton.styleFrom(
               backgroundColor: CustomColor.primaryDarkColor,
