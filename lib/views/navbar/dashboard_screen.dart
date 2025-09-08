@@ -389,7 +389,7 @@ class DashboardScreen extends StatelessWidget {
                       status: data[index].status ?? '',
                       amount: data[index].requestAmount ?? '',
                       payableAmount: data[index].payable ?? '',
-                      title: data[index].transactionType ?? '',
+                      title: data[index].type ?? data[index].transactionType ?? '',
                       dateText: DateFormat.d()
                           .format(data[index].dateTime ?? DateTime.timestamp()),
                       transaction: data[index].trx ?? '',
