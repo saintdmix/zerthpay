@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:provider/provider.dart';
 import 'package:qrpay/routes/routes.dart';
 import 'package:qrpay/utils/basic_screen_imports.dart';
 import 'package:qrpay/utils/responsive_layout.dart';
@@ -7,6 +8,8 @@ import 'package:qrpay/views/categories/withdraw/withdraw_safehaven_screen.dart';
 import 'package:qrpay/views/categories/withdraw/withdraw_screen.dart';
 import 'package:qrpay/views/fcmb/fcmb_wallet_transfer_screen.dart';
 import 'package:qrpay/views/fcmb/fcmb_to_fcmb_transfer_screen.dart';
+import 'package:qrpay/views/fcmb/accountScreen.dart';
+import 'package:qrpay/userProviders/fcmbProvider.dart';
 import 'package:qrpay/widgets/appbar/appbar_widget.dart';
 
 class TransferOptionsScreen extends StatefulWidget {
@@ -65,7 +68,7 @@ class _TransferOptionsScreenState extends State<TransferOptionsScreen> {
                 style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
               ),
               SizedBox(height: 8),
-              Text('Send money instantly to other Zerth Pay users using their phone number or username.'),
+              Text('Send money instantly to other ZerthPay users using their phone number or username.'),
               SizedBox(height: 16),
               Text(
                 '🏦 ZerthPay to Banks',
@@ -75,14 +78,14 @@ class _TransferOptionsScreenState extends State<TransferOptionsScreen> {
               Text('Send money directly to any Nigerian bank account. Perfect for paying friends, family, or businesses.'),
               SizedBox(height: 16),
               Text(
-                '💳 ZerthPay to FCMB (MFB)',
+                '💳 ZerthPay to FCMB',
                 style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
               ),
               SizedBox(height: 8),
               Text('Transfer between FCMB accounts:'),
               SizedBox(height: 4),
               Text('• My FCMB Wallet: Move funds from ZerthPay to your personal FCMB wallet'),
-              Text('• FCMB to FCMB: Send to other FCMB (MFB) account holders'),
+              Text('• FCMB to FCMB: Send to other FCMB account holders'),
               SizedBox(height: 16),
               Text(
                 '💡 Tips:',
@@ -91,7 +94,7 @@ class _TransferOptionsScreenState extends State<TransferOptionsScreen> {
               SizedBox(height: 8),
               Text('• ZerthPay transfers are instant and free'),
               Text('• Bank transfers are instant during banking hours'),
-              Text('• FCMB (MFB) transfers are always instant'),
+              Text('• FCMB transfers are always instant'),
               Text('• All transfers are secured with your PIN'),
             ],
           ),
@@ -128,8 +131,8 @@ class _TransferOptionsScreenState extends State<TransferOptionsScreen> {
             left: 20,
             right: 20,
             child: _buildTutorialCard(
-              '💳 ZerthPay to FCMB (MFB)',
-              'Transfer to FCMB (MFB) wallets. Move funds to your FCMB (MFB) account or send to other FCMB (MFB) users.',
+              '💳 ZerthPay to FCMB',
+              'Transfer to FCMB wallets. Move funds to your FCMB account or send to other FCMB users.',
               Colors.green,
             ),
           ),
@@ -230,8 +233,8 @@ class _TransferOptionsScreenState extends State<TransferOptionsScreen> {
           _transferOptionCard(
             context: context,
             icon: Icons.send,
-            title: "ZERTH Pay ==>> ZERTH PAY",
-            subtitle: "From ZERTH Pay Wallet to Other\nUsers ZERTH Pay Wallet",
+            title: "ZerthPay to ZerthPay",
+            subtitle: "Send money instantly",
             onTap: () {
               Get.toNamed(Routes.moneyTransferScreen);
             },
@@ -241,25 +244,16 @@ class _TransferOptionsScreenState extends State<TransferOptionsScreen> {
           
           _transferOptionCard(
             context: context,
-            icon: Icons.account_balance_wallet,
-            title: "ZERTH Pay ==>> FCMB MFB",
-            subtitle: "Transfer Money to other FCMB MFB\nBank Accounts",
+            icon: Icons.account_balance,
+            title: "Zerth to Other Banks",
+            subtitle: "Transfer to any bank account",
             onTap: () {
               Get.to(() => const FCMBTransferOptionsScreen());
             },
           ),
           
-          verticalSpace(Dimensions.heightSize * 2),
-          
-          _transferOptionCard(
-            context: context,
-            icon: Icons.account_balance,
-            title: "ZERTH Pay ==>> Other Banks",
-            subtitle: "Make Transfers to other Banks\nin Nigeria",
-            onTap: () {
-              Get.toNamed(Routes.withdrawScreen);
-            },
-          ),
+          // Direct bank transfer option commented out - users must go through FCMB first
+          // This ensures proper transfer flow: ZerthPay -> FCMB -> Other Banks
         ],
       ),
     );
@@ -346,8 +340,68 @@ class _TransferOptionsScreenState extends State<TransferOptionsScreen> {
   }
 }
 
-class FCMBTransferOptionsScreen extends StatelessWidget {
+class FCMBTransferOptionsScreen extends StatefulWidget {
   const FCMBTransferOptionsScreen({super.key});
+
+  @override
+  State<FCMBTransferOptionsScreen> createState() => _FCMBTransferOptionsScreenState();
+}
+
+class _FCMBTransferOptionsScreenState extends State<FCMBTransferOptionsScreen> {
+  @override
+  void initState() {
+    super.initState();
+    // Automatically navigate to FCMB wallet transfer
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      _checkAccountAndNavigate();
+    });
+  }
+
+  void _checkAccountAndNavigate() async {
+    final accountProvider = Provider.of<AccountProvider>(context, listen: false);
+    
+    // Check if user has FCMB wallet account
+    await accountProvider.fetchAccountDetails();
+    
+    if (accountProvider.currentAccount != null) {
+      // User has account, go to transfer screen
+      Get.off(() => const MyFCMBTransferScreen());
+    } else {
+      // User doesn't have account, prompt to create
+      _showCreateAccountDialog();
+    }
+  }
+
+  void _showCreateAccountDialog() {
+    showDialog(
+      context: context,
+      barrierDismissible: false,
+      builder: (BuildContext context) {
+        return AlertDialog(
+          title: const Text("FCMB Wallet Required"),
+          content: const Text(
+            "You need to create an FCMB wallet account before you can transfer money. Would you like to create one now?",
+          ),
+          actions: [
+            TextButton(
+              onPressed: () {
+                Navigator.of(context).pop();
+                Get.back(); // Go back to previous screen
+              },
+              child: const Text("Cancel"),
+            ),
+            ElevatedButton(
+              onPressed: () {
+                Navigator.of(context).pop();
+                Get.off(() => const CreateAccountScreen()); // Navigate to account creation
+              },
+              child: const Text("Create Account"),
+            ),
+          ],
+        );
+      },
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -360,48 +414,8 @@ class FCMBTransferOptionsScreen extends StatelessWidget {
   }
 
   Widget _bodyWidget(BuildContext context) {
-    return SingleChildScrollView(
-      padding: EdgeInsets.all(Dimensions.paddingSize),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          verticalSpace(Dimensions.heightSize * 2),
-          TitleHeading2Widget(
-            text: "FCMB Transfer Options",
-            color: Get.isDarkMode ? Colors.white : Colors.black,
-          ),
-          verticalSpace(Dimensions.heightSize),
-          Text(
-            "Choose your FCMB transfer destination",
-            style: Get.isDarkMode 
-                ? CustomStyle.darkHeading4TextStyle.copyWith()
-                : CustomStyle.lightHeading4TextStyle.copyWith(),
-          ),
-          verticalSpace(Dimensions.heightSize * 3),
-          
-          _transferOptionCard(
-            context: context,
-            icon: Icons.wallet,
-            title: "My FCMB Wallet",
-            subtitle: "Transfer to your wallet",
-            onTap: () {
-              Get.to(() => const FCMBWalletTransferScreen());
-            },
-          ),
-          
-          verticalSpace(Dimensions.heightSize * 2),
-          
-          _transferOptionCard(
-            context: context,
-            icon: Icons.swap_horiz,
-            title: "FCMB to FCMB",
-            subtitle: "Transfer to another FCMB account",
-            onTap: () {
-              Get.to(() => const FCMBToFCMBTransferScreen());
-            },
-          ),
-        ],
-      ),
+    return const Center(
+      child: CircularProgressIndicator(),
     );
   }
 
@@ -493,7 +507,7 @@ class MyFCMBTransferScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return ResponsiveLayout(
       mobileScaffold: Scaffold(
-        appBar: const AppBarWidget(text: "My FCMB Transfer"),
+        appBar: const AppBarWidget(text: "FCMB Wallet Transfer"),
         body: _bodyWidget(context),
       ),
     );
@@ -508,26 +522,39 @@ class MyFCMBTransferScreen extends StatelessWidget {
           Container(
             padding: EdgeInsets.all(Dimensions.paddingSize),
             decoration: BoxDecoration(
-              color: CustomColor.primaryLightColor.withOpacity(0.1),
+              color: Colors.orange.withOpacity(0.1),
               borderRadius: BorderRadius.circular(Dimensions.radius),
               border: Border.all(
-                color: CustomColor.primaryLightColor.withOpacity(0.3),
+                color: Colors.orange.withOpacity(0.3),
               ),
             ),
-            child: Row(
+            child: Column(
               children: [
-                Icon(
-                  Icons.info_outline,
-                  color: CustomColor.primaryLightColor,
-                ),
-                horizontalSpace(Dimensions.widthSize),
-                Expanded(
-                  child: Text(
-                    "You will be redirected to complete the transfer to your FCMB wallet account",
-                    style: TextStyle(
-                      color: CustomColor.primaryLightColor,
-                      fontSize: Dimensions.headingTextSize5,
+                Row(
+                  children: [
+                    Icon(
+                      Icons.info_outline,
+                      color: Colors.orange,
                     ),
+                    horizontalSpace(Dimensions.widthSize),
+                    Expanded(
+                      child: Text(
+                        "Important Transfer Information",
+                        style: TextStyle(
+                          color: Colors.orange,
+                          fontSize: Dimensions.headingTextSize4,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+                verticalSpace(Dimensions.heightSize),
+                Text(
+                  "To transfer money to other Nigerian banks, you must first transfer to your FCMB wallet. From your FCMB wallet, you can then transfer to any Nigerian bank.",
+                  style: TextStyle(
+                    color: Colors.orange.shade700,
+                    fontSize: Dimensions.headingTextSize5,
                   ),
                 ),
               ],
@@ -535,11 +562,9 @@ class MyFCMBTransferScreen extends StatelessWidget {
           ),
           verticalSpace(Dimensions.heightSize * 3),
           PrimaryButton(
-            title: "Continue to Transfer",
+            title: "Continue to FCMB Wallet",
             onPressed: () {
-              Get.to(() =>
-              
-            WithdrawScreen   (autoFill: true));
+              Get.to(() => WithdrawScreen(autoFill: true));
             },
           ),
         ],

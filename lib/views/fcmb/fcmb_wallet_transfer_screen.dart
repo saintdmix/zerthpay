@@ -2,6 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 import 'package:qrpay/userProviders/fcmbProvider.dart';
+import 'package:qrpay/widgets/inputs/pn_nput_wdget.dart';
+import 'package:qrpay/utils/dimensions.dart';
+import 'package:qrpay/utils/size.dart';
+import 'package:qrpay/routes/routes.dart';
+import 'package:qrpay/views/drawer/pn/resetPinProv.dart' as resetPinPage;
+import 'package:get/get.dart';
 
 class FCMBWalletTransferScreen extends StatefulWidget {
   const FCMBWalletTransferScreen({Key? key}) : super(key: key);
@@ -12,6 +18,7 @@ class FCMBWalletTransferScreen extends StatefulWidget {
 
 class _FCMBWalletTransferScreenState extends State<FCMBWalletTransferScreen> {
   final TextEditingController _amountController = TextEditingController();
+  String _enteredPin = '';
   bool _isLoading = false;
 
   @override
@@ -56,7 +63,7 @@ class _FCMBWalletTransferScreenState extends State<FCMBWalletTransferScreen> {
           onPressed: () => Navigator.pop(context),
         ),
         title: Text(
-          'Transfer to FCMB (MFB) Wallet',
+          'Transfer to FCMB Wallet',
           style: TextStyle(
             color: _getTextColor(context),
             fontSize: 18,
@@ -64,15 +71,16 @@ class _FCMBWalletTransferScreenState extends State<FCMBWalletTransferScreen> {
           ),
         ),
       ),
-      body: Padding(
+      body: SingleChildScrollView(
         padding: const EdgeInsets.all(20),
         child: Column(
           children: [
             _buildTransferCard(),
             const SizedBox(height: 24),
             _buildAmountSection(),
-            const Spacer(),
+            const SizedBox(height: 32),
             _buildTransferButton(),
+            const SizedBox(height: 20),
           ],
         ),
       ),
@@ -116,7 +124,7 @@ class _FCMBWalletTransferScreenState extends State<FCMBWalletTransferScreen> {
           ),
           const SizedBox(height: 16),
           const Text(
-            'Transfer to FCMB (MFB) Wallet',
+            'Transfer to FCMB Wallet',
             style: TextStyle(
               color: Colors.white,
               fontSize: 18,
@@ -125,7 +133,7 @@ class _FCMBWalletTransferScreenState extends State<FCMBWalletTransferScreen> {
           ),
           const SizedBox(height: 8),
           Text(
-            'Transfer from ZerthPay to your FCMB (MFB) wallet',
+            'Transfer from ZerthPay to your FCMB wallet',
             textAlign: TextAlign.center,
             style: TextStyle(
               color: Colors.white.withOpacity(0.8),
@@ -291,7 +299,7 @@ class _FCMBWalletTransferScreenState extends State<FCMBWalletTransferScreen> {
       child: Material(
         color: Colors.transparent,
         child: InkWell(
-          onTap: canTransfer && !_isLoading ? _handleTransfer : null,
+          onTap: canTransfer && !_isLoading ? _showPinBottomSheet : null,
           borderRadius: BorderRadius.circular(16),
           child: Container(
             alignment: Alignment.center,
@@ -305,7 +313,132 @@ class _FCMBWalletTransferScreenState extends State<FCMBWalletTransferScreen> {
                     ),
                   )
                 : const Text(
-                    'Transfer to FCMB (MFB) Wallet',
+                    'Transfer to FCMB Wallet',
+                    style: TextStyle(
+                      color: Colors.white,
+                      fontSize: 16,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  void _showPinBottomSheet() {
+    showModalBottomSheet(
+      context: context,
+      builder: (BuildContext context) {
+        return SizedBox(
+          height: 500,
+          child: Padding(
+            padding: EdgeInsets.only(
+              left: Dimensions.marginSizeHorizontal,
+              right: Dimensions.marginSizeVertical,
+            ),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Center(
+                  child: Container(
+                    width: Dimensions.widthSize * 4.5,
+                    height: Dimensions.heightSize * 0.55,
+                    margin: EdgeInsets.only(
+                      top: Dimensions.heightSize,
+                      bottom: Dimensions.heightSize * 1.5,
+                    ),
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(
+                        Dimensions.radius,
+                      ),
+                      color: Colors.grey.shade400,
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 16),
+                const Text(
+                  'Enter your transaction PIN to authorize this transfer',
+                  style: TextStyle(
+                    fontSize: 14, 
+                    fontWeight: FontWeight.w500
+                  ),
+                ),
+                const SizedBox(height: 16),
+                PinInputFieldWidget(
+                  onChanged: (v) {
+                    _enteredPin = v;
+                  },
+                ),
+                const SizedBox(height: 20),
+                InkWell(
+                  onTap: () {
+                    Get.toNamed(Routes.verEmalPinScreen);
+                  },
+                  child: const Text(
+                    "Forgot PIN?, Reset here",
+                    style: TextStyle(
+                      fontSize: 14, 
+                      fontWeight: FontWeight.w500
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 20),
+                InkWell(
+                  onTap: () {
+                    Navigator.of(context).push(
+                      MaterialPageRoute(
+                        builder: (_) => resetPinPage.ResetPinPage()
+                      )
+                    );
+                  },
+                  child: const Text(
+                    "Reset Pin",
+                    style: TextStyle(
+                      fontSize: 14, 
+                      fontWeight: FontWeight.w500
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 40),
+                _buildProceedButton(),
+              ]
+            ),
+          ),
+        );
+      },
+    );
+  }
+
+  Widget _buildProceedButton() {
+    return Container(
+      width: double.infinity,
+      height: 56,
+      decoration: BoxDecoration(
+        gradient: const LinearGradient(
+          colors: [Color(0xFF00D4B4), Color(0xFF007A6B)],
+        ),
+        borderRadius: BorderRadius.circular(16),
+      ),
+      child: Material(
+        color: Colors.transparent,
+        child: InkWell(
+          onTap: _isLoading ? null : _handleTransfer,
+          borderRadius: BorderRadius.circular(16),
+          child: Container(
+            alignment: Alignment.center,
+            child: _isLoading
+                ? const SizedBox(
+                    width: 24,
+                    height: 24,
+                    child: CircularProgressIndicator(
+                      color: Colors.white,
+                      strokeWidth: 2,
+                    ),
+                  )
+                : const Text(
+                    'Complete Transfer',
                     style: TextStyle(
                       color: Colors.white,
                       fontSize: 16,
@@ -321,6 +454,11 @@ class _FCMBWalletTransferScreenState extends State<FCMBWalletTransferScreen> {
   Future<void> _handleTransfer() async {
     if (_amountController.text.isEmpty) return;
 
+    if (_enteredPin.length != 4) {
+      _showErrorDialog('Please enter your 4-digit PIN');
+      return;
+    }
+
     setState(() {
       _isLoading = true;
     });
@@ -330,6 +468,7 @@ class _FCMBWalletTransferScreenState extends State<FCMBWalletTransferScreen> {
         amount: _amountController.text,
       );
 
+      Navigator.pop(context); // Close bottom sheet
       _showSuccessDialog();
     } catch (e) {
       _showErrorDialog('Transfer failed: $e');

@@ -205,7 +205,7 @@ class _FCMBToFCMBTransferScreenState extends State<FCMBToFCMBTransferScreen>
           ),
           const SizedBox(height: 16),
           const Text(
-            'FCMB to FCMB (MFB) Transfer',
+            'FCMB to FCMB Transfer',
             style: TextStyle(
               color: Colors.white,
               fontSize: 18,
@@ -214,7 +214,7 @@ class _FCMBToFCMBTransferScreenState extends State<FCMBToFCMBTransferScreen>
           ),
           const SizedBox(height: 8),
           Text(
-            'Send money to another FCMB (MFB) account',
+            'Send money to another FCMB account',
             textAlign: TextAlign.center,
             style: TextStyle(
               color: Colors.white.withOpacity(0.8),
@@ -246,7 +246,7 @@ class _FCMBToFCMBTransferScreenState extends State<FCMBToFCMBTransferScreen>
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            'FCMB (MFB) Account Number',
+            'FCMB Account Number',
             style: TextStyle(
               color: _getTextColor(context),
               fontSize: 16,

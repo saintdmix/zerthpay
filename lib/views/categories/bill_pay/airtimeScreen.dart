@@ -11,6 +11,8 @@ import 'package:qrpay/widgets/inputs/primary_text_input_widget.dart';
 import 'package:qrpay/widgets/others/congratulation_widget.dart';
 import 'package:qrpay/userProviders/airtimeProvider.dart';
 import 'package:qrpay/widgets/admob/banner_ad_widget.dart';
+import 'package:qrpay/widgets/inputs/pn_nput_wdget.dart';
+import 'package:qrpay/views/drawer/pn/resetPinProv.dart' as resetPinPage;
 
 class NgnAirtimeTopupWidget extends StatefulWidget {
   final TextEditingController phoneNumberController;
@@ -27,6 +29,8 @@ class NgnAirtimeTopupWidget extends StatefulWidget {
 }
 
 class _NgnAirtimeTopupWidgetState extends State<NgnAirtimeTopupWidget> {
+  String _pin = '';
+
   @override
   Widget build(BuildContext context) {
     return Consumer<AirtimeProvider>(
@@ -161,30 +165,9 @@ class _NgnAirtimeTopupWidgetState extends State<NgnAirtimeTopupWidget> {
           ? const CustomLoadingAPI()
           : PrimaryButton(
               title: "Buy Airtime".tr,
-              onPressed: () async {
+              onPressed: () {
                 if (_canPurchase(airtimeProvider)) {
-                  final success = await airtimeProvider.purchaseAirtime(
-                    serviceCategoryId: airtimeProvider.selectedNetwork!,
-                    amount: widget.amountController.text,
-                    phoneNumber: widget.phoneNumberController.text,
-                  );
-
-                  if (success) {
-                    // Show success screen
-                    StatusScreen.show(
-                      context: context,
-                      subTitle: "Airtime Purchase Successful".tr,
-                      onPressed: () {
-                        Get.offAllNamed(Routes.bottomNavBarScreen);
-                        // Get.offAllNamed(Routes.bottomNavBarScreen);
-                      },
-                    );
-                  } else {
-                    // Show error
-                    CustomSnackBar.error(
-                      airtimeProvider.errorMessage ?? 'Purchase failed',
-                    );
-                  }
+                  _showPinBottomSheet(context, airtimeProvider);
                 }
               },
             ),
@@ -197,5 +180,104 @@ class _NgnAirtimeTopupWidgetState extends State<NgnAirtimeTopupWidget> {
         widget.amountController.text.isNotEmpty &&
         double.tryParse(widget.amountController.text) != null &&
         double.parse(widget.amountController.text) > 0;
+  }
+
+  void _showPinBottomSheet(BuildContext context, AirtimeProvider airtimeProvider) {
+    showModalBottomSheet(
+      context: context,
+      isScrollControlled: true,
+      builder: (BuildContext context) {
+        return Padding(
+          padding: EdgeInsets.only(
+            bottom: MediaQuery.of(context).viewInsets.bottom,
+            left: Dimensions.paddingSize,
+            right: Dimensions.paddingSize,
+            top: Dimensions.paddingSize,
+          ),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Center(
+                child: Container(
+                  width: Dimensions.widthSize * 4.5,
+                  height: Dimensions.heightSize * 0.55,
+                  margin: EdgeInsets.only(
+                    top: Dimensions.heightSize,
+                    bottom: Dimensions.heightSize * 1.5,
+                  ),
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(Dimensions.radius),
+                    color: Colors.grey.shade400,
+                  ),
+                ),
+              ),
+              const SizedBox(height: 16),
+              const Text(
+                'Enter your transaction PIN to authorize this purchase',
+                style: TextStyle(fontSize: 14, fontWeight: FontWeight.w500),
+              ),
+              const SizedBox(height: 16),
+              PinInputFieldWidget(
+                onChanged: (v) {
+                  _pin = v;
+                },
+              ),
+              const SizedBox(height: 20),
+              InkWell(
+                onTap: () {
+                  Get.toNamed(Routes.verEmalPinScreen);
+                },
+                child: const Text(
+                  "Forgot PIN?, Reset here",
+                  style: TextStyle(fontSize: 14, fontWeight: FontWeight.w500),
+                ),
+              ),
+              const SizedBox(height: 20),
+              InkWell(
+                onTap: () {
+                  Navigator.of(context).push(
+                    MaterialPageRoute(builder: (_) => resetPinPage.ResetPinPage()),
+                  );
+                },
+                child: const Text(
+                  "Reset Pin",
+                  style: TextStyle(fontSize: 14, fontWeight: FontWeight.w500),
+                ),
+              ),
+              const SizedBox(height: 40),
+              PrimaryButton(
+                title: "Complete Purchase",
+                onPressed: () async {
+                  if (_pin.length == 4) {
+                    Navigator.pop(context);
+                    final success = await airtimeProvider.purchaseAirtime(
+                      serviceCategoryId: airtimeProvider.selectedNetwork!,
+                      amount: widget.amountController.text,
+                      phoneNumber: widget.phoneNumberController.text,
+                    );
+
+                    if (success) {
+                      StatusScreen.show(
+                        context: context,
+                        subTitle: "Airtime Purchase Successful".tr,
+                        onPressed: () {
+                          Get.offAllNamed(Routes.hpNavBarScreen);
+                        },
+                      );
+                    } else {
+                      CustomSnackBar.error(
+                        airtimeProvider.errorMessage ?? 'Purchase failed',
+                      );
+                    }
+                  }
+                },
+              ),
+              const SizedBox(height: 20),
+            ],
+          ),
+        );
+      },
+    );
   }
 }

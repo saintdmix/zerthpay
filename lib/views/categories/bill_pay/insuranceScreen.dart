@@ -14,6 +14,9 @@ import 'package:qrpay/agentlib/widgets/others/congratulation_widget.dart';
 import 'package:qrpay/agentlib/widgets/text_labels/custom_title_heading_widget.dart';
 
 import 'package:qrpay/userProviders/insuranceProvider.dart';
+import 'package:qrpay/widgets/inputs/pn_nput_wdget.dart';
+import 'package:qrpay/routes/routes.dart';
+import 'package:qrpay/views/drawer/pn/resetPinProv.dart' as resetPinPage;
 
 class NgnInsuranceWidget extends StatefulWidget {
   final InsuranceProvider insuranceProvider;
@@ -36,6 +39,7 @@ class _NgnInsuranceWidgetState extends State<NgnInsuranceWidget> {
   final TextEditingController chasisNumberController = TextEditingController();
   final TextEditingController plateNumberController = TextEditingController();
   final TextEditingController yearOfMakeController = TextEditingController();
+  String _pin = '';
 
   String? selectedPackage;
   String? selectedVehicleMake;
@@ -379,8 +383,7 @@ class _NgnInsuranceWidgetState extends State<NgnInsuranceWidget> {
                 ? const Center(child: CustomLoadingAPI())
                 : PrimaryButton(
                     title: "Purchase Insurance",
-                    onPressed:()=> _isFormValid() ?  _purchaseInsurance() : null,
-                    // borderColorName: CustomColor.primaryColor,
+                    onPressed: _isFormValid() ? () => _showPinBottomSheet(context, widget.insuranceProvider) : () {},
                     borderWidth: 1.75,
                   ),
                 
@@ -407,8 +410,7 @@ class _NgnInsuranceWidgetState extends State<NgnInsuranceWidget> {
         selectedLga != null;
   }
 
-  void _purchaseInsurance() async {
-    final provider = widget.insuranceProvider;
+  void _purchaseInsurance(InsuranceProvider provider) async {
     final insuranceData = provider.insuranceData!;
 
     // Get the selected values
@@ -448,18 +450,7 @@ class _NgnInsuranceWidgetState extends State<NgnInsuranceWidget> {
       amount: selectedAmount,
     );
 
-
-
     if (result != null) {
-
-
-
-
-      // if (result!["message"]["error"][0] != null) {
-
-        
-      // }
-      // Show success message
       StatusScreen.show(
         context: context,
         subTitle: "$result",
@@ -469,8 +460,8 @@ class _NgnInsuranceWidgetState extends State<NgnInsuranceWidget> {
         },
       );
     } else {
-      // Show error message
-      StatusScreen.show(ifSuccess:false,
+      StatusScreen.show(
+        ifSuccess: false,
         context: context,
         subTitle: provider.errorMessage.isNotEmpty
             ? provider.errorMessage
@@ -480,5 +471,86 @@ class _NgnInsuranceWidgetState extends State<NgnInsuranceWidget> {
         },
       );
     }
+  }
+
+  void _showPinBottomSheet(BuildContext context, InsuranceProvider provider) {
+    showModalBottomSheet(
+      context: context,
+      isScrollControlled: true,
+      builder: (BuildContext context) {
+        return Padding(
+          padding: EdgeInsets.only(
+            bottom: MediaQuery.of(context).viewInsets.bottom,
+            left: Dimensions.paddingSize,
+            right: Dimensions.paddingSize,
+            top: Dimensions.paddingSize,
+          ),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Center(
+                child: Container(
+                  width: Dimensions.widthSize * 4.5,
+                  height: Dimensions.heightSize * 0.55,
+                  margin: EdgeInsets.only(
+                    top: Dimensions.heightSize,
+                    bottom: Dimensions.heightSize * 1.5,
+                  ),
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(Dimensions.radius),
+                    color: Colors.grey.shade400,
+                  ),
+                ),
+              ),
+              const SizedBox(height: 16),
+              const Text(
+                'Enter your transaction PIN to authorize this purchase',
+                style: TextStyle(fontSize: 14, fontWeight: FontWeight.w500),
+              ),
+              const SizedBox(height: 16),
+              PinInputFieldWidget(
+                onChanged: (v) {
+                  _pin = v;
+                },
+              ),
+              const SizedBox(height: 20),
+              InkWell(
+                onTap: () {
+                  Get.toNamed(Routes.verEmalPinScreen);
+                },
+                child: const Text(
+                  "Forgot PIN?, Reset here",
+                  style: TextStyle(fontSize: 14, fontWeight: FontWeight.w500),
+                ),
+              ),
+              const SizedBox(height: 20),
+              InkWell(
+                onTap: () {
+                  Navigator.of(context).push(
+                    MaterialPageRoute(builder: (_) => resetPinPage.ResetPinPage()),
+                  );
+                },
+                child: const Text(
+                  "Reset Pin",
+                  style: TextStyle(fontSize: 14, fontWeight: FontWeight.w500),
+                ),
+              ),
+              const SizedBox(height: 40),
+              PrimaryButton(
+                title: "Complete Purchase",
+                onPressed: () async {
+                  if (_pin.length == 4) {
+                    Navigator.pop(context);
+                    _purchaseInsurance(provider);
+                  }
+                },
+              ),
+              const SizedBox(height: 20),
+            ],
+          ),
+        );
+      },
+    );
   }
 }

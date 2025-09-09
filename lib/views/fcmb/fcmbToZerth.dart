@@ -454,7 +454,7 @@ class _ZerthPayTransferScreenState extends State<ZerthPayTransferScreen>
               ),
               const SizedBox(height: 8),
               Text(
-                'Your transfer has been has been processed successfully.',
+                'Your transfer has been completed successfully.',
                 textAlign: TextAlign.center,
                 style: TextStyle(
                   color: _getSecondaryTextColor(context),

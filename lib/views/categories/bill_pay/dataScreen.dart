@@ -11,6 +11,9 @@ import 'package:qrpay/agentlib/widgets/dropdown/input_dropdown.dart';
 import 'package:qrpay/agentlib/widgets/inputs/primary_text_input_widget.dart';
 import 'package:qrpay/agentlib/widgets/text_labels/custom_title_heading_widget.dart';
 import 'package:qrpay/userProviders/dataProvider.dart';
+import 'package:qrpay/widgets/inputs/pn_nput_wdget.dart';
+import 'package:qrpay/routes/routes.dart';
+import 'package:qrpay/views/drawer/pn/resetPinProv.dart' as resetPinPage;
 
 class NgnDataTopupWidget extends StatefulWidget {
   final TextEditingController phoneNumberController;
@@ -25,12 +28,31 @@ class NgnDataTopupWidget extends StatefulWidget {
 }
 
 class _NgnDataTopupWidgetState extends State<NgnDataTopupWidget> {
+  String _pin = '';
+  bool _hasPhoneNumber = false;
+
   @override
   void initState() {
     super.initState();
     // Load networks when widget initializes
     WidgetsBinding.instance.addPostFrameCallback((_) {
       context.read<DataTopupProvider>().getNetworks();
+    });
+    
+    // Listen to phone number changes
+    widget.phoneNumberController.addListener(_onPhoneNumberChanged);
+    _hasPhoneNumber = widget.phoneNumberController.text.isNotEmpty;
+  }
+
+  @override
+  void dispose() {
+    widget.phoneNumberController.removeListener(_onPhoneNumberChanged);
+    super.dispose();
+  }
+
+  void _onPhoneNumberChanged() {
+    setState(() {
+      _hasPhoneNumber = widget.phoneNumberController.text.isNotEmpty;
     });
   }
 
@@ -41,26 +63,6 @@ class _NgnDataTopupWidgetState extends State<NgnDataTopupWidget> {
         return Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            verticalSpace(Dimensions.heightSize),
-
-            // Phone Number Input
-            CustomTitleHeadingWidget(
-              text: "Phone Number",
-              style: CustomStyle.darkHeading4TextStyle.copyWith(
-                fontWeight: FontWeight.w600,
-                color: Get.isDarkMode
-                    ? CustomColor.primaryDarkTextColor.withOpacity(0.7)
-                    : CustomColor.primaryTextColor,
-              ),
-            ),
-            verticalSpace(Dimensions.heightSize * 0.0),
-
-            PrimaryTextInputWidget(
-              controller: widget.phoneNumberController,
-              labelText: "",
-              keyboardType: TextInputType.phone,
-            ),
-
             verticalSpace(Dimensions.heightSize),
 
             // Network Selection
@@ -93,23 +95,23 @@ class _NgnDataTopupWidgetState extends State<NgnDataTopupWidget> {
 
             verticalSpace(Dimensions.heightSize),
 
-            // // Phone Number Input
-            // CustomTitleHeadingWidget(
-            //   text: "Phone Number",
-            //   style: CustomStyle.darkHeading4TextStyle.copyWith(
-            //     fontWeight: FontWeight.w600,
-            //     color: Get.isDarkMode
-            //         ? CustomColor.primaryDarkTextColor.withOpacity(0.7)
-            //         : CustomColor.primaryTextColor,
-            //   ),
-            // ),
-            // verticalSpace(Dimensions.heightSize * 0.5),
-            //
-            // PrimaryTextInputWidget(
-            //   controller: widget.phoneNumberController,
-            //   labelText: "Enter phone number",
-            //   keyboardType: TextInputType.phone,
-            // ),
+            // Phone Number Input
+            CustomTitleHeadingWidget(
+              text: "Phone Number",
+              style: CustomStyle.darkHeading4TextStyle.copyWith(
+                fontWeight: FontWeight.w600,
+                color: Get.isDarkMode
+                    ? CustomColor.primaryDarkTextColor.withOpacity(0.7)
+                    : CustomColor.primaryTextColor,
+              ),
+            ),
+            verticalSpace(Dimensions.heightSize * 0.5),
+
+            PrimaryTextInputWidget(
+              controller: widget.phoneNumberController,
+              labelText: "Enter phone number",
+              keyboardType: TextInputType.phone,
+            ),
 
             // Data Bundles Selection
             if (dataProvider.selectedNetworkId.isNotEmpty) ...[
@@ -221,26 +223,6 @@ class _NgnDataTopupWidgetState extends State<NgnDataTopupWidget> {
                         ),
             ],
 
-            // verticalSpace(Dimensions.heightSize),
-            //
-            // // Phone Number Input
-            // CustomTitleHeadingWidget(
-            //   text: "Phone Number",
-            //   style: CustomStyle.darkHeading4TextStyle.copyWith(
-            //     fontWeight: FontWeight.w600,
-            //     color: Get.isDarkMode
-            //         ? CustomColor.primaryDarkTextColor.withOpacity(0.7)
-            //         : CustomColor.primaryTextColor,
-            //   ),
-            // ),
-            // verticalSpace(Dimensions.heightSize * 0.5),
-            //
-            // PrimaryTextInputWidget(
-            //   controller: widget.phoneNumberController,
-            //   labelText: "Enter phone number",
-            //   keyboardType: TextInputType.phone,
-            // ),
-
             // Error Message
             if (dataProvider.errorMessage.isNotEmpty) ...[
               verticalSpace(Dimensions.heightSize * 0.5),
@@ -260,17 +242,13 @@ class _NgnDataTopupWidgetState extends State<NgnDataTopupWidget> {
             ],
 
             // Purchase Button
-            if (dataProvider.selectedBundle != null &&
-                widget.phoneNumberController.text.isNotEmpty) ...[
+            if (dataProvider.selectedBundle != null && _hasPhoneNumber) ...[
               verticalSpace(Dimensions.heightSize),
               PrimaryButton(
                 title: dataProvider.isPurchasing
                     ? "Processing..."
                     : "Purchase Data",
-                onPressed:
-
-
-                       () => dataProvider.isPurchasing ? null : _handlePurchase(),
+                onPressed: dataProvider.isPurchasing ? () {} : () => _showPinBottomSheet(context, dataProvider),
               ),
             ],
 
@@ -281,16 +259,20 @@ class _NgnDataTopupWidgetState extends State<NgnDataTopupWidget> {
     );
   }
 
-  void _handlePurchase() async {
-    final dataProvider = context.read<DataTopupProvider>();
-
+  void _handlePurchase(DataTopupProvider dataProvider, String pin) async {
     if (widget.phoneNumberController.text.isEmpty) {
       _showSnackBar("Please enter phone number", isError: true);
       return;
     }
 
+    if (pin.length != 4) {
+      _showSnackBar("Please enter a valid 4-digit PIN", isError: true);
+      return;
+    }
+
     final result = await dataProvider.purchaseBundle(
       widget.phoneNumberController.text,
+      pin: pin,
     );
 
     if (result != null) {
@@ -342,6 +324,94 @@ class _NgnDataTopupWidgetState extends State<NgnDataTopupWidget> {
           ),
         ],
       ),
+    );
+  }
+
+  void _showPinBottomSheet(BuildContext context, DataTopupProvider dataProvider) {
+    showModalBottomSheet(
+      context: context,
+      isScrollControlled: true,
+      builder: (BuildContext context) {
+        return Padding(
+          padding: EdgeInsets.only(
+            bottom: MediaQuery.of(context).viewInsets.bottom,
+            left: Dimensions.paddingSize,
+            right: Dimensions.paddingSize,
+            top: Dimensions.paddingSize,
+          ),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Center(
+                child: Container(
+                  width: Dimensions.widthSize * 4.5,
+                  height: Dimensions.heightSize * 0.55,
+                  margin: EdgeInsets.only(
+                    top: Dimensions.heightSize,
+                    bottom: Dimensions.heightSize * 1.5,
+                  ),
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(Dimensions.radius),
+                    color: Colors.grey.shade400,
+                  ),
+                ),
+              ),
+              const SizedBox(height: 16),
+              const Text(
+                'Enter your transaction PIN to authorize this purchase',
+                style: TextStyle(fontSize: 14, fontWeight: FontWeight.w500),
+              ),
+              const SizedBox(height: 16),
+              PinInputFieldWidget(
+                onChanged: (v) {
+                  _pin = v;
+                },
+              ),
+              const SizedBox(height: 20),
+              InkWell(
+                onTap: () {
+                  Get.toNamed(Routes.verEmalPinScreen);
+                },
+                child: const Text(
+                  "Forgot PIN?, Reset here",
+                  style: TextStyle(fontSize: 14, fontWeight: FontWeight.w500),
+                ),
+              ),
+              const SizedBox(height: 20),
+              InkWell(
+                onTap: () {
+                  Navigator.of(context).push(
+                    MaterialPageRoute(builder: (_) => resetPinPage.ResetPinPage()),
+                  );
+                },
+                child: const Text(
+                  "Reset Pin",
+                  style: TextStyle(fontSize: 14, fontWeight: FontWeight.w500),
+                ),
+              ),
+              const SizedBox(height: 40),
+              PrimaryButton(
+                title: "Complete Purchase",
+                onPressed: () async {
+                  if (_pin.length == 4) {
+                    Navigator.pop(context);
+                    _handlePurchase(dataProvider, _pin);
+                  } else {
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      const SnackBar(
+                        content: Text("Please enter a valid 4-digit PIN"),
+                        backgroundColor: Colors.red,
+                      ),
+                    );
+                  }
+                },
+              ),
+              const SizedBox(height: 20),
+            ],
+          ),
+        );
+      },
     );
   }
 }

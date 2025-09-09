@@ -34,6 +34,13 @@ class _BankTransferScreenState extends State<BankTransferScreen>
   @override
   void initState() {
     super.initState();
+    // Ensure all loading states are false on init
+    _isLoadingBanks = false;
+    _isVerifyingAccount = false;
+    _isTransferring = false;
+    _showPinInput = false;
+
+    
     _animationController = AnimationController(
       duration: const Duration(milliseconds: 800),
       vsync: this,
@@ -106,8 +113,18 @@ Future<void> _verifyAccountNumber() async {
     } else {
       setState(() {
         _accountDetails = null;
+        _showPinInput = false;
+        _isTransferring = false;
       });
     }
+  }
+
+  void _resetTransferState() {
+    setState(() {
+      _isTransferring = false;
+      _showPinInput = false;
+      _pinController.clear();
+    });
   }
 
   Color _getBackgroundColor(BuildContext context) {

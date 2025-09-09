@@ -13,19 +13,23 @@ import '../../widgets/bottom_navbar/bottom_navber.dart';
 import '../../widgets/drawer/drawer_widget.dart';
 import '../../widgets/text_labels/title_heading4_widget.dart';
 
-class BottomNavBarScreen extends StatelessWidget {
+class BottomNavBarScreen extends StatefulWidget {
+  BottomNavBarScreen({super.key});
+
+  @override
+  State<BottomNavBarScreen> createState() => _BottomNavBarScreenState();
+}
+
+class _BottomNavBarScreenState extends State<BottomNavBarScreen> {
   final bottomNavBarController = Get.put(NavbarController(), permanent: false);
   final GlobalKey<ScaffoldState> scaffoldKey = GlobalKey();
-
-  BottomNavBarScreen({
-    super.key,
-  });
+  DateTime? lastBackPressed;
 
   @override
   Widget build(BuildContext context) {
     return WillPopScope(
       onWillPop: () async {
-        return await _showExitDialog(context);
+        return await _handleBackPress(context);
       },
       child: Obx(
         () {
@@ -60,6 +64,38 @@ class BottomNavBarScreen extends StatelessWidget {
         },
       ),
     );
+  }
+
+  Future<bool> _handleBackPress(BuildContext context) async {
+    // If not on home screen (index 0), navigate to home screen first
+    if (bottomNavBarController.selectedIndex.value != 0) {
+      bottomNavBarController.selectedPage(0);
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text('Tap again to exit app'),
+          duration: Duration(seconds: 2),
+          behavior: SnackBarBehavior.floating,
+        ),
+      );
+      return false; // Don't exit the app
+    }
+    
+    // If on home screen, check for double tap to exit
+    final now = DateTime.now();
+    if (lastBackPressed == null || now.difference(lastBackPressed!) > const Duration(seconds: 2)) {
+      lastBackPressed = now;
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text('Tap again to exit app'),
+          duration: Duration(seconds: 2),
+          behavior: SnackBarBehavior.floating,
+        ),
+      );
+      return false; // Don't exit the app
+    }
+    
+    // Double tap detected, show exit dialog
+    return await _showExitDialog(context);
   }
 
   Future<bool> _showExitDialog(BuildContext context) async {

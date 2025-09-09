@@ -614,8 +614,7 @@ class _NgnTvSubscriptionWidgetState extends State<NgnTvSubscriptionWidget> {
                               context: context,
                               subTitle: "TV Subscription Successful".tr,
                               onPressed: () {
-                                Get.offAllNamed(Routes.bottomNavBarScreen);
-                                // Get.offAllNamed(Routes.bottomNavBarScreen);
+                                Get.offAllNamed(Routes.hpNavBarScreen);
                               },
                             );
                           } else {
@@ -1191,7 +1190,7 @@ class _NgnTvSubscriptionWidgetState extends State<NgnTvSubscriptionWidget> {
 //                                 context: context,
 //                                 subTitle: Strings.yourTopUpSuccess.tr,
 //                                 onPressed: () {
-//                                   Get.offAllNamed(Routes.bottomNavBarScreen);
+//                                   Get.offAllNamed(Routes.hpNavBarScreen);
 //                                 },
 //                                 showrecept: true,
 //                                 download: () async {
@@ -1391,7 +1390,7 @@ class _NgnTvSubscriptionWidgetState extends State<NgnTvSubscriptionWidget> {
 //                       ),
 //                       ElevatedButton(
 //                         onPressed: () async {
-//                           Get.offAllNamed(Routes.bottomNavBarScreen);
+//                           Get.offAllNamed(Routes.hpNavBarScreen);
 //                         },
 //                         style: ElevatedButton.styleFrom(
 //                           foregroundColor: CustomColor.whiteColor,
@@ -1606,7 +1605,7 @@ class _NgnTvSubscriptionWidgetState extends State<NgnTvSubscriptionWidget> {
 //                             context: context,
 //                             subTitle: Strings.yourBillPaySuccess.tr,
 //                             onPressed: () {
-//                               Get.offAllNamed(Routes.bottomNavBarScreen);
+//                               Get.offAllNamed(Routes.hpNavBarScreen);
 //                             },
 //                           ),
 //                         );
