@@ -13,6 +13,8 @@ import 'package:qrpay/views/fcmb/transactionHistory.dart';
 import 'package:qrpay/controller/profile/update_profile_controller.dart';
 import 'package:qrpay/routes/routes.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:qrpay/widgets/inputs/pn_nput_wdget.dart';
+import 'package:qrpay/views/drawer/pn/resetPinProv.dart' as resetPinPage;
 // Dashboard Screen
 
 
@@ -29,6 +31,7 @@ class _FCMBDashboardScreenState extends State<FCMBDashboardScreen>
   late Animation<double> _fadeAnimation;
   late Animation<Offset> _slideAnimation;
   bool _isBalanceVisible = true;
+  String _pin = '';
   final UpdateProfileController _profileController = Get.put(UpdateProfileController());
 
   @override
@@ -62,9 +65,43 @@ class _FCMBDashboardScreenState extends State<FCMBDashboardScreen>
 
   void _checkPinSetup() async {
     await _profileController.getProfileData();
-    if (_profileController.profileModel.data?.user.pin == null) {
-      Get.toNamed(Routes.createPinScreen);
+    final userPin = _profileController.profileModel.data?.user.pin;
+    
+    // Check if PIN is null, empty, or just whitespace
+    if (userPin == null || userPin.trim().isEmpty) {
+      _showCreatePinDialog();
     }
+  }
+
+  void _showCreatePinDialog() {
+    showDialog(
+      context: context,
+      barrierDismissible: false,
+      builder: (BuildContext context) {
+        return AlertDialog(
+          title: const Text("Transaction PIN Required"),
+          content: const Text(
+            "You need to set up a transaction PIN to use FCMB wallet features. Would you like to create one now?",
+          ),
+          actions: [
+            TextButton(
+              onPressed: () {
+                Navigator.of(context).pop();
+                Navigator.of(context).pop(); // Go back to previous screen
+              },
+              child: const Text("Later"),
+            ),
+            ElevatedButton(
+              onPressed: () {
+                Navigator.of(context).pop();
+                Get.toNamed(Routes.createPinScreen);
+              },
+              child: const Text("Create PIN"),
+            ),
+          ],
+        );
+      },
+    );
   }
 
   Future<void> _initializeDashboard() async {
@@ -303,46 +340,31 @@ void _showTransferOptions() {
           const SizedBox(height: 24),
           _buildTransferOption(
             icon: Icons.account_balance_wallet_rounded,
-            title: 'ZERTH PAY Transfers',
-            subtitle: 'Transfer to another ZERTH Pay user FCMB (MFB) Bank Account',
+            title: 'ZerthPay Wallet',
+            subtitle: 'Transfer to another ZerthPay user',
             onTap: () {
               Navigator.pop(context);
-              Navigator.push(
-                context,
-                MaterialPageRoute(
-                  builder: (_) => const ZerthPayTransferScreen(),
-                ),
-              );
+              _navigateToTransferScreen('zerthpay');
             },
           ),
           const SizedBox(height: 16),
           _buildTransferOption(
             icon: Icons.swap_horiz,
-            title: 'My Bank to Other FCMB (MFB)',
-            subtitle: 'Transfer to any other FCMB (Microfinance) Bank Account',
+            title: 'FCMB to FCMB',
+            subtitle: 'Transfer to another FCMB account',
             onTap: () {
               Navigator.pop(context);
-              Navigator.push(
-                context,
-                MaterialPageRoute(
-                  builder: (_) => const FCMBToFCMBTransferScreen(),
-                ),
-              );
+              _navigateToTransferScreen('fcmb');
             },
           ),
           const SizedBox(height: 16),
           _buildTransferOption(
             icon: Icons.account_balance_rounded,
-            title: 'Transfer to Other Banks',
-            subtitle: 'Transfer to any Nigerian Bank. Ensure you have the correct account details',
+            title: 'Other Banks',
+            subtitle: 'Transfer to any Nigerian bank',
             onTap: () {
               Navigator.pop(context);
-              Navigator.push(
-                context,
-                MaterialPageRoute(
-                  builder: (_) => const BankTransferScreen(),
-                ),
-              );
+              _navigateToTransferScreen('bank');
             },
           ),
           const SizedBox(height: 24),
@@ -392,7 +414,7 @@ Widget _buildTransferOption({
                   title,
                   style: TextStyle(
                     color: _getTextColor(context),
-                    fontSize: 14,
+                    fontSize: 16,
                     fontWeight: FontWeight.w600,
                   ),
                 ),
@@ -443,19 +465,16 @@ Widget _buildTransferOption({
                 child: SlideTransition(
                   position: _slideAnimation,
                   child: SafeArea(
-                    child: SingleChildScrollView( // Added SingleChildScrollView
-                      child: Column(
-                        children: [
-                          _buildHeader(provider),
-                          _buildBalanceCard(provider),
-                          const SizedBox(height:20),
-                          _buildQuickActions(),
-                          const SizedBox(height:20),
-                          _buildRecentTransactions(provider),
-                          const SizedBox(height:20),
-                          _buildInstructionsCard(),
-                        ],
-                      ),
+                    child: Column(
+                      children: [
+                        _buildHeader(provider),
+                        _buildBalanceCard(provider),
+                                             SizedBox(height:20),
+
+                        _buildQuickActions(),
+                        SizedBox(height:20),
+                        _buildRecentTransactions(provider),
+                      ],
                     ),
                   ),
                 ),
@@ -643,7 +662,7 @@ Widget _buildTransferOption({
                     'Account Number: ${provider.currentAccount?.account ?? 'N/A'}',
                     style: TextStyle(
                       color: Colors.white.withOpacity(0.9),
-                      fontSize: 14,
+                      fontSize: 12,
                       fontWeight: FontWeight.w500,
                     ),
                   ),
@@ -673,12 +692,11 @@ Widget _buildTransferOption({
               ),
               const SizedBox(height: 4),
               Text(
-                // provider.currentAccount?.name ?? 'N/A',
-                'Account Name: ${provider.currentAccount?.name ?? 'N/A'}',
+                provider.currentAccount?.name ?? 'N/A',
                 style: TextStyle(
                   color: Colors.white.withOpacity(0.7),
                   fontSize: 11,
-                  fontWeight: FontWeight.w600,
+                  fontWeight: FontWeight.w400,
                 ),
               ),
             ],
@@ -732,88 +750,90 @@ Widget _buildTransferOption({
   }
 
   Widget _buildRecentTransactions(AccountProvider provider) {
-    return Container( // Removed Expanded
-      margin: const EdgeInsets.symmetric(horizontal: 20),
-      padding: const EdgeInsets.all(20),
-      decoration: BoxDecoration(
-        color: _getCardColor(context),
-        borderRadius: const BorderRadius.only(
-          topLeft: Radius.circular(20),
-          topRight: Radius.circular(20),
-        ),
-        boxShadow: Theme.of(context).brightness == Brightness.light
-            ? [
-                BoxShadow(
-                  color: Colors.grey.withOpacity(0.1),
-                  blurRadius: 8,
-                  offset: const Offset(0, -2),
-                ),
-              ]
-            : null,
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Text(
-                'Recent Transactions',
-                style: TextStyle(
-                  color: _getTextColor(context),
-                  fontSize: 18,
-                  fontWeight: FontWeight.bold,
-                ),
-              ),
-              GestureDetector(
-                onTap: () => Navigator.push(
-                  context,
-                  MaterialPageRoute(
-                      builder: (_) => const TransactionHistoryScreen()),
-                ),
-                child: const Text(
-                  'See all',
-                  style: TextStyle(
-                    color: Color(0xFF00D4B4),
-                    fontSize: 14,
-                    fontWeight: FontWeight.w600,
-                  ),
-                ),
-              ),
-            ],
+    return Expanded(
+      child: Container(
+        margin: const EdgeInsets.symmetric(horizontal: 20),
+        padding: const EdgeInsets.all(20),
+        decoration: BoxDecoration(
+          color: _getCardColor(context),
+          borderRadius: const BorderRadius.only(
+            topLeft: Radius.circular(20),
+            topRight: Radius.circular(20),
           ),
-          const SizedBox(height: 16),
-          provider.transactions.isEmpty
-              ? Center(
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      Icon(
-                        Icons.receipt_long,
-                        color: _getSecondaryTextColor(context),
-                        size: 48,
-                      ),
-                      const SizedBox(height: 16),
-                      Text(
-                        'No transactions yet',
-                        style: TextStyle(
-                          color: _getSecondaryTextColor(context),
-                          fontSize: 16,
-                        ),
-                      ),
-                    ],
+          boxShadow: Theme.of(context).brightness == Brightness.light
+              ? [
+                  BoxShadow(
+                    color: Colors.grey.withOpacity(0.1),
+                    blurRadius: 8,
+                    offset: const Offset(0, -2),
                   ),
-                )
-              : ListView.builder(
-                  shrinkWrap: true, // Added shrinkWrap
-                  physics: const NeverScrollableScrollPhysics(), // Added NeverScrollableScrollPhysics
-                  itemCount: provider.transactions.take(5).length,
-                  itemBuilder: (context, index) {
-                    final transaction = provider.transactions[index];
-                    return _buildTransactionItem(transaction);
-                  },
+                ]
+              : null,
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Text(
+                  'Recent Transactions',
+                  style: TextStyle(
+                    color: _getTextColor(context),
+                    fontSize: 18,
+                    fontWeight: FontWeight.bold,
+                  ),
                 ),
-        ],
+                GestureDetector(
+                  onTap: () => Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                        builder: (_) => const TransactionHistoryScreen()),
+                  ),
+                  child: const Text(
+                    'See all',
+                    style: TextStyle(
+                      color: Color(0xFF00D4B4),
+                      fontSize: 14,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 16),
+            Expanded(
+              child: provider.transactions.isEmpty
+                  ? Center(
+                      child: Column(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          Icon(
+                            Icons.receipt_long,
+                            color: _getSecondaryTextColor(context),
+                            size: 48,
+                          ),
+                          const SizedBox(height: 16),
+                          Text(
+                            'No transactions yet',
+                            style: TextStyle(
+                              color: _getSecondaryTextColor(context),
+                              fontSize: 16,
+                            ),
+                          ),
+                        ],
+                      ),
+                    )
+                  : ListView.builder(
+                      itemCount: provider.transactions.take(5).length,
+                      itemBuilder: (context, index) {
+                        final transaction = provider.transactions[index];
+                        return _buildTransactionItem(transaction);
+                      },
+                    ),
+            ),
+          ],
+        ),
       ),
     );
   }
@@ -894,123 +914,6 @@ Widget _buildTransferOption({
   //   final formatter = NumberFormat('#,##0.00');
   //   return formatter.format(double.parse(amount));
   // }
-
-  // Account LIMIT
-  Widget _buildInstructionsCard() {
-    return Container(
-      padding: const EdgeInsets.all(20),
-      decoration: BoxDecoration(
-        color: const Color(0xFF00D4B4).withOpacity(0.05),
-        borderRadius: BorderRadius.circular(16),
-        border: Border.all(
-          color: const Color(0xFF00D4B4).withOpacity(0.2),
-        ),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            children: [
-              const Icon(
-                Icons.lightbulb_outline,
-                color: Color(0xFF00D4B4),
-                size: 20,
-              ),
-              const SizedBox(width: 8),
-              Text(
-                'Account Levels & Limits',
-                style: TextStyle(
-                  color: _getTextColor(context),
-                  fontSize: 16,
-                  fontWeight: FontWeight.w600,
-                ),
-              ),
-            ],
-          ),
-          const SizedBox(height: 16),
-          _buildInstructionStep(
-            '1',
-            'Tier 1 Account\nRequirement: Basic Info + BVN or NIN\nDaily Limit: ₦50,000.00\nTransaction Limit: ₦300,000.00\nMaximum Balance: ₦300,000.00\n',
-          ),
-          const SizedBox(height: 12),
-          _buildInstructionStep(
-            '2',
-            'Tier 2 Account\nRequirement: Basic Info + BVN and NIN\nDaily Limit: ₦200,000.00\nTransaction Limit: ₦500,000.00\nMaximum Balance: ₦500,000.00\n',
-          ),
-          const SizedBox(height: 12),
-          _buildInstructionStep(
-            '3',
-            'Tier 3 Account\nRequirement: Basic Info + BVN + NIN + Utility Bill\nDaily Limit: ₦5,000,000.00\nTransaction Limit: Unlimited\nMaximum Balance: Unlimted\n',
-          ),
-          const SizedBox(height: 16),
-          Container(
-            padding: const EdgeInsets.all(12),
-            decoration: BoxDecoration(
-              color: Colors.blue.withOpacity(0.1),
-              borderRadius: BorderRadius.circular(8),
-            ),
-            child: Row(
-              children: [
-                const Icon(
-                  Icons.info_outline,
-                  color: Colors.blue,
-                  size: 16,
-                ),
-                const SizedBox(width: 8),
-                Expanded(
-                  child: Text(
-                    'Note: We advise you upgrade to Tier 3 for unlimited transactions and higher limits.',
-                    style: TextStyle(
-                      color: _getTextColor(context),
-                      fontSize: 12,
-                      fontWeight: FontWeight.w500,
-                    ),
-                  ),
-                ),
-              ],
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildInstructionStep(String number, String instruction) {
-    return Row(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Container(
-          width: 24,
-          height: 24,
-          decoration: const BoxDecoration(
-            color: Color(0xFF00D4B4),
-            shape: BoxShape.circle,
-          ),
-          child: Center(
-            child: Text(
-              number,
-              style: const TextStyle(
-                color: Colors.white,
-                fontSize: 12,
-                fontWeight: FontWeight.bold,
-              ),
-            ),
-          ),
-        ),
-        const SizedBox(width: 12),
-        Expanded(
-          child: Text(
-            instruction,
-            style: TextStyle(
-              color: _getTextColor(context),
-              fontSize: 14,
-              height: 1.4,
-            ),
-          ),
-        ),
-      ],
-    );
-  }
 
   void _showAddAccountDialog() {
     showDialog(
@@ -1299,6 +1202,37 @@ Widget _buildTransferOption({
           backgroundColor: Colors.red,
         ),
       );
+    }
+  }
+
+
+
+  void _navigateToTransferScreen(String transferType) {
+    switch (transferType) {
+      case 'zerthpay':
+        Navigator.push(
+          context,
+          MaterialPageRoute(
+            builder: (_) => const ZerthPayTransferScreen(),
+          ),
+        );
+        break;
+      case 'fcmb':
+        Navigator.push(
+          context,
+          MaterialPageRoute(
+            builder: (_) => const FCMBToFCMBTransferScreen(),
+          ),
+        );
+        break;
+      case 'bank':
+        Navigator.push(
+          context,
+          MaterialPageRoute(
+            builder: (_) => const BankTransferScreen(),
+          ),
+        );
+        break;
     }
   }
 }

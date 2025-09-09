@@ -122,7 +122,7 @@ class DataTopupProvider extends ChangeNotifier {
   }
 
   // Purchase bundle
-  Future<PurchaseResponse?> purchaseBundle(String phoneNumber) async {
+  Future<PurchaseResponse?> purchaseBundle(String phoneNumber, {String? pin}) async {
     if (_selectedBundle == null || _selectedNetworkId.isEmpty) {
       _errorMessage = 'Please select network and bundle first';
       return null;
@@ -133,18 +133,25 @@ class DataTopupProvider extends ChangeNotifier {
     notifyListeners();
 
     try {
+      final requestBody = {
+        'amount': _selectedBundle!.variationAmount,
+        'bundleCode': _selectedBundle!.variationCode,
+        'serviceCategoryId': _selectedNetworkId,
+        'phoneNumber': phoneNumber,
+      };
+      
+      // Add PIN if provided
+      if (pin != null && pin.isNotEmpty) {
+        requestBody['pin'] = pin;
+      }
+
       final response = await http.post(
         Uri.parse('$baseUrl/bill-pay/data/purchase-bundle'),
         headers: {
           'Authorization': 'Bearer $_bearerToken',
           'Content-Type': 'application/json',
         },
-        body: json.encode({
-          'amount': _selectedBundle!.variationAmount,
-          'bundleCode': _selectedBundle!.variationCode,
-          'serviceCategoryId': _selectedNetworkId,
-          'phoneNumber': phoneNumber, // Add phone number to the request
-        }),
+        body: json.encode(requestBody),
       );
 
       if (response.statusCode == 200) {

@@ -12,6 +12,9 @@ import 'package:qrpay/agentlib/widgets/inputs/primary_text_input_widget.dart';
 import 'package:qrpay/agentlib/widgets/text_labels/custom_title_heading_widget.dart';
 import 'package:qrpay/userProviders/dataProvider.dart';
 import 'package:qrpay/userProviders/educationProvider.dart';
+import 'package:qrpay/widgets/inputs/pn_nput_wdget.dart';
+import 'package:qrpay/routes/routes.dart';
+import 'package:qrpay/views/drawer/pn/resetPinProv.dart' as resetPinPage;
 
 class NgnEducationWidget extends StatefulWidget {
   final EducationProvider educationProvider;
@@ -33,6 +36,8 @@ class _NgnEducationWidgetState extends State<NgnEducationWidget> {
   String selectedEducationType = '';
   String selectedPaymentType = '';
   EducationPayment? selectedPayment;
+  String _pin = '';
+  
   bool _canPurchase() {
     return selectedPayment != null &&
         widget.phoneNumberController.text.isNotEmpty &&
@@ -205,10 +210,8 @@ class _NgnEducationWidgetState extends State<NgnEducationWidget> {
                 ? const Center(child: CircularProgressIndicator())
                 : PrimaryButton(
                     title: "Purchase Education Pin",
-                    onPressed: ()  async {
-                              await _purchaseEducation(context, provider);
-                            
-                    }),
+                    onPressed: _canPurchase() ? () => _showPinBottomSheet(context, provider) : () {},
+                  ),
 
             // Error Message
             if (provider.errorMessage.isNotEmpty) ...[
@@ -294,8 +297,7 @@ class _NgnEducationWidgetState extends State<NgnEducationWidget> {
     );
   }
 
-  Future<void> _purchaseEducation(
-      BuildContext context, EducationProvider provider) async {
+  Future<void> _purchaseEducation(EducationProvider provider) async {
     if (selectedPayment == null) return;
 
     final selectedProvider = provider.educationProviders
@@ -335,5 +337,86 @@ class _NgnEducationWidgetState extends State<NgnEducationWidget> {
         ),
       );
     }
+  }
+
+  void _showPinBottomSheet(BuildContext context, EducationProvider provider) {
+    showModalBottomSheet(
+      context: context,
+      isScrollControlled: true,
+      builder: (BuildContext context) {
+        return Padding(
+          padding: EdgeInsets.only(
+            bottom: MediaQuery.of(context).viewInsets.bottom,
+            left: Dimensions.paddingSize,
+            right: Dimensions.paddingSize,
+            top: Dimensions.paddingSize,
+          ),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Center(
+                child: Container(
+                  width: Dimensions.widthSize * 4.5,
+                  height: Dimensions.heightSize * 0.55,
+                  margin: EdgeInsets.only(
+                    top: Dimensions.heightSize,
+                    bottom: Dimensions.heightSize * 1.5,
+                  ),
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(Dimensions.radius),
+                    color: Colors.grey.shade400,
+                  ),
+                ),
+              ),
+              const SizedBox(height: 16),
+              const Text(
+                'Enter your transaction PIN to authorize this purchase',
+                style: TextStyle(fontSize: 14, fontWeight: FontWeight.w500),
+              ),
+              const SizedBox(height: 16),
+              PinInputFieldWidget(
+                onChanged: (v) {
+                  _pin = v;
+                },
+              ),
+              const SizedBox(height: 20),
+              InkWell(
+                onTap: () {
+                  Get.toNamed(Routes.verEmalPinScreen);
+                },
+                child: const Text(
+                  "Forgot PIN?, Reset here",
+                  style: TextStyle(fontSize: 14, fontWeight: FontWeight.w500),
+                ),
+              ),
+              const SizedBox(height: 20),
+              InkWell(
+                onTap: () {
+                  Navigator.of(context).push(
+                    MaterialPageRoute(builder: (_) => resetPinPage.ResetPinPage()),
+                  );
+                },
+                child: const Text(
+                  "Reset Pin",
+                  style: TextStyle(fontSize: 14, fontWeight: FontWeight.w500),
+                ),
+              ),
+              const SizedBox(height: 40),
+              PrimaryButton(
+                title: "Complete Purchase",
+                onPressed: () async {
+                  if (_pin.length == 4) {
+                    Navigator.pop(context);
+                    await _purchaseEducation(provider);
+                  }
+                },
+              ),
+              const SizedBox(height: 20),
+            ],
+          ),
+        );
+      },
+    );
   }
 }

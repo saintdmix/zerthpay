@@ -14,6 +14,12 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
   DateTime? selectedDate;
 
   @override
+  void initState() {
+    super.initState();
+    // Don't automatically clear errors - let user see them
+  }
+
+  @override
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: const Color(0xFF1A1B23),
@@ -39,7 +45,7 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
               ),
               const SizedBox(height: 12),
               Text(
-                'Please provide your date of birth to create a new FCMB (MFB) wallet account',
+                'Please provide your date of birth to create a new FCMB wallet account',
                 textAlign: TextAlign.center,
                 style: TextStyle(
                   color: Colors.white.withOpacity(0.7),
@@ -87,6 +93,8 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
               const SizedBox(height: 40),
               Consumer<AccountProvider>(
                 builder: (context, provider, child) {
+                  print("UI Consumer rebuild - Error: '${provider.error}', Loading: ${provider.isLoading}");
+                  
                   return Column(
                     children: [
                       // Error message display
@@ -129,6 +137,8 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
                             ],
                           ),
                         ),
+                      // Debug info
+                    
                       // Create account button
                       GestureDetector(
                         onTap: selectedDate != null && !provider.isLoading
@@ -138,21 +148,23 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
                           width: double.infinity,
                           padding: const EdgeInsets.all(16),
                           decoration: BoxDecoration(
-                            gradient: selectedDate != null
+                            gradient: selectedDate != null && !provider.isLoading
                                 ? const LinearGradient(
                                     colors: [Color(0xFF00D4B4), Color(0xFF007A6B)],
                                   )
                                 : null,
-                            color: selectedDate != null
+                            color: selectedDate != null && !provider.isLoading
                                 ? null
                                 : Colors.white.withOpacity(0.1),
                             borderRadius: BorderRadius.circular(12),
                           ),
                           child: provider.isLoading
-                              ? const Center(
+                              ? const SizedBox(
+                                  height: 20,
+                                  width: 20,
                                   child: CircularProgressIndicator(
-                                    valueColor:
-                                        AlwaysStoppedAnimation<Color>(Colors.white),
+                                    strokeWidth: 2,
+                                    valueColor: AlwaysStoppedAnimation<Color>(Colors.white),
                                   ),
                                 )
                               : const Text(
@@ -205,7 +217,14 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
 
   Future<void> _createAccount(AccountProvider provider, BuildContext context) async {
     if (selectedDate != null) {
-      await provider.createAccount(DateFormat('yyyy-MM-dd').format(selectedDate!), context);
+      print("=== ACCOUNT CREATION DEBUG START ===");
+      print("Selected Date: ${DateFormat('yyyy-MM-dd').format(selectedDate!)}");
+      
+      final success = await provider.createAccount(DateFormat('yyyy-MM-dd').format(selectedDate!), context);
+      
+      print("Account creation success: $success");
+      print("Provider Error After: ${provider.error}");
+      print("=== ACCOUNT CREATION DEBUG END ===");
     }
   }
 }
@@ -236,7 +255,7 @@ class _CreateAccountDialogState extends State<CreateAccountDialog> {
         padding: const EdgeInsets.all(24),
         child: Consumer<AccountProvider>(
           builder: (context, provider, child) {
-            // print("DEBUG: Consumer rebuilding - error: ${provider.error}, isLoading: ${provider.isLoading}");
+            print("DEBUG: Consumer rebuilding - error: ${provider.error}, isLoading: ${provider.isLoading}");
             return Column(
               mainAxisSize: MainAxisSize.min,
               children: [
@@ -305,10 +324,10 @@ class _CreateAccountDialogState extends State<CreateAccountDialog> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      // Text(
-                      //   'DEBUG INFO:',
-                      //   style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
-                      // ),
+                      Text(
+                        'DEBUG INFO:',
+                        style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
+                      ),
                       Text(
                         'Error: ${provider.error ?? "null"}',
                         style: TextStyle(color: Colors.white, fontSize: 12),

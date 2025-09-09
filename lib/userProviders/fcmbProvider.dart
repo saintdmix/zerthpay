@@ -3,15 +3,14 @@ import 'dart:developer';
 
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
-import 'package:qrpay/agentlib/backend/services/api_endpoint.dart';
+import 'package:qrpay/backend/services/api_endpoint.dart';
 import 'package:qrpay/backend/local_storage/local_storage.dart';
 import 'package:qrpay/views/fcmb/fcmbdashboard.dart';
 
 // Provider
 
 class AccountProvider extends ChangeNotifier {
-  static const String BASE_URL =
-      ApiEndpoint.mainDomain; // Replace with actual base URL
+  static const String BASE_URL = ApiEndpoint.mainDomain;
 
   final List<AccountDetails> _accounts = [];
   AccountDetails? _currentAccount;
@@ -66,110 +65,222 @@ class AccountProvider extends ChangeNotifier {
   }
 
   Future<bool> createAccount(String dob, BuildContext context) async {
+    print("\n=== PROVIDER CREATE ACCOUNT START ===");
+    print("DOB: $dob");
+    print("Base URL: $BASE_URL");
+    print("Bearer Token: ${_bearerToken != null ? 'Present (${_bearerToken!.length} chars)' : 'Missing'}");
+    
     setLoading(true);
     setError(null);
 
     try {
+      final url = '$BASE_URL/api/create-zerthpay-wallet';
+      final requestBody = {'dob': dob};
+      
+      print("Making request to: $url");
+      print("Request body: $requestBody");
+      
       final response = await http.post(
-        Uri.parse('$BASE_URL/api/create-fcmb-wallet'),
+        Uri.parse(url),
         headers: {
           'Content-Type': 'application/json',
           'Authorization': 'Bearer $_bearerToken',
         },
-        body: json.encode({'dob': dob}),
+        body: json.encode(requestBody),
       );
 
-      log("Account creation response: ${response.body}");
+      print("Response Status Code: ${response.statusCode}");
+      print("Response Body: ${response.body}");
 
       if (response.statusCode == 200) {
+        print("✅ Account creation successful!");
         await fetchAccountDetails();
-        // Success - clear any previous errors
         setError(null);
         setLoading(false);
         
-        // Navigate to FCMB dashboard on success
         Navigator.pushReplacement(
           context,
           MaterialPageRoute(builder: (context) => const FCMBDashboardScreen()),
         );
         return true;
       } else {
-        final resp = json.decode(response.body);
-        String errorMessage = "Failed to create account";
+        print("❌ Account creation failed with status: ${response.statusCode}");
+        
+        try {
+          final resp = json.decode(response.body);
+          print("Parsed error response: $resp");
+          
+          String errorMessage = "Failed to create account";
 
-        // Extract detailed error message
-        if (resp.containsKey("error")) {
-          try {
-            final errorData = json.decode(resp["error"]
-                .toString()
-                .replaceFirst("API Request Failed: ", ""));
-            if (errorData["messages"] != null &&
-                errorData["messages"].isNotEmpty) {
-              errorMessage = errorData["messages"][0];
+          if (resp.containsKey("error")) {
+            try {
+              final errorString = resp["error"].toString();
+              if (errorString.startsWith("API Request Failed: ")) {
+                final cleanedError = errorString.replaceFirst("API Request Failed: ", "");
+                final errorData = json.decode(cleanedError);
+                
+                // Extract specific field errors (like BVN validation)
+                if (errorData["errors"] != null) {
+                  final errors = errorData["errors"];
+                  if (errors["bvn"] != null && errors["bvn"].isNotEmpty) {
+                    errorMessage = errors["bvn"][0];
+                  } else {
+                    // Get first error from any field
+                    for (var field in errors.keys) {
+                      if (errors[field] != null && errors[field].isNotEmpty) {
+                        errorMessage = errors[field][0];
+                        break;
+                      }
+                    }
+                  }
+                } else if (errorData["messages"] != null && errorData["messages"].isNotEmpty) {
+                  errorMessage = errorData["messages"][0];
+                } else if (errorData["message"] != null) {
+                  errorMessage = errorData["message"];
+                }
+              } else {
+                errorMessage = errorString;
+              }
+            } catch (parseError) {
+              errorMessage = resp["message"] ?? resp["error"].toString();
             }
-          } catch (e) {
-            // If parsing fails, use the original message
-            errorMessage = resp["message"] ?? "Unknown error occurred";
+          } else if (resp.containsKey("message")) {
+            errorMessage = resp["message"];
           }
-        } else if (resp.containsKey("message")) {
-          errorMessage = resp["message"];
-        }
 
-        log("Account creation error: $errorMessage");
-        setError(errorMessage);
+          print("Final error message: $errorMessage");
+          setError(errorMessage);
+        } catch (jsonError) {
+          print("Failed to parse JSON response: $jsonError");
+          setError("Server returned invalid response: ${response.body}");
+        }
       }
     } catch (e, stackTrace) {
-      log("Network error during account creation: $e");
-      log("Stack trace: $stackTrace");
-      String errorMessage = 'Network error: Unable to connect to server';
+      print("❌ Network/Exception error: $e");
+      print("Stack trace: $stackTrace");
+      String errorMessage = 'Network error: Unable to connect to server. Details: $e';
       setError(errorMessage);
     }
 
     setLoading(false);
+    print("=== PROVIDER CREATE ACCOUNT END ===");
     return false;
   }
 
 // Enhanced error handling for other methods as well
   Future<void> fetchAccountDetails() async {
+    print("\n=== FETCH ACCOUNT DETAILS START ===");
     setLoading(true);
     setError(null);
 
     try {
+      final url = '$BASE_URL/api/account-details';
+      print("Fetching account details from: $url");
+      print("Bearer Token: ${_bearerToken != null ? 'Present' : 'Missing'}");
+      
       final response = await http.get(
-        Uri.parse('$BASE_URL/api/account-details'),
+        Uri.parse(url),
         headers: {
           'Content-Type': 'application/json',
           'Authorization': 'Bearer $_bearerToken',
         },
       );
 
-      log("Account details response: ${response.body}");
+      print("Account details response status: ${response.statusCode}");
+      print("Account details response body: ${response.body}");
 
       if (response.statusCode == 200) {
-        final data = json.decode(response.body);
-        _currentAccount = AccountDetails.fromJson(data);
-        if (!_accounts.any((acc) => acc.account == _currentAccount!.account)) {
-          _accounts.add(_currentAccount!);
+        try {
+          final data = json.decode(response.body);
+          print("Successfully parsed response: $data");
+          
+          // Check if response indicates no wallet found
+          if (data.containsKey('message') && 
+              data['message'].toString().toLowerCase().contains('no wallet')) {
+            print("ℹ️ No wallet found - user needs to create account");
+            setError(null);
+            _currentAccount = null;
+            _accounts.clear();
+          } else {
+            // Parse actual account details
+            _currentAccount = AccountDetails.fromJson(data);
+            if (!_accounts.any((acc) => acc.account == _currentAccount!.account)) {
+              _accounts.add(_currentAccount!);
+            }
+            await fetchWalletBalance();
+            print("✅ Account details fetched successfully");
+          }
+        } catch (jsonError) {
+          print("JSON parsing error: $jsonError");
+          // If parsing fails and it's a 'no wallet' message, treat as no wallet
+          final data = json.decode(response.body);
+          if (data.containsKey('message') && 
+              data['message'].toString().toLowerCase().contains('no wallet')) {
+            print("ℹ️ No wallet found (parsing failed but message detected)");
+            setError(null);
+            _currentAccount = null;
+            _accounts.clear();
+          } else {
+            setError('Invalid response format from server');
+          }
         }
-        await fetchWalletBalance();
-      } else if (response.statusCode == 401) {
-        setError('Authentication failed. Please log in again.');
-      } else if (response.statusCode == 404) {
-        setError('Account not found.');
       } else {
-        final errorBody = json.decode(response.body);
-        String errorMessage =
-            errorBody['message'] ?? 'Failed to fetch account details';
-        setError(errorMessage);
-        log("Account details error: ${response.body}");
+        // Handle non-200 responses
+        print("❌ Account details failed with status: ${response.statusCode}");
+        
+        try {
+          final errorBody = json.decode(response.body);
+          print("Parsed error response: $errorBody");
+          
+          // Check if this is a "no wallet found" scenario
+          if (response.statusCode == 500 && 
+              (errorBody.toString().toLowerCase().contains('no wallet') ||
+               errorBody.toString().toLowerCase().contains('wallet not found') ||
+               errorBody.toString().toLowerCase().contains('account not found'))) {
+            print("ℹ️ No wallet found - user needs to create account");
+            setError(null); // Clear error since this is expected for new users
+            _currentAccount = null;
+            _accounts.clear();
+          } else {
+            // Handle other errors
+            String errorMessage;
+            if (response.statusCode == 401) {
+              errorMessage = 'Authentication failed. Please log in again.';
+            } else if (response.statusCode == 404) {
+              errorMessage = 'Account not found.';
+            } else {
+              errorMessage = errorBody['message'] ?? 'Failed to fetch account details';
+            }
+            print("Setting error: $errorMessage");
+            setError(errorMessage);
+          }
+        } catch (jsonError) {
+          print("Failed to parse error response: $jsonError");
+          // Check if response is HTML (server error page)
+          if (response.body.trim().startsWith('<!DOCTYPE html>') || 
+              response.body.trim().startsWith('<html')) {
+            print("ℹ️ Server returned HTML error page, assuming no wallet found");
+            setError(null);
+            _currentAccount = null;
+            _accounts.clear();
+          } else if (response.statusCode == 500) {
+            print("ℹ️ Assuming no wallet found due to 500 error");
+            setError(null);
+            _currentAccount = null;
+            _accounts.clear();
+          } else {
+            setError('Server returned an error. Please try again later.');
+          }
+        }
       }
     } catch (e, stackTrace) {
-      log("Error fetching account details: $e");
-      log("Stack trace: $stackTrace");
+      print("❌ Network error fetching account details: $e");
+      print("Stack trace: $stackTrace");
       setError('Network error: Unable to fetch account details');
     }
 
     setLoading(false);
+    print("=== FETCH ACCOUNT DETAILS END ===");
   }
 
   Future<void> fetchTransactionHistory(
@@ -323,17 +434,16 @@ class AccountProvider extends ChangeNotifier {
 
   Future<Map<String, dynamic>> transferToZerthPayWallet({
     required String amount,
+    required String pin,
   }) async {
     try {
       final response = await http.post(
         Uri.parse('$BASE_URL/api/user/wallet/transfer-wallet-zerthpay'),
         headers: {
-          'Content-Type': 'application/json',
+          'Content-Type': 'application/x-www-form-urlencoded',
           'Authorization': 'Bearer $_bearerToken',
         },
-        body: json.encode({
-          'amount': amount,
-        }),
+        body: 'amount=${Uri.encodeComponent(amount)}&pin=${Uri.encodeComponent(pin)}',
       );
 
       if (response.statusCode == 200) {
@@ -594,6 +704,26 @@ class AccountProvider extends ChangeNotifier {
     } catch (e) {
       throw Exception('Tier 3 upgrade error: $e');
     }
+  }
+
+  // Check if user has a wallet and navigate accordingly
+  Future<void> checkWalletAndNavigate(BuildContext context) async {
+    print("\n=== CHECK WALLET AND NAVIGATE START ===");
+    
+    await fetchAccountDetails();
+    
+    if (_currentAccount != null && _accounts.isNotEmpty) {
+      print("✅ User has wallet, navigating to dashboard");
+      Navigator.pushReplacement(
+        context,
+        MaterialPageRoute(builder: (context) => const FCMBDashboardScreen()),
+      );
+    } else {
+      print("ℹ️ No wallet found, staying on account creation screen");
+      // User stays on the current screen (CreateAccountScreen)
+    }
+    
+    print("=== CHECK WALLET AND NAVIGATE END ===");
   }
 
   // Method to handle errors consistently

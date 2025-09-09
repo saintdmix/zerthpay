@@ -2,6 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 import 'package:qrpay/userProviders/fcmbProvider.dart';
+import 'package:qrpay/widgets/inputs/pn_nput_wdget.dart';
+import 'package:qrpay/views/drawer/pn/resetPinProv.dart' as resetPinPage;
+import 'package:qrpay/routes/routes.dart';
+import 'package:get/get.dart';
 
 class BankTransferScreen extends StatefulWidget {
   const BankTransferScreen({Key? key}) : super(key: key);
@@ -15,7 +19,7 @@ class _BankTransferScreenState extends State<BankTransferScreen>
   final TextEditingController _accountNumberController = TextEditingController();
   final TextEditingController _amountController = TextEditingController();
   final TextEditingController _remarkController = TextEditingController();
-  final TextEditingController _pinController = TextEditingController();
+  String _pin = '';
   final TextEditingController _bankSearchController = TextEditingController();
   
   late AnimationController _animationController;
@@ -34,6 +38,13 @@ class _BankTransferScreenState extends State<BankTransferScreen>
   @override
   void initState() {
     super.initState();
+    // Ensure all loading states are false on init
+    _isLoadingBanks = false;
+    _isVerifyingAccount = false;
+    _isTransferring = false;
+    _showPinInput = false;
+
+    
     _animationController = AnimationController(
       duration: const Duration(milliseconds: 800),
       vsync: this,
@@ -94,7 +105,7 @@ Future<void> _verifyAccountNumber() async {
     _accountNumberController.dispose();
     _amountController.dispose();
     _remarkController.dispose();
-    _pinController.dispose();
+
     _bankSearchController.dispose();
     super.dispose();
   }
@@ -106,8 +117,18 @@ Future<void> _verifyAccountNumber() async {
     } else {
       setState(() {
         _accountDetails = null;
+        _showPinInput = false;
+        _isTransferring = false;
       });
     }
+  }
+
+  void _resetTransferState() {
+    setState(() {
+      _isTransferring = false;
+      _showPinInput = false;
+
+    });
   }
 
   Color _getBackgroundColor(BuildContext context) {
@@ -196,10 +217,6 @@ void _filterBanks() {
                             _buildAmountSection(),
                             const SizedBox(height: 20),
                             _buildRemarkSection(),
-                            if (_showPinInput) ...[
-                              const SizedBox(height: 20),
-                              _buildPinSection(),
-                            ],
                             const SizedBox(height: 32),
                             _buildTransferButton(),
                           ],
@@ -683,134 +700,7 @@ void _filterBanks() {
     );
   }
 
-  Widget _buildPinSection() {
-    return Container(
-      padding: const EdgeInsets.all(20),
-      decoration: BoxDecoration(
-        color: _getCardColor(context),
-        borderRadius: BorderRadius.circular(16),
-        border: Border.all(
-          color: const Color(0xFF00D4B4).withOpacity(0.3),
-        ),
-        boxShadow: Theme.of(context).brightness == Brightness.light
-            ? [
-                BoxShadow(
-                  color: Colors.grey.withOpacity(0.1),
-                  blurRadius: 12,
-                  offset: const Offset(0, 4),
-                ),
-              ]
-            : null,
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            children: [
-              Icon(
-                Icons.security,
-                color: const Color(0xFF00D4B4),
-                size: 20,
-              ),
-              const SizedBox(width: 8),
-              Text(
-                'Enter Transaction PIN',
-                style: TextStyle(
-                  color: _getTextColor(context),
-                  fontSize: 16,
-                  fontWeight: FontWeight.w600,
-                ),
-              ),
-            ],
-          ),
-          const SizedBox(height: 16),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-            children: List.generate(4, (index) {
-              return Container(
-                width: 60,
-                height: 60,
-                decoration: BoxDecoration(
-                  color: _getBackgroundColor(context),
-                  borderRadius: BorderRadius.circular(12),
-                  border: Border.all(
-                    color: _pinController.text.length > index
-                        ? const Color(0xFF00D4B4)
-                        : const Color(0xFF00D4B4).withOpacity(0.2),
-                  ),
-                ),
-                child: Center(
-                  child: _pinController.text.length > index
-                      ? Container(
-                          width: 12,
-                          height: 12,
-                          decoration: const BoxDecoration(
-                            color: Color(0xFF00D4B4),
-                            shape: BoxShape.circle,
-                          ),
-                        )
-                      : null,
-                ),
-              );
-            }),
-          ),
-          const SizedBox(height: 16),
-          _buildPinKeypad(),
-        ],
-      ),
-    );
-  }
 
-  Widget _buildPinKeypad() {
-    return GridView.count(
-      shrinkWrap: true,
-      crossAxisCount: 3,
-      childAspectRatio: 1.5,
-      physics: const NeverScrollableScrollPhysics(),
-      children: [
-        for (int i = 1; i <= 9; i++) _buildPinKey(i.toString()),
-        _buildPinKey(''),
-        _buildPinKey('0'),
-        _buildPinKey('⌫', isBackspace: true),
-      ],
-    );
-  }
-
-  Widget _buildPinKey(String value, {bool isBackspace = false}) {
-    return GestureDetector(
-      onTap: () {
-        if (value.isEmpty) return;
-        
-        if (isBackspace) {
-          if (_pinController.text.isNotEmpty) {
-            _pinController.text = _pinController.text.substring(0, _pinController.text.length - 1);
-          }
-        } else {
-          if (_pinController.text.length < 4) {
-            _pinController.text += value;
-          }
-        }
-        setState(() {});
-      },
-      child: Container(
-        margin: const EdgeInsets.all(4),
-        decoration: BoxDecoration(
-          color: value.isEmpty ? Colors.transparent : _getBackgroundColor(context),
-          borderRadius: BorderRadius.circular(12),
-        ),
-        child: Center(
-          child: Text(
-            value,
-            style: TextStyle(
-              color: _getTextColor(context),
-              fontSize: 24,
-              fontWeight: FontWeight.w600,
-            ),
-          ),
-        ),
-      ),
-    );
-  }
 
   Widget _buildTransferButton() {
     bool canTransfer = _selectedBank != null &&
@@ -818,8 +708,7 @@ void _filterBanks() {
         _accountDetails != null &&
         _amountController.text.isNotEmpty &&
         double.tryParse(_amountController.text) != null &&
-        double.parse(_amountController.text) > 0 &&
-        (!_showPinInput || _pinController.text.length == 4);
+        double.parse(_amountController.text) > 0;
 
     return Container(
       width: double.infinity,
@@ -858,9 +747,9 @@ void _filterBanks() {
                       strokeWidth: 2,
                     ),
                   )
-                : Text(
-                    _showPinInput ? 'Complete Transfer' : 'Continue',
-                    style: const TextStyle(
+                : const Text(
+                    'Transfer Money',
+                    style: TextStyle(
                       color: Colors.white,
                       fontSize: 16,
                       fontWeight: FontWeight.w600,
@@ -1023,29 +912,126 @@ void _filterBanks() {
 // Replace the _handleTransfer method in ZerthPayTransferScreen with this:
 
 Future<void> _handleTransfer() async {
-  if (!_showPinInput) {
-    setState(() {
-      _showPinInput = true;
-    });
-    return;
-  }
+  _showPinBottomSheet();
+}
 
+void _showPinBottomSheet() {
+  showModalBottomSheet(
+    context: context,
+    isScrollControlled: true,
+    builder: (BuildContext context) {
+      return Padding(
+        padding: EdgeInsets.only(
+          bottom: MediaQuery.of(context).viewInsets.bottom,
+          left: 20,
+          right: 20,
+          top: 20,
+        ),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Center(
+              child: Container(
+                width: 40,
+                height: 4,
+                margin: const EdgeInsets.only(bottom: 20),
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(2),
+                  color: Colors.grey.shade400,
+                ),
+              ),
+            ),
+            const SizedBox(height: 16),
+            const Text(
+              'Enter your transaction PIN to authorize this transfer',
+              style: TextStyle(fontSize: 14, fontWeight: FontWeight.w500),
+            ),
+            const SizedBox(height: 16),
+            PinInputFieldWidget(
+              onChanged: (v) {
+                _pin = v;
+              },
+            ),
+            const SizedBox(height: 20),
+            InkWell(
+              onTap: () {
+                Get.toNamed(Routes.verEmalPinScreen);
+              },
+              child: const Text(
+                "Forgot PIN?, Reset here",
+                style: TextStyle(fontSize: 14, fontWeight: FontWeight.w500),
+              ),
+            ),
+            const SizedBox(height: 20),
+            InkWell(
+              onTap: () {
+                Navigator.of(context).push(
+                  MaterialPageRoute(builder: (_) => resetPinPage.ResetPinPage()),
+                );
+              },
+              child: const Text(
+                "Reset Pin",
+                style: TextStyle(fontSize: 14, fontWeight: FontWeight.w500),
+              ),
+            ),
+            const SizedBox(height: 20),
+            InkWell(
+              onTap: () {
+                Get.toNamed(Routes.changePinScreen);
+              },
+              child: const Text(
+                "Change PIN",
+                style: TextStyle(fontSize: 14, fontWeight: FontWeight.w500),
+              ),
+            ),
+            const SizedBox(height: 40),
+            Container(
+              width: double.infinity,
+              child: ElevatedButton(
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: const Color(0xFF00D4B4),
+                  foregroundColor: Colors.white,
+                  padding: const EdgeInsets.symmetric(vertical: 16),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(12),
+                  ),
+                ),
+                onPressed: () {
+                  if (_pin.length == 4) {
+                    Navigator.pop(context);
+                    _processTransfer();
+                  }
+                },
+                child: const Text(
+                  "Complete Transfer",
+                  style: TextStyle(
+                    fontSize: 16,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+              ),
+            ),
+            const SizedBox(height: 20),
+          ],
+        ),
+      );
+    },
+  );
+}
+
+Future<void> _processTransfer() async {
   setState(() {
     _isTransferring = true;
   });
 
   try {
-    print('Transfer - Selected Bank: ${_selectedBank!.bankName}');
-    print('Transfer - Bank Code: ${_selectedBank!.bankCode}');
-    print('Transfer - Dom Bank Code: ${_selectedBank!.domBankCode}');
-    print('Transfer - Using bankCode: ${_selectedBank!.bankCode.toString()}');
-    
     await context.read<AccountProvider>().transferToBank(
       accountNumber: _accountNumberController.text,
       amount: _amountController.text,
       bankCode: _selectedBank!.bankCode.toString(),
       remark: _remarkController.text.isEmpty ? null : _remarkController.text,
-      pin: _pinController.text,
+      pin: _pin,
     );
 
     _showSuccessDialog();

@@ -210,7 +210,7 @@ class DashboardScreen extends StatelessWidget {
                               CategoriesWidget(
                                 onTap: () async {
                                   Navigator.pop(context); //Remove bottomsheet
-                                  
+
                                   showModalBottomSheet(
                                     context: context,
                                     shape: const RoundedRectangleBorder(

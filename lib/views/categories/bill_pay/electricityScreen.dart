@@ -12,6 +12,9 @@ import 'package:qrpay/agentlib/widgets/inputs/primary_text_input_widget.dart';
 import 'package:qrpay/agentlib/widgets/others/congratulation_widget.dart';
 import 'package:qrpay/agentlib/widgets/text_labels/custom_title_heading_widget.dart';
 import 'package:qrpay/userProviders/electricityProvider.dart';
+import 'package:qrpay/widgets/inputs/pn_nput_wdget.dart';
+import 'package:qrpay/routes/routes.dart';
+import 'package:qrpay/views/drawer/pn/resetPinProv.dart' as resetPinPage;
 
 // class NgnElectricityWidget extends StatefulWidget {
 //   final ElectricityProvider electricityProvider;
@@ -414,6 +417,7 @@ class _NgnElectricityWidgetState extends State<NgnElectricityWidget> {
   String selectedProvider = '';
   String selectedMeterType = '';
   bool meterVerified = false;
+  String _pin = '';
   final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
 
   @override
@@ -652,7 +656,21 @@ PrimaryButton(
             
 PrimaryButton(
   title: provider.isPaying ? "Processing..." : "Pay Bill",
-  onPressed: (!meterVerified || provider.isPaying) ? (){} : () async {
+  onPressed: (!meterVerified || provider.isPaying) ? (){} : () {
+    if (_canPayBill()) {
+      _showPinBottomSheet(context, provider);
+    }
+  },
+),
+              verticalSpace(Dimensions.heightSize * 2),
+            ],
+          ),
+        );
+      },
+    );
+  }
+
+  bool _canPayBill() {
     if (widget.meterNumberController.text.isEmpty) {
       StatusScreen.show(
         ifSuccess: false,
@@ -662,7 +680,7 @@ PrimaryButton(
           Navigator.of(context).pop();
         },
       );
-      return;
+      return false;
     }
 
     if (widget.amountController.text.isEmpty) {
@@ -674,7 +692,7 @@ PrimaryButton(
           Navigator.of(context).pop();
         },
       );
-      return;
+      return false;
     }
 
     if (!meterVerified) {
@@ -686,52 +704,126 @@ PrimaryButton(
           Navigator.of(context).pop();
         },
       );
-      return;
+      return false;
     }
 
-    // Get provider key from selected provider name
-    String providerKey = provider
-        .electricityProviders.entries
-        .firstWhere(
-            (entry) => entry.value == selectedProvider)
-        .key;
+    return true;
+  }
 
-    bool success = await provider.payElectricityBill(
-      serviceCategoryId: providerKey,
-      amount: widget.amountController.text,
-      meterNumber: widget.meterNumberController.text,
-      vendType: selectedMeterType,
-    );
+  void _showPinBottomSheet(BuildContext context, ElectricityProvider provider) {
+    showModalBottomSheet(
+      context: context,
+      isScrollControlled: true,
+      builder: (BuildContext context) {
+        return Padding(
+          padding: EdgeInsets.only(
+            bottom: MediaQuery.of(context).viewInsets.bottom,
+            left: Dimensions.paddingSize,
+            right: Dimensions.paddingSize,
+            top: Dimensions.paddingSize,
+          ),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Center(
+                child: Container(
+                  width: Dimensions.widthSize * 4.5,
+                  height: Dimensions.heightSize * 0.55,
+                  margin: EdgeInsets.only(
+                    top: Dimensions.heightSize,
+                    bottom: Dimensions.heightSize * 1.5,
+                  ),
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(Dimensions.radius),
+                    color: Colors.grey.shade400,
+                  ),
+                ),
+              ),
+              const SizedBox(height: 16),
+              const Text(
+                'Enter your transaction PIN to authorize this payment',
+                style: TextStyle(fontSize: 14, fontWeight: FontWeight.w500),
+              ),
+              const SizedBox(height: 16),
+              PinInputFieldWidget(
+                onChanged: (v) {
+                  _pin = v;
+                },
+              ),
+              const SizedBox(height: 20),
+              InkWell(
+                onTap: () {
+                  Get.toNamed(Routes.verEmalPinScreen);
+                },
+                child: const Text(
+                  "Forgot PIN?, Reset here",
+                  style: TextStyle(fontSize: 14, fontWeight: FontWeight.w500),
+                ),
+              ),
+              const SizedBox(height: 20),
+              InkWell(
+                onTap: () {
+                  Navigator.of(context).push(
+                    MaterialPageRoute(builder: (_) => resetPinPage.ResetPinPage()),
+                  );
+                },
+                child: const Text(
+                  "Reset Pin",
+                  style: TextStyle(fontSize: 14, fontWeight: FontWeight.w500),
+                ),
+              ),
+              const SizedBox(height: 40),
+              PrimaryButton(
+                title: "Complete Payment",
+                onPressed: () async {
+                  if (_pin.length == 4) {
+                    Navigator.pop(context);
+                    
+                    // Get provider key from selected provider name
+                    String providerKey = provider
+                        .electricityProviders.entries
+                        .firstWhere(
+                            (entry) => entry.value == selectedProvider)
+                        .key;
 
-    if (success) {
-      StatusScreen.show(
-        context: context,
-        subTitle: "Bill payment successful",
-        onPressed: () {
-          Navigator.of(context).pop();
-        },
-      );
+                    bool success = await provider.payElectricityBill(
+                      serviceCategoryId: providerKey,
+                      amount: widget.amountController.text,
+                      meterNumber: widget.meterNumberController.text,
+                      vendType: selectedMeterType,
+                    );
 
-      // Clear form after successful payment
-      widget.meterNumberController.clear();
-      widget.amountController.clear();
-      setState(() {
-        meterVerified = false;
-        selectedProvider = '';
-      });
-    } else {
-      StatusScreen.show(
-        ifSuccess: false,
-        context: context,
-        subTitle: "Payment failed, Check Your Balance",
-        onPressed: () {
-          Navigator.of(context).pop();
-        },
-      );
-    }
-  },
-),
-              verticalSpace(Dimensions.heightSize * 2),
+                    if (success) {
+                      StatusScreen.show(
+                        context: context,
+                        subTitle: "Bill payment successful",
+                        onPressed: () {
+                          Navigator.of(context).pop();
+                        },
+                      );
+
+                      // Clear form after successful payment
+                      widget.meterNumberController.clear();
+                      widget.amountController.clear();
+                      setState(() {
+                        meterVerified = false;
+                        selectedProvider = '';
+                      });
+                    } else {
+                      StatusScreen.show(
+                        ifSuccess: false,
+                        context: context,
+                        subTitle: "Payment failed, Check Your Balance",
+                        onPressed: () {
+                          Navigator.of(context).pop();
+                        },
+                      );
+                    }
+                  }
+                },
+              ),
+              const SizedBox(height: 20),
             ],
           ),
         );

@@ -2,6 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 import 'package:qrpay/userProviders/fcmbProvider.dart';
+import 'package:qrpay/widgets/inputs/pn_nput_wdget.dart';
+import 'package:qrpay/views/drawer/pn/resetPinProv.dart' as resetPinPage;
+import 'package:qrpay/routes/routes.dart';
+import 'package:get/get.dart';
 
 class ZerthPayTransferScreen extends StatefulWidget {
   const ZerthPayTransferScreen({Key? key}) : super(key: key);
@@ -13,6 +17,7 @@ class ZerthPayTransferScreen extends StatefulWidget {
 class _ZerthPayTransferScreenState extends State<ZerthPayTransferScreen>
     with TickerProviderStateMixin {
   final TextEditingController _amountController = TextEditingController();
+  String _pin = '';
   late AnimationController _animationController;
   late Animation<double> _fadeAnimation;
   late Animation<Offset> _slideAnimation;
@@ -382,7 +387,7 @@ class _ZerthPayTransferScreenState extends State<ZerthPayTransferScreen>
                     ),
                   )
                 : const Text(
-                    'Continue Transfer',
+                    'Transfer Money',
                     style: TextStyle(
                       color: Colors.white,
                       fontSize: 16,
@@ -396,6 +401,115 @@ class _ZerthPayTransferScreenState extends State<ZerthPayTransferScreen>
   }
 
   Future<void> _handleTransfer() async {
+    _showPinBottomSheet();
+  }
+
+  void _showPinBottomSheet() {
+    showModalBottomSheet(
+      context: context,
+      isScrollControlled: true,
+      builder: (BuildContext context) {
+        return Padding(
+          padding: EdgeInsets.only(
+            bottom: MediaQuery.of(context).viewInsets.bottom,
+            left: 20,
+            right: 20,
+            top: 20,
+          ),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Center(
+                child: Container(
+                  width: 40,
+                  height: 4,
+                  margin: const EdgeInsets.only(bottom: 20),
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(2),
+                    color: Colors.grey.shade400,
+                  ),
+                ),
+              ),
+              const SizedBox(height: 16),
+              const Text(
+                'Enter your transaction PIN to authorize this transfer',
+                style: TextStyle(fontSize: 14, fontWeight: FontWeight.w500),
+              ),
+              const SizedBox(height: 16),
+              PinInputFieldWidget(
+                onChanged: (v) {
+                  _pin = v;
+                },
+              ),
+              const SizedBox(height: 20),
+              InkWell(
+                onTap: () {
+                  Get.toNamed(Routes.verEmalPinScreen);
+                },
+                child: const Text(
+                  "Forgot PIN?, Reset here",
+                  style: TextStyle(fontSize: 14, fontWeight: FontWeight.w500),
+                ),
+              ),
+              const SizedBox(height: 20),
+              InkWell(
+                onTap: () {
+                  Navigator.of(context).push(
+                    MaterialPageRoute(builder: (_) => resetPinPage.ResetPinPage()),
+                  );
+                },
+                child: const Text(
+                  "Reset Pin",
+                  style: TextStyle(fontSize: 14, fontWeight: FontWeight.w500),
+                ),
+              ),
+              const SizedBox(height: 20),
+              InkWell(
+                onTap: () {
+                  Get.toNamed(Routes.changePinScreen);
+                },
+                child: const Text(
+                  "Change PIN",
+                  style: TextStyle(fontSize: 14, fontWeight: FontWeight.w500),
+                ),
+              ),
+              const SizedBox(height: 40),
+              Container(
+                width: double.infinity,
+                child: ElevatedButton(
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: const Color(0xFF00D4B4),
+                    foregroundColor: Colors.white,
+                    padding: const EdgeInsets.symmetric(vertical: 16),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(12),
+                    ),
+                  ),
+                  onPressed: () {
+                    if (_pin.length == 4) {
+                      Navigator.pop(context);
+                      _processTransfer();
+                    }
+                  },
+                  child: const Text(
+                    "Complete Transfer",
+                    style: TextStyle(
+                      fontSize: 16,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                ),
+              ),
+              const SizedBox(height: 20),
+            ],
+          ),
+        );
+      },
+    );
+  }
+
+  Future<void> _processTransfer() async {
     if (_amountController.text.isEmpty) return;
 
     setState(() {
@@ -405,6 +519,7 @@ class _ZerthPayTransferScreenState extends State<ZerthPayTransferScreen>
     try {
       await context.read<AccountProvider>().transferToZerthPayWallet(
         amount: _amountController.text,
+        pin: _pin,
       );
 
       _showSuccessDialog();
@@ -454,7 +569,7 @@ class _ZerthPayTransferScreenState extends State<ZerthPayTransferScreen>
               ),
               const SizedBox(height: 8),
               Text(
-                'Your transfer has been has been processed successfully.',
+                'Your transfer has been completed successfully.',
                 textAlign: TextAlign.center,
                 style: TextStyle(
                   color: _getSecondaryTextColor(context),
