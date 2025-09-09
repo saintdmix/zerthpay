@@ -1387,7 +1387,12 @@ class _UpdateKycScreennState extends State<UpdateKycScreenn> {
         
         print('Countries loaded: ${countries.length}');
         if (countries.isNotEmpty) {
-          selectedCountryIso3 = countries.first['iso3'] ?? '';
+          // Find Nigeria in the countries list
+          final nigeria = countries.firstWhere(
+            (country) => country['iso3'] == 'NGA',
+            orElse: () => countries.first,
+          );
+          selectedCountryIso3 = nigeria['iso3'] ?? 'NGA';
           print('Selected country ISO3: $selectedCountryIso3');
         }
       } else {

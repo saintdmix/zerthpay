@@ -344,7 +344,7 @@ void _showTransferOptions() {
             subtitle: 'Transfer to another ZerthPay user',
             onTap: () {
               Navigator.pop(context);
-              _showPinBottomSheet(context, 'zerthpay');
+              _navigateToTransferScreen('zerthpay');
             },
           ),
           const SizedBox(height: 16),
@@ -354,7 +354,7 @@ void _showTransferOptions() {
             subtitle: 'Transfer to another FCMB account',
             onTap: () {
               Navigator.pop(context);
-              _showPinBottomSheet(context, 'fcmb');
+              _navigateToTransferScreen('fcmb');
             },
           ),
           const SizedBox(height: 16),
@@ -364,7 +364,7 @@ void _showTransferOptions() {
             subtitle: 'Transfer to any Nigerian bank',
             onTap: () {
               Navigator.pop(context);
-              _showPinBottomSheet(context, 'bank');
+              _navigateToTransferScreen('bank');
             },
           ),
           const SizedBox(height: 24),
@@ -1205,100 +1205,7 @@ Widget _buildTransferOption({
     }
   }
 
-  void _showPinBottomSheet(BuildContext context, String transferType) {
-    showModalBottomSheet(
-      context: context,
-      isScrollControlled: true,
-      builder: (BuildContext context) {
-        return Padding(
-          padding: EdgeInsets.only(
-            bottom: MediaQuery.of(context).viewInsets.bottom,
-            left: 20,
-            right: 20,
-            top: 20,
-          ),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Center(
-                child: Container(
-                  width: 40,
-                  height: 4,
-                  margin: const EdgeInsets.only(bottom: 20),
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(2),
-                    color: Colors.grey.shade400,
-                  ),
-                ),
-              ),
-              const SizedBox(height: 16),
-              const Text(
-                'Enter your transaction PIN to authorize this transfer',
-                style: TextStyle(fontSize: 14, fontWeight: FontWeight.w500),
-              ),
-              const SizedBox(height: 16),
-              PinInputFieldWidget(
-                onChanged: (v) {
-                  _pin = v;
-                },
-              ),
-              const SizedBox(height: 20),
-              InkWell(
-                onTap: () {
-                  Get.toNamed(Routes.verEmalPinScreen);
-                },
-                child: const Text(
-                  "Forgot PIN?, Reset here",
-                  style: TextStyle(fontSize: 14, fontWeight: FontWeight.w500),
-                ),
-              ),
-              const SizedBox(height: 20),
-              InkWell(
-                onTap: () {
-                  Navigator.of(context).push(
-                    MaterialPageRoute(builder: (_) => resetPinPage.ResetPinPage()),
-                  );
-                },
-                child: const Text(
-                  "Reset Pin",
-                  style: TextStyle(fontSize: 14, fontWeight: FontWeight.w500),
-                ),
-              ),
-              const SizedBox(height: 40),
-              Container(
-                width: double.infinity,
-                child: ElevatedButton(
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: const Color(0xFF00D4B4),
-                    foregroundColor: Colors.white,
-                    padding: const EdgeInsets.symmetric(vertical: 16),
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(12),
-                    ),
-                  ),
-                  onPressed: () {
-                    if (_pin.length == 4) {
-                      Navigator.pop(context);
-                      _navigateToTransferScreen(transferType);
-                    }
-                  },
-                  child: const Text(
-                    "Continue Transfer",
-                    style: TextStyle(
-                      fontSize: 16,
-                      fontWeight: FontWeight.bold,
-                    ),
-                  ),
-                ),
-              ),
-              const SizedBox(height: 20),
-            ],
-          ),
-        );
-      },
-    );
-  }
+
 
   void _navigateToTransferScreen(String transferType) {
     switch (transferType) {

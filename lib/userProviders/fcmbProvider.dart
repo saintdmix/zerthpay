@@ -434,17 +434,16 @@ class AccountProvider extends ChangeNotifier {
 
   Future<Map<String, dynamic>> transferToZerthPayWallet({
     required String amount,
+    required String pin,
   }) async {
     try {
       final response = await http.post(
         Uri.parse('$BASE_URL/api/user/wallet/transfer-wallet-zerthpay'),
         headers: {
-          'Content-Type': 'application/json',
+          'Content-Type': 'application/x-www-form-urlencoded',
           'Authorization': 'Bearer $_bearerToken',
         },
-        body: json.encode({
-          'amount': amount,
-        }),
+        body: 'amount=${Uri.encodeComponent(amount)}&pin=${Uri.encodeComponent(pin)}',
       );
 
       if (response.statusCode == 200) {

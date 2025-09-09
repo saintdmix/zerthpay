@@ -364,8 +364,8 @@ class _FCMBTransferOptionsScreenState extends State<FCMBTransferOptionsScreen> {
     await accountProvider.fetchAccountDetails();
     
     if (accountProvider.currentAccount != null) {
-      // User has account, go to transfer screen
-      Get.off(() => const MyFCMBTransferScreen());
+      // User has account, go to FCMB wallet transfer screen
+      Get.off(() => const FCMBWalletTransferScreen());
     } else {
       // User doesn't have account, prompt to create
       _showCreateAccountDialog();
