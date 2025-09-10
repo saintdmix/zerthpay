@@ -371,28 +371,49 @@ class AccountProvider extends ChangeNotifier {
 
   Future<Map<String, dynamic>> transferToFCMBWallet({
     required String amount,
+    required String pin,
   }) async {
+    print("\n=== FCMB WALLET TRANSFER START ===");
+    print("Amount: $amount");
+    print("PIN: ${pin.isNotEmpty ? 'Present (${pin.length} digits)' : 'Missing'}");
+    print("Base URL: $BASE_URL");
+    print("Bearer Token: ${_bearerToken != null ? 'Present' : 'Missing'}");
+
     try {
+      final url = '$BASE_URL/api/user/wallet/transfer-zerthpay-wallet';
+      final bodyString = 'amount=${Uri.encodeComponent(amount)}&pin=${Uri.encodeComponent(pin)}';
+
+      print("Making request to: $url");
+      print("Request body: ${bodyString.replaceAll(RegExp(r'pin=[^&]*'), 'pin=****')}");
+
       final response = await http.post(
-        Uri.parse('$BASE_URL/api/user/wallet/transfer-zerthpay-wallet'),
+        Uri.parse(url),
         headers: {
-          'Content-Type': 'application/json',
+          'Content-Type': 'application/x-www-form-urlencoded',
           'Authorization': 'Bearer $_bearerToken',
         },
-        body: json.encode({
-          'amount': amount,
-        }),
+        body: bodyString,
       );
+
+      print("Response Status Code: ${response.statusCode}");
+      print("Response Body: ${response.body}");
 
       if (response.statusCode == 200) {
         final responseData = json.decode(response.body);
+        print("✅ Transfer successful! Response: $responseData");
+
         await fetchAccountDetails();
         notifyListeners();
+        print("=== FCMB WALLET TRANSFER END ===");
         return responseData;
       } else {
+        print("❌ Transfer failed with status: ${response.statusCode}");
+        print("Error response: ${response.body}");
         throw Exception('Transfer failed: ${response.body}');
       }
-    } catch (e) {
+    } catch (e, stackTrace) {
+      print("❌ Transfer error: $e");
+      print("Stack trace: $stackTrace");
       throw Exception('Transfer error: $e');
     }
   }

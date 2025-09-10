@@ -459,6 +459,9 @@ class _FCMBWalletTransferScreenState extends State<FCMBWalletTransferScreen> {
       return;
     }
 
+    // Close the PIN bottom sheet first so user can see loading indicator
+    Navigator.pop(context);
+
     setState(() {
       _isLoading = true;
     });
@@ -466,9 +469,9 @@ class _FCMBWalletTransferScreenState extends State<FCMBWalletTransferScreen> {
     try {
       await context.read<AccountProvider>().transferToFCMBWallet(
         amount: _amountController.text,
+        pin: _enteredPin,
       );
 
-      Navigator.pop(context); // Close bottom sheet
       _showSuccessDialog();
     } catch (e) {
       _showErrorDialog('Transfer failed: $e');

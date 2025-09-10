@@ -2,9 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 import 'dart:convert';
 import 'package:qrpay/backend/services/api_endpoint.dart';
-
 import 'package:qrpay/backend/local_storage/local_storage.dart';
-
 class DataTopupProvider extends ChangeNotifier {
   static const String baseUrl = "${ApiEndpoint.baseUrl}/user";
 
@@ -132,41 +130,53 @@ class DataTopupProvider extends ChangeNotifier {
     _errorMessage = '';
     notifyListeners();
 
+    print("\n=== DATA PURCHASE START ===");
+    print("Phone Number: $phoneNumber");
+    print("Network ID: $_selectedNetworkId");
+    print("Bundle: ${_selectedBundle!.name}");
+    print("Amount: ${_selectedBundle!.variationAmount}");
+    print("Bundle Code: ${_selectedBundle!.variationCode}");
+    print("PIN: ${pin != null && pin.isNotEmpty ? 'Present (${pin.length} digits)' : 'Missing'}");
+    print("Base URL: $baseUrl");
+    print("Bearer Token: ${_bearerToken != null ? 'Present' : 'Missing'}");
+
     try {
-      final requestBody = {
-        'amount': _selectedBundle!.variationAmount,
-        'bundleCode': _selectedBundle!.variationCode,
-        'serviceCategoryId': _selectedNetworkId,
-        'phoneNumber': phoneNumber,
-      };
-      
-      // Add PIN if provided
-      if (pin != null && pin.isNotEmpty) {
-        requestBody['pin'] = pin;
-      }
+      // Use form-encoded format like TV provider
+      final bodyString = 'amount=${Uri.encodeComponent(_selectedBundle!.variationAmount)}&bundleCode=${Uri.encodeComponent(_selectedBundle!.variationCode)}&serviceCategoryId=${Uri.encodeComponent(_selectedNetworkId)}&phoneNumber=${Uri.encodeComponent(phoneNumber)}${pin != null && pin.isNotEmpty ? '&pin=${Uri.encodeComponent(pin)}' : ''}';
+
+      print("Request body: ${bodyString.replaceAll(RegExp(r'pin=[^&]*'), 'pin=****')}");
 
       final response = await http.post(
         Uri.parse('$baseUrl/bill-pay/data/purchase-bundle'),
         headers: {
           'Authorization': 'Bearer $_bearerToken',
-          'Content-Type': 'application/json',
+          'Content-Type': 'application/x-www-form-urlencoded',
         },
-        body: json.encode(requestBody),
+        body: bodyString,
       );
+
+      print("Response Status Code: ${response.statusCode}");
+      print("Response Body: ${response.body}");
 
       if (response.statusCode == 200) {
         final jsonResponse = json.decode(response.body);
+        print("✅ Purchase successful! Response: $jsonResponse");
         return PurchaseResponse.fromJson(jsonResponse['data']);
       } else {
+        print("❌ Purchase failed with status: ${response.statusCode}");
+        print("Error response: ${response.body}");
         _errorMessage = 'Purchase failed';
         return null;
       }
-    } catch (e) {
+    } catch (e, stackTrace) {
+      print("❌ Purchase error: $e");
+      print("Stack trace: $stackTrace");
       _errorMessage = 'Network error: $e';
       return null;
     } finally {
       _isPurchasing = false;
       notifyListeners();
+      print("=== DATA PURCHASE END ===");
     }
   }
 

@@ -252,12 +252,12 @@ class _NgnAirtimeTopupWidgetState extends State<NgnAirtimeTopupWidget> {
                 onPressed: () async {
                   if (_pin.length == 4) {
                     Navigator.pop(bottomSheetContext);
-                                      final success = await airtimeProvider.purchaseAirtime(
-                    serviceCategoryId: serviceId,
-                    amount: widget.amountController.text,
-                    phoneNumber: widget.phoneNumberController.text,
-                    pin: _pin,
-                  );
+                    final success = await airtimeProvider.purchaseAirtime(
+                      serviceCategoryId: serviceId,
+                      amount: widget.amountController.text,
+                      phoneNumber: widget.phoneNumberController.text,
+                      pin: _pin,
+                    );
 
                     if (success) {
                       StatusScreen.show(

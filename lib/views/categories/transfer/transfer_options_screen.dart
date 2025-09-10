@@ -11,6 +11,7 @@ import 'package:qrpay/views/fcmb/fcmb_to_fcmb_transfer_screen.dart';
 import 'package:qrpay/views/fcmb/accountScreen.dart';
 import 'package:qrpay/userProviders/fcmbProvider.dart';
 import 'package:qrpay/widgets/appbar/appbar_widget.dart';
+import 'package:qrpay/views/categories/transfer/fcmb_transfer_explanation_screen.dart';
 
 class TransferOptionsScreen extends StatefulWidget {
   const TransferOptionsScreen({super.key});
@@ -243,14 +244,14 @@ class _TransferOptionsScreenState extends State<TransferOptionsScreen> {
           verticalSpace(Dimensions.heightSize * 2),
           
           _transferOptionCard(
-            context: context,
-            icon: Icons.account_balance,
-            title: "Zerth to Other Banks",
-            subtitle: "Transfer to any bank account",
-            onTap: () {
-              Get.to(() => const FCMBTransferOptionsScreen());
-            },
-          ),
+           context: context,
+           icon: Icons.account_balance,
+           title: "Zerth to Other Banks",
+           subtitle: "Transfer to any bank account",
+           onTap: () {
+             Get.to(() => const FCMBTransferExplanationScreen());
+           },
+         ),
           
           // Direct bank transfer option commented out - users must go through FCMB first
           // This ensures proper transfer flow: ZerthPay -> FCMB -> Other Banks

@@ -79,6 +79,14 @@ class AirtimeProvider extends ChangeNotifier {
     _errorMessage = null;
     notifyListeners();
 
+    print("\n=== AIRTIME PURCHASE START ===");
+    print("Service Category ID: $serviceCategoryId");
+    print("Amount: $amount");
+    print("Phone Number: $phoneNumber");
+    print("PIN: ${pin.isNotEmpty ? 'Present (${pin.length} digits)' : 'Missing'}");
+    print("Base URL: $baseUrl");
+    print("Bearer Token: ${_bearerToken != null ? 'Present' : 'Missing'}");
+
     try {
       final response = await http.post(
         Uri.parse('$baseUrl/mobile-topup/automatic-ngn/buy-airtime-safe'),
@@ -95,24 +103,54 @@ class AirtimeProvider extends ChangeNotifier {
         }),
       );
 
+      print("Response Status Code: ${response.statusCode}");
+      print("Response Body: ${response.body}");
+
       if (response.statusCode == 200) {
         final data = json.decode(response.body);
-        // Check if the purchase was successful based on your API response structure
-        // You might need to adjust this based on your actual API response
+        print("✅ Airtime purchase successful! Response: $data");
         _errorMessage = null;
         return true;
       } else {
         final errorData = json.decode(response.body);
-        _errorMessage =
-            errorData['message']["error"][0] ?? 'Purchase failed: ${response.statusCode}';
+        print("❌ Airtime purchase failed. Error data: $errorData");
+
+        // Handle different error response formats safely
+        String errorMessage = 'Purchase failed: ${response.statusCode}';
+
+        try {
+          if (errorData['message'] != null) {
+            if (errorData['message'] is Map && errorData['message']['error'] != null) {
+              final errorField = errorData['message']['error'];
+              if (errorField is List && errorField.isNotEmpty) {
+                errorMessage = errorField[0].toString();
+              } else if (errorField is String) {
+                errorMessage = errorField;
+              }
+            } else if (errorData['message'] is String) {
+              errorMessage = errorData['message'];
+            }
+          } else if (errorData['error'] != null) {
+            errorMessage = errorData['error'].toString();
+          }
+        } catch (parseError) {
+          print("Error parsing error response: $parseError");
+          errorMessage = 'Purchase failed: ${response.statusCode}';
+        }
+
+        print("Final error message: $errorMessage");
+        _errorMessage = errorMessage;
         return false;
       }
-    } catch (e) {
+    } catch (e, stackTrace) {
+      print("❌ Airtime purchase error: $e");
+      print("Stack trace: $stackTrace");
       _errorMessage = 'Network error: $e';
       return false;
     } finally {
       _isPurchaseLoading = false;
       notifyListeners();
+      print("=== AIRTIME PURCHASE END ===");
     }
   }
 
