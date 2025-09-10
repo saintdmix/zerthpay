@@ -16,7 +16,7 @@ import 'package:qrpay/agentlib/widgets/others/congratulation_widget.dart';
 import 'package:qrpay/agentlib/widgets/text_labels/title_heading4_widget.dart';
 
 class ResetPasswordScreen extends StatelessWidget {
-  ResetPasswordScreen({Key? key}) : super(key: key);
+  ResetPasswordScreen({super.key});
   final controller = Get.put(ResetPasswordController());
 
   final _resetFormKey = GlobalKey<FormState>();

@@ -143,7 +143,7 @@ class PassiveLivenessScreen extends StatelessWidget {
       await Future.delayed(const Duration(seconds: 2));
       
       // Navigate to result screen with success
-      Get.offAll(() => KYCResultScreen(
+      Get.offAll(() => const KYCResultScreen(
         isApproved: true,
         message: 'Your identity has been successfully verified!',
       ));

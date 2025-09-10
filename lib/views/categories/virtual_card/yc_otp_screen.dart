@@ -56,8 +56,8 @@ class KycOtpScreen extends StatelessWidget {
           verticalSpace(Dimensions.heightSize * 0.7),
           Column(
             crossAxisAlignment: crossStart,
-            children: [
-              const TitleHeading4Widget(
+            children: const [
+              TitleHeading4Widget(
                 text: Strings.enterTheOTPCodeSendTo,
               ),
               TitleHeading4Widget(

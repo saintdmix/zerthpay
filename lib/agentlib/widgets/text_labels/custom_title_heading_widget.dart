@@ -5,7 +5,7 @@ import 'package:qrpay/agentlib/language/language_controller.dart';
 
 class CustomTitleHeadingWidget extends StatelessWidget {
   CustomTitleHeadingWidget({
-    Key? key,
+    super.key,
     required this.text,
     this.textAlign,
     this.textOverflow,
@@ -13,7 +13,7 @@ class CustomTitleHeadingWidget extends StatelessWidget {
     this.opacity = 1.0,
     required this.style,
     this.maxLines,
-  }) : super(key: key);
+  });
 
   final String text;
   final TextAlign? textAlign;

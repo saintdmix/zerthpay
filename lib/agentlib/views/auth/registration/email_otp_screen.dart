@@ -19,7 +19,7 @@ import 'package:qrpay/agentlib/widgets/buttons/primary_button.dart';
 import 'package:qrpay/agentlib/widgets/text_labels/title_heading4_widget.dart';
 
 class EmailOtpScreen extends StatelessWidget {
-  EmailOtpScreen({Key? key}) : super(key: key);
+  EmailOtpScreen({super.key});
   final controller = Get.put(EmailOtpController());
   final emailOtpFormKey = GlobalKey<FormState>();
   final signupController = Get.put(RegistrationController());

@@ -23,7 +23,7 @@ class RecipientPhoneNumberInputWidget extends StatefulWidget {
   final TextEditingController controller;
 
   const RecipientPhoneNumberInputWidget({
-    Key? key,
+    super.key,
     required this.controller,
     required this.hint,
     this.isValidator = true,
@@ -34,7 +34,7 @@ class RecipientPhoneNumberInputWidget extends StatefulWidget {
     required this.countryCode,
     this.keyBoardType,
     this.textInputAction,
-  }) : super(key: key);
+  });
 
   @override
   State<RecipientPhoneNumberInputWidget> createState() =>

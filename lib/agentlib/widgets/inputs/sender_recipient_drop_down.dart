@@ -16,10 +16,10 @@ class SenderRecipientDropDown extends StatelessWidget {
 
   const SenderRecipientDropDown({
     required this.itemsList,
-    Key? key,
+    super.key,
     required this.selectMethod,
     this.onChanged,
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {

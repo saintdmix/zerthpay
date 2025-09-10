@@ -8,7 +8,7 @@ import 'package:qrpay/agentlib/controller/app_settings/app_settings_controller.d
 import 'package:qrpay/agentlib/language/language_controller.dart';
 
 class SplashScreen extends StatelessWidget {
-  SplashScreen({Key? key}) : super(key: key);
+  SplashScreen({super.key});
   final controller = Get.put(AgentAppSettingsController());
   final languageController = Get.find<AgentLanguageController>();
   @override

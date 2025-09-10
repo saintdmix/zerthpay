@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:qrpay/agentlib/utils/basic_screen_imports.dart';
 
 class DepositTutorialScreen extends StatelessWidget {
-  const DepositTutorialScreen({Key? key}) : super(key: key);
+  const DepositTutorialScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -236,7 +236,7 @@ class DepositTutorialScreen extends StatelessWidget {
                 ),
               ],
             ),
-          )).toList(),
+          )),
           
           const SizedBox(height: 16),
           
@@ -289,7 +289,7 @@ class DepositTutorialScreen extends StatelessWidget {
                 ],
               ),
             );
-          }).toList(),
+          }),
         ],
       ),
     );

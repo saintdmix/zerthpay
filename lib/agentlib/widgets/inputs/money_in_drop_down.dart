@@ -25,7 +25,7 @@ class MoneyInInputWithDropdown extends StatefulWidget {
   final Rxn<MainUserWallet> selectWallet;
 
   const MoneyInInputWithDropdown({
-    Key? key,
+    super.key,
     required this.controller,
     required this.hint,
     this.icon = "",
@@ -34,7 +34,7 @@ class MoneyInInputWithDropdown extends StatefulWidget {
     this.paddings,
     required this.label,
     required this.selectWallet,
-  }) : super(key: key);
+  });
 
   @override
   State<MoneyInInputWithDropdown> createState() => _PrimaryInputWidgetState();

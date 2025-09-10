@@ -5,11 +5,11 @@ import 'package:qrpay/agentlib/utils/basic_screen_imports.dart';
 
 class ProfileCountryCodePickerWidget extends StatelessWidget {
   const ProfileCountryCodePickerWidget({
-    Key? key,
+    super.key,
     required this.controller,
     this.onChanged,
     this.initialSelection,
-  }) : super(key: key);
+  });
 
   final TextEditingController controller;
   final ValueChanged? onChanged;

@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:qrpay/backend/local_storage/local_storage.dart';
 import 'package:qrpay/backend/model/categories/virtual_card/virtual_account/init_va_model.dart';
 import 'package:qrpay/backend/model/categories/virtual_card/virtual_account/virtual_account_model.dart';
 import 'package:qrpay/backend/services/safehaven/safehaven_servce.dart';

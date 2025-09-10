@@ -6,13 +6,13 @@ import 'package:qrpay/agentlib/utils/dimensions.dart';
 
 class SecondaryButton extends StatelessWidget {
   const SecondaryButton({
-    Key? key,
+    super.key,
     required this.title,
     required this.onPressed,
     required this.borderColorName,
     required this.borderWidth,
     required this.backgroundColorName,
-  }) : super(key: key);
+  });
   final String title;
   final VoidCallback onPressed;
   final Color borderColorName;

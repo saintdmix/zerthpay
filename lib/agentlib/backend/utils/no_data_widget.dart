@@ -7,7 +7,7 @@ import 'package:qrpay/agentlib/utils/custom_color.dart';
 import 'package:qrpay/agentlib/utils/dimensions.dart';
 
 class NoDataWidget extends StatelessWidget {
-  const NoDataWidget({Key? key, this.title}) : super(key: key);
+  const NoDataWidget({super.key, this.title});
   final String? title;
 
   @override

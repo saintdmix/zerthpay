@@ -4,6 +4,8 @@ import 'package:provider/provider.dart';
 import 'package:qrpay/userProviders/depositProvideres.dart';
 
 class BankTransferScreen extends StatefulWidget {
+  const BankTransferScreen({super.key});
+
   @override
   _BankTransferScreenState createState() => _BankTransferScreenState();
 }
@@ -22,7 +24,7 @@ class _BankTransferScreenState extends State<BankTransferScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text(
+        title: const Text(
           'Bank Transfer',
           style: TextStyle(
             fontWeight: FontWeight.w600,
@@ -38,8 +40,8 @@ class _BankTransferScreenState extends State<BankTransferScreen> {
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  CircularProgressIndicator(),
-                  SizedBox(height: 16),
+                  const CircularProgressIndicator(),
+                  const SizedBox(height: 16),
                   Text(
                     'Generating account details...',
                     style: TextStyle(
@@ -57,27 +59,27 @@ class _BankTransferScreenState extends State<BankTransferScreen> {
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  Icon(
+                  const Icon(
                     Icons.error_outline,
                     size: 64,
                     color: Colors.red,
                   ),
-                  SizedBox(height: 16),
+                  const SizedBox(height: 16),
                   Text(
                     provider.error!,
-                    style: TextStyle(
+                    style: const TextStyle(
                       fontSize: 16,
                       color: Colors.red,
                     ),
                     textAlign: TextAlign.center,
                   ),
-                  SizedBox(height: 16),
+                  const SizedBox(height: 16),
                   ElevatedButton(
                     onPressed: () {
                       provider.clearError();
                       provider.createStaticAccount();
                     },
-                    child: Text('Retry'),
+                    child: const Text('Retry'),
                   ),
                 ],
               ),
@@ -95,7 +97,7 @@ class _BankTransferScreenState extends State<BankTransferScreen> {
             );
           }
           
-          return Center(
+          return const Center(
             child: Text('Something went wrong'),
           );
         },
@@ -110,23 +112,23 @@ class BankTransferDetails extends StatelessWidget {
   final String accountName;
   
   const BankTransferDetails({
-    Key? key,
+    super.key,
     required this.accountNumber,
     required this.accountName,
-  }) : super(key: key);
+  });
   
   @override
   Widget build(BuildContext context) {
     final isDarkMode = Theme.of(context).brightness == Brightness.dark;
     
     return SingleChildScrollView(
-      padding: EdgeInsets.all(20),
+      padding: const EdgeInsets.all(20),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           // Header
           Container(
-            padding: EdgeInsets.all(20),
+            padding: const EdgeInsets.all(20),
             decoration: BoxDecoration(
               color: Theme.of(context).primaryColor.withOpacity(0.1),
               borderRadius: BorderRadius.circular(12),
@@ -137,7 +139,7 @@ class BankTransferDetails extends StatelessWidget {
                   Icons.info_outline,
                   color: Theme.of(context).primaryColor,
                 ),
-                SizedBox(width: 12),
+                const SizedBox(width: 12),
                 Expanded(
                   child: Text(
                     'Transfer money to this account to fund your wallet',
@@ -152,7 +154,7 @@ class BankTransferDetails extends StatelessWidget {
             ),
           ),
           
-          SizedBox(height: 24),
+          const SizedBox(height: 24),
           
           // Account Details Card
           Card(
@@ -161,7 +163,7 @@ class BankTransferDetails extends StatelessWidget {
               borderRadius: BorderRadius.circular(12),
             ),
             child: Padding(
-              padding: EdgeInsets.all(24),
+              padding: const EdgeInsets.all(24),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -173,7 +175,7 @@ class BankTransferDetails extends StatelessWidget {
                       color: isDarkMode ? Colors.white : Colors.black87,
                     ),
                   ),
-                  SizedBox(height: 20),
+                  const SizedBox(height: 20),
                   
                   // Account Number
                   AccountDetailRow(
@@ -182,7 +184,7 @@ class BankTransferDetails extends StatelessWidget {
                     copyable: true,
                   ),
                   
-                  SizedBox(height: 16),
+                  const SizedBox(height: 16),
                   
                   // Account Name
                   AccountDetailRow(
@@ -191,10 +193,10 @@ class BankTransferDetails extends StatelessWidget {
                     copyable: false,
                   ),
                   
-                  SizedBox(height: 16),
+                  const SizedBox(height: 16),
                   
                   // Bank Name (assuming it's a fixed bank)
-                  AccountDetailRow(
+                  const AccountDetailRow(
                     label: 'Bank Name',
                     value: 'Providus Bank',
                     copyable: false,
@@ -204,7 +206,7 @@ class BankTransferDetails extends StatelessWidget {
             ),
           ),
           
-          SizedBox(height: 24),
+          const SizedBox(height: 24),
           
           // Instructions
           Card(
@@ -213,7 +215,7 @@ class BankTransferDetails extends StatelessWidget {
               borderRadius: BorderRadius.circular(12),
             ),
             child: Padding(
-              padding: EdgeInsets.all(20),
+              padding: const EdgeInsets.all(20),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -225,16 +227,16 @@ class BankTransferDetails extends StatelessWidget {
                       color: isDarkMode ? Colors.white : Colors.black87,
                     ),
                   ),
-                  SizedBox(height: 12),
-                  InstructionItem(
+                  const SizedBox(height: 12),
+                  const InstructionItem(
                     number: '1',
                     text: 'Copy the account number above',
                   ),
-                  InstructionItem(
+                  const InstructionItem(
                     number: '2',
                     text: 'Transfer from your bank to this account',
                   ),
-                  InstructionItem(
+                  const InstructionItem(
                     number: '3',
                     text: 'Your wallet will be credited instantly',
                   ),
@@ -243,7 +245,7 @@ class BankTransferDetails extends StatelessWidget {
             ),
           ),
           
-          SizedBox(height: 24),
+          const SizedBox(height: 24),
           
           // Done Button
           SizedBox(
@@ -254,12 +256,12 @@ class BankTransferDetails extends StatelessWidget {
                 Navigator.pop(context);
               },
               style: ElevatedButton.styleFrom(
-                padding: EdgeInsets.symmetric(vertical: 16),
+                padding: const EdgeInsets.symmetric(vertical: 16),
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(8),
                 ),
               ),
-              child: Text(
+              child: const Text(
                 'Done',
                 style: TextStyle(
                   fontSize: 16,
@@ -281,18 +283,18 @@ class AccountDetailRow extends StatelessWidget {
   final bool copyable;
   
   const AccountDetailRow({
-    Key? key,
+    super.key,
     required this.label,
     required this.value,
     required this.copyable,
-  }) : super(key: key);
+  });
   
   void _copyToClipboard(BuildContext context) {
     Clipboard.setData(ClipboardData(text: value));
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
         content: Text('$label copied to clipboard'),
-        duration: Duration(seconds: 2),
+        duration: const Duration(seconds: 2),
         backgroundColor: Theme.of(context).primaryColor,
       ),
     );
@@ -313,7 +315,7 @@ class AccountDetailRow extends StatelessWidget {
             fontWeight: FontWeight.w500,
           ),
         ),
-        SizedBox(height: 4),
+        const SizedBox(height: 4),
         Row(
           children: [
             Expanded(
@@ -327,11 +329,11 @@ class AccountDetailRow extends StatelessWidget {
               ),
             ),
             if (copyable) ...[
-              SizedBox(width: 8),
+              const SizedBox(width: 8),
               GestureDetector(
                 onTap: () => _copyToClipboard(context),
                 child: Container(
-                  padding: EdgeInsets.all(8),
+                  padding: const EdgeInsets.all(8),
                   decoration: BoxDecoration(
                     color: Theme.of(context).primaryColor.withOpacity(0.1),
                     borderRadius: BorderRadius.circular(6),
@@ -357,17 +359,17 @@ class InstructionItem extends StatelessWidget {
   final String text;
   
   const InstructionItem({
-    Key? key,
+    super.key,
     required this.number,
     required this.text,
-  }) : super(key: key);
+  });
   
   @override
   Widget build(BuildContext context) {
     final isDarkMode = Theme.of(context).brightness == Brightness.dark;
     
     return Padding(
-      padding: EdgeInsets.only(bottom: 8),
+      padding: const EdgeInsets.only(bottom: 8),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -381,7 +383,7 @@ class InstructionItem extends StatelessWidget {
             child: Center(
               child: Text(
                 number,
-                style: TextStyle(
+                style: const TextStyle(
                   color: Colors.white,
                   fontWeight: FontWeight.bold,
                   fontSize: 12,
@@ -389,7 +391,7 @@ class InstructionItem extends StatelessWidget {
               ),
             ),
           ),
-          SizedBox(width: 12),
+          const SizedBox(width: 12),
           Expanded(
             child: Text(
               text,

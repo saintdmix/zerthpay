@@ -31,7 +31,7 @@ class _FCMBDashboardScreenState extends State<FCMBDashboardScreen>
   late Animation<double> _fadeAnimation;
   late Animation<Offset> _slideAnimation;
   bool _isBalanceVisible = true;
-  String _pin = '';
+  final String _pin = '';
   final UpdateProfileController _profileController = Get.put(UpdateProfileController());
 
   @override
@@ -454,7 +454,7 @@ Widget _buildTransferOption({
           }
 
           if (provider.currentAccount == null && !provider.isLoading) {
-            return CreateAccountScreen();
+            return const CreateAccountScreen();
           }
 
           return AnimatedBuilder(
@@ -469,10 +469,10 @@ Widget _buildTransferOption({
                       children: [
                         _buildHeader(provider),
                         _buildBalanceCard(provider),
-                                             SizedBox(height:20),
+                                             const SizedBox(height:20),
 
                         _buildQuickActions(),
-                        SizedBox(height:20),
+                        const SizedBox(height:20),
                         _buildRecentTransactions(provider),
                       ],
                     ),
@@ -671,7 +671,7 @@ Widget _buildTransferOption({
                       if (provider.currentAccount?.account != null) {
                         Clipboard.setData(ClipboardData(text: provider.currentAccount!.account));
                         ScaffoldMessenger.of(context).showSnackBar(
-                          SnackBar(
+                          const SnackBar(
                             content: Text('Account number copied to clipboard'),
                             backgroundColor: Color(0xFF00D4B4),
                             duration: Duration(seconds: 2),
@@ -680,7 +680,7 @@ Widget _buildTransferOption({
                       }
                     },
                     child: Container(
-                      padding: EdgeInsets.all(4),
+                      padding: const EdgeInsets.all(4),
                       child: Icon(
                         Icons.copy,
                         color: Colors.white.withOpacity(0.8),
@@ -918,7 +918,7 @@ Widget _buildTransferOption({
   void _showAddAccountDialog() {
     showDialog(
       context: context,
-      builder: (context) => CreateAccountDialog(),
+      builder: (context) => const CreateAccountDialog(),
     );
   }
 

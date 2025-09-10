@@ -23,7 +23,7 @@ import 'package:qrpay/merchantlib/widgets/text_labels/title_heading3_widget.dart
 import 'package:qrpay/merchantlib/widgets/text_labels/title_heading4_widget.dart';
 
 class CustomDrawer extends StatelessWidget {
-  CustomDrawer({Key? key}) : super(key: key);
+  CustomDrawer({super.key});
   final controller = Get.put(UpdateProfileController());
   final dashBoardController = Get.put(DashBoardController());
   final logOutController = Get.put(LogOutController());

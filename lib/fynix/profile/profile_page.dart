@@ -3,7 +3,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
-import 'package:percent_indicator/circular_percent_indicator.dart';
 import 'package:qrpay/fynix/constants.dart';
 import 'package:qrpay/fynix/list_tile_card.dart';
 import 'package:qrpay/backend/services/api_endpoint.dart';

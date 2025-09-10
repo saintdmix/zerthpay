@@ -134,7 +134,7 @@ class SafeHavenVirtualAccount {
 }
 
 class VirtualAccountScreen extends StatefulWidget {
-  const VirtualAccountScreen({Key? key}) : super(key: key);
+  const VirtualAccountScreen({super.key});
 
   @override
   State<VirtualAccountScreen> createState() => _VirtualAccountScreenState();
@@ -195,7 +195,7 @@ Widget _buildBody(BuildContext context, VirtualAccountProvider provider) {
   }
 
   Widget _buildLoadingWidget() {
-    return Center(
+    return const Center(
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
@@ -203,7 +203,7 @@ Widget _buildBody(BuildContext context, VirtualAccountProvider provider) {
             valueColor:
                 AlwaysStoppedAnimation<Color>(CustomColor.primaryDarkColor),
           ),
-          const SizedBox(height: 16),
+          SizedBox(height: 16),
           Text(
             'Setting up your virtual account...',
             style: TextStyle(
@@ -266,7 +266,7 @@ Widget _buildOtpAndDobWidget(
                         color: CustomColor.primaryDarkColor.withOpacity(0.1),
                         borderRadius: BorderRadius.circular(8),
                       ),
-                      child: Icon(
+                      child: const Icon(
                         Icons.sms_outlined,
                         size: 24,
                         color: CustomColor.primaryDarkColor,
@@ -326,15 +326,15 @@ Widget _buildOtpAndDobWidget(
                   ),
                 ),
                 const SizedBox(height: 12),
-                Row(
+                const Row(
                   children: [
                     Icon(
                       Icons.info_outline,
                       size: 16,
                       color: CustomColor.primaryTextColor,
                     ),
-                    const SizedBox(width: 8),
-                    const Expanded(
+                    SizedBox(width: 8),
+                    Expanded(
                       child: Text(
                         'Enter the 6-digit code sent to your registered phone',
                         style: TextStyle(
@@ -378,7 +378,7 @@ Widget _buildOtpAndDobWidget(
                         color: CustomColor.primaryDarkColor.withOpacity(0.1),
                         borderRadius: BorderRadius.circular(8),
                       ),
-                      child: Icon(
+                      child: const Icon(
                         Icons.calendar_today_outlined,
                         size: 24,
                         color: CustomColor.primaryDarkColor,
@@ -432,7 +432,7 @@ Widget _buildOtpAndDobWidget(
                             ),
                           ),
                         ),
-                        Icon(
+                        const Icon(
                           Icons.arrow_drop_down,
                           color: CustomColor.primaryDarkColor,
                           size: 24,
@@ -498,17 +498,17 @@ Widget _buildOtpAndDobWidget(
                 ),
                 elevation: 2,
               ),
-              child: Row(
+              child: const Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  const Text(
+                  Text(
                     'Create Virtual Account',
                     style: TextStyle(
                       fontSize: 16,
                       fontWeight: FontWeight.w600,
                     ),
                   ),
-                  const SizedBox(width: 8),
+                  SizedBox(width: 8),
                   Icon(
                     Icons.arrow_forward,
                     size: 20,
@@ -544,13 +544,13 @@ Widget _buildOtpAndDobWidget(
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          Icon(
+          const Icon(
             Icons.security,
             size: 64,
             color: CustomColor.yellowColor,
           ),
           const SizedBox(height: 24),
-          Text(
+          const Text(
             'KYC Verification Required',
             style: TextStyle(
               fontSize: 24,
@@ -560,7 +560,7 @@ Widget _buildOtpAndDobWidget(
             textAlign: TextAlign.center,
           ),
           const SizedBox(height: 16),
-          Text(
+          const Text(
             'You must update your BVN or NIN in your KYC data before proceeding.',
             style: TextStyle(
               fontSize: 16,
@@ -572,7 +572,7 @@ Widget _buildOtpAndDobWidget(
           ElevatedButton(
             onPressed: () {
               Navigator.push(context,
-                  MaterialPageRoute(builder: (context) => UpdateKycScreenn()));
+                  MaterialPageRoute(builder: (context) => const UpdateKycScreenn()));
             },
             style: ElevatedButton.styleFrom(
               backgroundColor: CustomColor.primaryDarkColor,
@@ -603,14 +603,14 @@ Widget _buildOtpAndDobWidget(
               borderRadius: BorderRadius.circular(12),
               border: Border.all(color: CustomColor.greenColor),
             ),
-            child: Column(
+            child: const Column(
               children: [
                 Icon(
                   Icons.check_circle,
                   size: 64,
                   color: CustomColor.greenColor,
                 ),
-                const SizedBox(height: 16),
+                SizedBox(height: 16),
                 Text(
                   'Virtual Account Created Successfully!',
                   style: TextStyle(
@@ -690,7 +690,7 @@ Widget _buildOtpAndDobWidget(
         children: [
           Text(
             title,
-            style: TextStyle(
+            style: const TextStyle(
               fontSize: 18,
               fontWeight: FontWeight.bold,
               color: CustomColor.primaryLightTextColor,
@@ -701,7 +701,7 @@ Widget _buildOtpAndDobWidget(
                 padding: const EdgeInsets.only(bottom: 4),
                 child: Text(
                   detail,
-                  style: TextStyle(
+                  style: const TextStyle(
                     fontSize: 14,
                     color: CustomColor.primaryTextColor,
                   ),
@@ -717,13 +717,13 @@ Widget _buildOtpAndDobWidget(
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          Icon(
+          const Icon(
             Icons.error_outline,
             size: 64,
             color: CustomColor.redColor,
           ),
           const SizedBox(height: 24),
-          Text(
+          const Text(
             'Something went wrong',
             style: TextStyle(
               fontSize: 24,
@@ -734,7 +734,7 @@ Widget _buildOtpAndDobWidget(
           const SizedBox(height: 16),
           Text(
             provider.errorMessage ?? 'An unknown error occurred',
-            style: TextStyle(
+            style: const TextStyle(
               fontSize: 16,
               color: CustomColor.primaryTextColor,
             ),
@@ -768,14 +768,14 @@ Widget _buildOtpAndDobWidget(
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(16),
           ),
-          title: Row(
+          title: const Row(
             children: [
               Icon(
                 Icons.warning_amber_rounded,
                 color: CustomColor.yellowColor,
                 size: 28,
               ),
-              const SizedBox(width: 12),
+              SizedBox(width: 12),
               Expanded(
                 child: Text(
                   'Virtual Account Charges',
@@ -792,7 +792,7 @@ Widget _buildOtpAndDobWidget(
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(
+              const Text(
                 'Please note that creating a virtual account will incur charges. By proceeding, you agree to the following:',
                 style: TextStyle(
                   fontSize: 16,
@@ -819,7 +819,7 @@ Widget _buildOtpAndDobWidget(
                 ),
               ),
               const SizedBox(height: 16),
-              Text(
+              const Text(
                 'Do you want to proceed with creating your virtual account?',
                 style: TextStyle(
                   fontSize: 16,
@@ -879,7 +879,7 @@ Widget _buildOtpAndDobWidget(
         alignment: Alignment.centerLeft,
         child: Text(
           text,
-          style: TextStyle(
+          style: const TextStyle(
             fontSize: 14,
             color: CustomColor.primaryTextColor,
             height: 1.3,
@@ -900,13 +900,12 @@ Widget _buildOtpAndDobWidget(
       builder: (BuildContext context, Widget? child) {
         return Theme(
           data: Theme.of(context).copyWith(
-            colorScheme: ColorScheme.light(
+            colorScheme: const ColorScheme.light(
               primary: CustomColor.primaryDarkColor,
               onPrimary: CustomColor.whiteColor,
               surface: CustomColor.whiteColor,
               onSurface: CustomColor.primaryLightTextColor,
-            ),
-            dialogBackgroundColor: CustomColor.whiteColor,
+            ), dialogTheme: DialogThemeData(backgroundColor: CustomColor.whiteColor),
           ),
           child: child!,
         );

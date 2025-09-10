@@ -6,8 +6,7 @@ class CheckInternetConnectionWidget extends StatelessWidget {
   final Widget widget;
 
   const CheckInternetConnectionWidget(
-      {Key? key, required this.snapshot, required this.widget})
-      : super(key: key);
+      {super.key, required this.snapshot, required this.widget});
 
   @override
   Widget build(BuildContext context) {

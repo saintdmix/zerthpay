@@ -12,7 +12,7 @@ import 'package:qrpay/views/categories/add_money/deposit/depositMethods.dart';
 
 import '../../../../paycom/paycom_dashboard.dart';
 class DepositTypeSelectionScreen extends StatefulWidget {
-  const DepositTypeSelectionScreen({Key? key}) : super(key: key);
+  const DepositTypeSelectionScreen({super.key});
 
   @override
   _DepositTypeSelectionScreenState createState() => _DepositTypeSelectionScreenState();
@@ -169,7 +169,7 @@ class _DepositTypeSelectionScreenState extends State<DepositTypeSelectionScreen>
                   BoxShadow(
                     color: Colors.black.withOpacity(0.1),
                     blurRadius: 8,
-                    offset: Offset(0, 2),
+                    offset: const Offset(0, 2),
                   ),
                 ]
               : null,

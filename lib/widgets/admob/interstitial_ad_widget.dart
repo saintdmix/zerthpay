@@ -1,6 +1,4 @@
-import 'package:flutter/material.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
-import 'dart:io';
 
 import 'package:qrpay/widgets/admob/admob_service.dart';
 

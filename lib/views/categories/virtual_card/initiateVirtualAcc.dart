@@ -325,15 +325,15 @@ Widget _buildOtpAndDobWidget(
                   ),
                 ),
                 const SizedBox(height: 12),
-                Row(
+                const Row(
                   children: [
                     Icon(
                       Icons.info_outline,
                       size: 16,
                       color: CustomColor.primaryTextColor,
                     ),
-                    const SizedBox(width: 8),
-                    const Expanded(
+                    SizedBox(width: 8),
+                    Expanded(
                       child: Text(
                         'Enter the 6-digit code sent to your registered phone',
                         style: TextStyle(
@@ -497,17 +497,17 @@ Widget _buildOtpAndDobWidget(
                 ),
                 elevation: 2,
               ),
-              child: Row(
+              child: const Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  const Text(
+                  Text(
                     'Create Virtual Account',
                     style: TextStyle(
                       fontSize: 16,
                       fontWeight: FontWeight.w600,
                     ),
                   ),
-                  const SizedBox(width: 8),
+                  SizedBox(width: 8),
                   Icon(
                     Icons.arrow_forward,
                     size: 20,
@@ -856,8 +856,7 @@ Widget _buildOtpAndDobWidget(
               onPrimary: CustomColor.whiteColor,
               surface: CustomColor.whiteColor,
               onSurface: CustomColor.primaryLightTextColor,
-            ),
-            dialogBackgroundColor: CustomColor.whiteColor,
+            ), dialogTheme: DialogThemeData(backgroundColor: CustomColor.whiteColor),
           ),
           child: child!,
         );

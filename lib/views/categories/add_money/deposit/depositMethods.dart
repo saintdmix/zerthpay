@@ -3,13 +3,15 @@ import 'package:qrpay/views/categories/add_money/add_money_screen.dart';
 import 'package:qrpay/views/categories/add_money/deposit/bankTransfer.dart';
 
 class DepositMethodScreen extends StatelessWidget {
+  const DepositMethodScreen({super.key});
+
   @override
   Widget build(BuildContext context) {
     final isDarkMode = Theme.of(context).brightness == Brightness.dark;
     
     return Scaffold(
       appBar: AppBar(
-        title: Text(
+        title: const Text(
           'Deposit Method',
           style: TextStyle(
             fontWeight: FontWeight.w600,
@@ -19,7 +21,7 @@ class DepositMethodScreen extends StatelessWidget {
         elevation: 0,
       ),
       body: Padding(
-        padding: EdgeInsets.all(20),
+        padding: const EdgeInsets.all(20),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -31,7 +33,7 @@ class DepositMethodScreen extends StatelessWidget {
                 color: isDarkMode ? Colors.white : Colors.black87,
               ),
             ),
-            SizedBox(height: 8),
+            const SizedBox(height: 8),
             Text(
               'Choose your preferred deposit method',
               style: TextStyle(
@@ -39,7 +41,7 @@ class DepositMethodScreen extends StatelessWidget {
                 color: isDarkMode ? Colors.grey[300] : Colors.grey[600],
               ),
             ),
-            SizedBox(height: 40),
+            const SizedBox(height: 40),
             
             // Bank Transfer Option
             DepositOptionCard(
@@ -56,7 +58,7 @@ class DepositMethodScreen extends StatelessWidget {
               },
             ),
             
-            SizedBox(height: 16),
+            const SizedBox(height: 16),
             
             // ZerthPay Option
             DepositOptionCard(
@@ -85,12 +87,12 @@ class DepositOptionCard extends StatelessWidget {
   final VoidCallback onTap;
   
   const DepositOptionCard({
-    Key? key,
+    super.key,
     required this.title,
     required this.subtitle,
     required this.icon,
     required this.onTap,
-  }) : super(key: key);
+  });
   
   @override
   Widget build(BuildContext context) {
@@ -105,11 +107,11 @@ class DepositOptionCard extends StatelessWidget {
         onTap: onTap,
         borderRadius: BorderRadius.circular(12),
         child: Padding(
-          padding: EdgeInsets.all(20),
+          padding: const EdgeInsets.all(20),
           child: Row(
             children: [
               Container(
-                padding: EdgeInsets.all(12),
+                padding: const EdgeInsets.all(12),
                 decoration: BoxDecoration(
                   color: Theme.of(context).primaryColor.withOpacity(0.1),
                   borderRadius: BorderRadius.circular(8),
@@ -120,7 +122,7 @@ class DepositOptionCard extends StatelessWidget {
                   size: 24,
                 ),
               ),
-              SizedBox(width: 16),
+              const SizedBox(width: 16),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -133,7 +135,7 @@ class DepositOptionCard extends StatelessWidget {
                         color: isDarkMode ? Colors.white : Colors.black87,
                       ),
                     ),
-                    SizedBox(height: 4),
+                    const SizedBox(height: 4),
                     Text(
                       subtitle,
                       style: TextStyle(

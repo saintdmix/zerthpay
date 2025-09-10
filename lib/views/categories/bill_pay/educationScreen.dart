@@ -22,11 +22,11 @@ class NgnEducationWidget extends StatefulWidget {
   final TextEditingController profileIdController;
 
   const NgnEducationWidget({
-    Key? key,
+    super.key,
     required this.educationProvider,
     required this.phoneNumberController,
     required this.profileIdController,
-  }) : super(key: key);
+  });
 
   @override
   State<NgnEducationWidget> createState() => _NgnEducationWidgetState();
@@ -209,8 +209,15 @@ class _NgnEducationWidgetState extends State<NgnEducationWidget> {
             provider.isPurchasing
                 ? const Center(child: CircularProgressIndicator())
                 : PrimaryButton(
-                    title: "Purchase Education Pin",
-                    onPressed: _canPurchase() ? () => _showPinBottomSheet(context, provider) : () {},
+                    title: "Purchase Education Pin".tr,
+                    onPressed: _canPurchase()
+                        ? () {
+                            final selectedProvider = provider.educationProviders
+                                .firstWhere((p) => p.name == selectedEducationType);
+                            _showPinBottomSheet(
+                                context, provider, selectedProvider.key, selectedPayment!);
+                          }
+                        : () {},
                   ),
 
             // Error Message
@@ -297,18 +304,15 @@ class _NgnEducationWidgetState extends State<NgnEducationWidget> {
     );
   }
 
-  Future<void> _purchaseEducation(EducationProvider provider) async {
-    if (selectedPayment == null) return;
-
-    final selectedProvider = provider.educationProviders
-        .firstWhere((provider) => provider.name == selectedEducationType);
-
+  Future<void> _purchaseEducation(EducationProvider provider, String billType,
+      EducationPayment payment, String pin) async {
     final success = await provider.purchaseEducation(
-      payment: selectedPayment!.variationCode,
-      billType: selectedProvider.key,
-      amount: selectedPayment!.variationAmount,
+      payment: payment.variationCode,
+      billType: billType,
+      amount: payment.variationAmount,
       phoneNumber: widget.phoneNumberController.text,
       profileId: widget.profileIdController.text,
+      pin: pin,
     );
 
     if (success) {
@@ -339,14 +343,15 @@ class _NgnEducationWidgetState extends State<NgnEducationWidget> {
     }
   }
 
-  void _showPinBottomSheet(BuildContext context, EducationProvider provider) {
+  void _showPinBottomSheet(BuildContext context, EducationProvider provider,
+      String billType, EducationPayment payment) {
     showModalBottomSheet(
       context: context,
       isScrollControlled: true,
-      builder: (BuildContext context) {
+      builder: (BuildContext bottomSheetContext) {
         return Padding(
           padding: EdgeInsets.only(
-            bottom: MediaQuery.of(context).viewInsets.bottom,
+            bottom: MediaQuery.of(bottomSheetContext).viewInsets.bottom,
             left: Dimensions.paddingSize,
             right: Dimensions.paddingSize,
             top: Dimensions.paddingSize,
@@ -407,8 +412,8 @@ class _NgnEducationWidgetState extends State<NgnEducationWidget> {
                 title: "Complete Purchase",
                 onPressed: () async {
                   if (_pin.length == 4) {
-                    Navigator.pop(context);
-                    await _purchaseEducation(provider);
+                    Navigator.pop(bottomSheetContext);
+                    await _purchaseEducation(provider, billType, payment, _pin);
                   }
                 },
               ),

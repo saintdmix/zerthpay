@@ -5,7 +5,6 @@ import 'package:qrpay/backend/utils/custom_loading_api.dart';
 import 'package:qrpay/backend/utils/custom_snackbar.dart';
 import 'package:qrpay/custom_assets/assets.gen.dart';
 import 'package:qrpay/routes/routes.dart';
-import 'package:qrpay/widgets/admob/admob_service.dart';
 import 'package:qrpay/utils/custom_color.dart';
 import 'package:qrpay/utils/dimensions.dart';
 import 'package:qrpay/utils/responsive_layout.dart';
@@ -15,7 +14,6 @@ import 'package:qrpay/widgets/appbar/appbar_widget.dart';
 import 'package:qrpay/widgets/buttons/primary_button.dart';
 import 'package:qrpay/widgets/inputs/input_with_dropdown.dart';
 import 'package:qrpay/widgets/inputs/primary_input_filed.dart';
-import 'package:google_mobile_ads/google_mobile_ads.dart';
 
 import '../../../controller/categories/send_money/send_money_controller.dart';
 import '../../../language/english.dart';

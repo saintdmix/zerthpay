@@ -5,6 +5,8 @@ import 'dart:io';
 import 'package:qrpay/widgets/admob/admob_service.dart';
 
 class NativeAdWidget extends StatefulWidget {
+  const NativeAdWidget({super.key});
+
   @override
   _NativeAdWidgetState createState() => _NativeAdWidgetState();
 }

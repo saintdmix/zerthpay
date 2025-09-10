@@ -77,7 +77,7 @@ Future<bool> verifyMeterNumber({
   notifyListeners();
 
   try {
-    print("this is what i am passing ${meterNumber}, ${serviceCategoryId} , ${meterType}");
+    print("this is what i am passing $meterNumber, $serviceCategoryId , $meterType");
 
     final response = await http.post(
       Uri.parse('$baseUrl/bill-pay/electricity/verify-meter'),
@@ -124,6 +124,7 @@ Future<bool> verifyMeterNumber({
     required String amount,
     required String meterNumber,
     required String vendType,
+    required String pin,
   }) async {
     _isPaying = true;
     notifyListeners();
@@ -143,6 +144,7 @@ Future<bool> verifyMeterNumber({
           'amount': amount,
           'meterNumber': meterNumber,
           'vendType': vendType,
+          'pin': pin,
         }),
       );
 

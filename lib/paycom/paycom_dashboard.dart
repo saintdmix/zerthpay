@@ -23,6 +23,8 @@ import '../merchantlib/utils/strings.dart';
 class PaycomDashboard extends StatelessWidget {
   final controller = Get.put(DashBoardController());
 
+  PaycomDashboard({super.key});
+
   @override
   Widget build(BuildContext context) {
 
@@ -128,7 +130,7 @@ class PaycomDashboard extends StatelessWidget {
                                 controller.setObscure();
 
                               },
-                              child: Icon(Icons.remove_red_eye_outlined)),
+                              child: const Icon(Icons.remove_red_eye_outlined)),
                         ],
                       ),
                       const Text(
@@ -213,7 +215,7 @@ class PaycomDashboard extends StatelessWidget {
                     height: 39.08,
                   ),
                 ),
-                SizedBox(width: 16,),
+                const SizedBox(width: 16,),
                 Text(
                   'Hi, ${controller.dashBoardModel.data.user.fullname}',
                   style: const TextStyle(
@@ -223,7 +225,7 @@ class PaycomDashboard extends StatelessWidget {
                     color: Colors.white,
                   ),
                 ),
-                Spacer(),
+                const Spacer(),
                 InkWell(
                   onTap: () => Get.toNamed(Routes.notificationScreen),
                   child: Image.asset(

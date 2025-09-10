@@ -380,7 +380,7 @@ class PayScribeVirtualCardScreen extends StatelessWidget {
               text: Strings.fund,
               onTap: () {
                 if (controller.cardInfoModel.data.myCard.isNotEmpty) {
-                  Get.to(() => PayScribeAddFundScreen(
+                  Get.to(() => const PayScribeAddFundScreen(
                         appBarTitle: Strings.addFund,
                       ));
                 }

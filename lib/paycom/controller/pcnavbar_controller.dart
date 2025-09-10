@@ -9,7 +9,7 @@ import '../../widgets/drawer/drawer_widget.dart';
 
 class PCNavbarController extends GetxController {
   final RxInt selectedIndex = 0.obs;
-  final List page = [PaycomDashboard(),QRCodeScreen(), TransactionLogScreen(),DrawerScreen(),];
+  final List page = [PaycomDashboard(),const QRCodeScreen(), TransactionLogScreen(),DrawerScreen(),];
 
   void selectedPage(int index) {
     selectedIndex.value = index;

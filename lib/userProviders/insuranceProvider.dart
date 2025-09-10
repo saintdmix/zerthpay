@@ -213,6 +213,7 @@ class InsuranceProvider extends ChangeNotifier {
     required String lga,
     required String email,
     required String amount,
+    required String pin,
   }) async {
     _isPurchaseLoading = true;
     _errorMessage = '';
@@ -243,6 +244,7 @@ class InsuranceProvider extends ChangeNotifier {
           'lga': lga,
           'email': email,
           'amount': amount,
+          'pin': pin,
         }),
       );
       print("this is the reposne of insurance  ${response.body}");
@@ -250,7 +252,15 @@ class InsuranceProvider extends ChangeNotifier {
         final Map<String, dynamic> jsonData = json.decode(response.body);
         return jsonData;
       } else {
-        _errorMessage = '${json.decode(response.body)["message"]["error"][0]}';
+        final errorResponse = json.decode(response.body);
+        final errorValue = errorResponse['message']['error'];
+        if (errorValue is List) {
+          _errorMessage = errorValue.isNotEmpty ? errorValue[0] : 'Purchase failed';
+        } else if (errorValue is String) {
+          _errorMessage = errorValue;
+        } else {
+          _errorMessage = 'Purchase failed';
+        }
         return null;
       }
     } catch (e) {

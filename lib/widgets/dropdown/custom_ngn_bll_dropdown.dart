@@ -5,7 +5,6 @@ import 'package:get/get.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:qrpay/backend/model/categories/ngn_bll_model/ngn_bll_model.dart';
 
-import '../../backend/model/categories/bill_pay_model/bill_pay_model.dart';
 import '../../utils/custom_color.dart';
 import '../../utils/custom_style.dart';
 import '../../utils/dimensions.dart';

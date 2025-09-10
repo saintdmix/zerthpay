@@ -11,9 +11,9 @@ class CryptoMinimumAmountScreen extends StatefulWidget {
   final CryptoCurrency currency;
 
   const CryptoMinimumAmountScreen({
-    Key? key,
+    super.key,
     required this.currency,
-  }) : super(key: key);
+  });
 
   @override
   _CryptoMinimumAmountScreenState createState() =>
@@ -86,7 +86,7 @@ class _CryptoMinimumAmountScreenState extends State<CryptoMinimumAmountScreen> {
                   child: Column(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      Icon(
+                      const Icon(
                         Icons.error_outline,
                         color: CustomColor.yellowColor,
                         size: 60,
@@ -232,7 +232,7 @@ class _CryptoMinimumAmountScreenState extends State<CryptoMinimumAmountScreen> {
                       isDarkMode,
                     ),
 
-                    SizedBox(height: 20),
+                    const SizedBox(height: 20),
 
                     // Continue Button
                     SizedBox(

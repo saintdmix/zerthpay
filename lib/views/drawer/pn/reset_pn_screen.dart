@@ -56,7 +56,7 @@ class ResetPinScreen extends StatelessWidget {
             fontWeight: FontWeight.w600,
           ),
           verticalSpace(17),
-          TitleHeading4Widget(
+          const TitleHeading4Widget(
             text: 'New PIN',
             fontWeight: FontWeight.w600,
           ),
@@ -67,7 +67,7 @@ class ResetPinScreen extends StatelessWidget {
             },
           ),
           verticalSpace(Dimensions.heightSize),
-          TitleHeading4Widget(
+          const TitleHeading4Widget(
             text: 'Confirm Pin',
             fontWeight: FontWeight.w600,
           ),

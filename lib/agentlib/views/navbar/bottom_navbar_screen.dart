@@ -19,7 +19,7 @@ class BottomNavBarScreen extends StatelessWidget {
   final bottomNavBarController = Get.put(NavbarController(), permanent: false);
   final GlobalKey<ScaffoldState> scaffoldKey = GlobalKey();
 
-  BottomNavBarScreen({Key? key}) : super(key: key);
+  BottomNavBarScreen({super.key});
 
   @override
   Widget build(BuildContext context) {

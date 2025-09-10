@@ -8,7 +8,7 @@ import 'package:qrpay/routes/routes.dart';
 import 'package:get/get.dart';
 
 class FCMBToFCMBTransferScreen extends StatefulWidget {
-  const FCMBToFCMBTransferScreen({Key? key}) : super(key: key);
+  const FCMBToFCMBTransferScreen({super.key});
 
   @override
   _FCMBToFCMBTransferScreenState createState() => _FCMBToFCMBTransferScreenState();
@@ -274,9 +274,9 @@ class _FCMBToFCMBTransferScreenState extends State<FCMBToFCMBTransferScreen>
                 fontWeight: FontWeight.w500,
               ),
               decoration: InputDecoration(
-                prefixIcon: Icon(
+                prefixIcon: const Icon(
                   Icons.account_box,
-                  color: const Color(0xFF00D4B4),
+                  color: Color(0xFF00D4B4),
                   size: 20,
                 ),
                 hintText: 'Enter 10-digit account number',
@@ -430,9 +430,9 @@ class _FCMBToFCMBTransferScreenState extends State<FCMBToFCMBTransferScreen>
                 fontSize: 16,
               ),
               decoration: InputDecoration(
-                prefixIcon: Icon(
+                prefixIcon: const Icon(
                   Icons.message_outlined,
-                  color: const Color(0xFF00D4B4),
+                  color: Color(0xFF00D4B4),
                   size: 20,
                 ),
                 hintText: 'Enter transfer description',
@@ -571,7 +571,7 @@ class _FCMBToFCMBTransferScreenState extends State<FCMBToFCMBTransferScreen>
                 ),
               ),
               const SizedBox(height: 40),
-              Container(
+              SizedBox(
                 width: double.infinity,
                 child: ElevatedButton(
                   style: ElevatedButton.styleFrom(

@@ -17,7 +17,7 @@ import 'package:qrpay/agentlib/widgets/appbar/appbar_widget.dart';
 
 
 class RequestMoneyQRCodeScreen extends StatefulWidget {
-  const RequestMoneyQRCodeScreen({Key? key}) : super(key: key);
+  const RequestMoneyQRCodeScreen({super.key});
 
   @override
   ScanScreenState createState() => ScanScreenState();

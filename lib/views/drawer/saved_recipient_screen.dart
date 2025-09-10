@@ -31,7 +31,7 @@ class SaveRecipientScreen extends StatelessWidget {
             onPressed: () {
               Get.toNamed(Routes.addRecipientScreen);
             }),
-        appBar: AppBarWidget(
+        appBar: const AppBarWidget(
           text: Strings.savedReceipients,
         ),
         body: Obx(() => controller.isLoading

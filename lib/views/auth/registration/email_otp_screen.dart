@@ -5,7 +5,6 @@ import 'package:qrpay/utils/basic_screen_imports.dart';
 
 import '../../../controller/auth/registration/otp_email_controoler.dart';
 import '../../../controller/auth/registration/registration_controller.dart';
-import '../../../routes/routes.dart';
 import '../../../utils/responsive_layout.dart';
 import '../../../widgets/appbar/back_button.dart';
 

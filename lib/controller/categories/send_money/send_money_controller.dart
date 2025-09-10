@@ -260,15 +260,7 @@ Future<CommonSuccessModel?> sendMoneyProcess(context) async {
       return null;
     }
 
-    if (selectSenderWallet.value!.currency == null) {
-      log.e('Sender wallet currency is null');
-      CustomSnackBar.error('Sender wallet currency is invalid');
-      _isSendMoneyLoading.value = false;
-      return null;
-    }
-
-    if (selectSenderWallet.value!.currency.code == null ||
-        selectSenderWallet.value!.currency.code.isEmpty) {
+    if (selectSenderWallet.value!.currency.code.isEmpty) {
       log.e('Sender wallet currency code is null or empty');
       CustomSnackBar.error('Sender wallet currency code is invalid');
       _isSendMoneyLoading.value = false;
@@ -282,15 +274,7 @@ Future<CommonSuccessModel?> sendMoneyProcess(context) async {
       return null;
     }
 
-    if (selectReceiverWallet.value!.currency == null) {
-      log.e('Receiver wallet currency is null');
-      CustomSnackBar.error('Receiver wallet currency is invalid');
-      _isSendMoneyLoading.value = false;
-      return null;
-    }
-
-    if (selectReceiverWallet.value!.currency.code == null ||
-        selectReceiverWallet.value!.currency.code.isEmpty) {
+    if (selectReceiverWallet.value!.currency.code.isEmpty) {
       log.e('Receiver wallet currency code is null or empty');
       CustomSnackBar.error('Receiver wallet currency code is invalid');
       _isSendMoneyLoading.value = false;

@@ -8,11 +8,8 @@ import 'package:qrpay/utils/responsive_layout.dart';
 import 'package:qrpay/utils/size.dart';
 import 'package:qrpay/widgets/appbar/appbar_widget.dart';
 import 'package:qrpay/widgets/buttons/primary_button.dart';
-import 'package:qrpay/widgets/inputs/password_input_widget.dart';
 import 'package:qrpay/widgets/inputs/pn_nput_wdget.dart';
 
-import '../../../controller/drawer/change_password_controller.dart';
-import '../../../language/english.dart';
 import '../../../routes/routes.dart';
 import '../../../widgets/others/congratulation_widget.dart';
 import '../../../widgets/text_labels/title_heading4_widget.dart';

@@ -60,7 +60,7 @@ class _PrimaryInputWidgetState extends State<ExchangeMoneyInputWithDropdown> {
     super.dispose();
   }
 
-  final languageController = Get.put(AgentLanguageController());
+  final languageController = Get.find<AgentLanguageController>();
 
   @override
   Widget build(BuildContext context) {

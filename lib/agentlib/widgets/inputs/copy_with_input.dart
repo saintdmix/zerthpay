@@ -23,10 +23,10 @@ class CopyInputWidget extends StatefulWidget {
   final VoidCallback? onTap;
   final Color? suffixColor;
   final sendMoneyController = Get.put(SendMoneyController());
-  final languageController = Get.put(AgentLanguageController());
+  final languageController = Get.find<AgentLanguageController>();
 
   CopyInputWidget({
-    Key? key,
+    super.key,
     required this.controller,
     required this.hint,
     this.icon = "",
@@ -37,7 +37,7 @@ class CopyInputWidget extends StatefulWidget {
     this.onTap,
     required this.suffixIcon,
     this.suffixColor,
-  }) : super(key: key);
+  });
 
   @override
   State<CopyInputWidget> createState() => _PrimaryInputWidgetState();

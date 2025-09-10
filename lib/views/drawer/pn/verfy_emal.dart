@@ -48,7 +48,7 @@ class VerifyEmailPinScreen extends StatelessWidget {
     return Column(
       children: [
         verticalSpace(Dimensions.heightSize * 2),
-        TitleHeading4Widget(
+        const TitleHeading4Widget(
           text:
               'Confirm and verify your email in order to reset your pin, an otp will be sent to your email address below. ',
           fontWeight: FontWeight.w600,

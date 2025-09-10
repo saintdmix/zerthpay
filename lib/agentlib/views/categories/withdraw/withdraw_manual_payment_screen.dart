@@ -49,7 +49,7 @@ class WithdrawManualPaymentScreen extends StatelessWidget {
             _descriptionWidget(context),
             ...controller.inputFields.map((element) {
               return element;
-            }).toList(),
+            }),
             _buttonWidget(context)
           ],
         ),

@@ -21,7 +21,7 @@ import 'package:qrpay/merchantlib/widgets/text_labels/title_heading2_widget.dart
 import 'package:qrpay/merchantlib/widgets/text_labels/title_heading4_widget.dart';
 
 class ResetOtpScreen extends StatelessWidget {
-  ResetOtpScreen({Key? key}) : super(key: key);
+  ResetOtpScreen({super.key});
   final controller = Get.put(ResetOtpController());
   final _otpFormKey = GlobalKey<FormState>();
   final signInController = Get.put(MerchantSignInController());

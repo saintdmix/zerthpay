@@ -124,7 +124,7 @@ class FynxLoginPage extends StatelessWidget {
                 SizedBox(
                   height: 24.h,
                 ),
-                controller.isLoading == true ? CustomLoadingAPI() :  PrimaryButton(
+                controller.isLoading == true ? const CustomLoadingAPI() :  PrimaryButton(
                   title: Strings.signIn,
                   onPressed: () {
                     controller.loginProcess();

@@ -19,7 +19,7 @@ import 'package:qrpay/agentlib/widgets/others/congratulation_widget.dart';
 import 'package:qrpay/agentlib/widgets/text_labels/title_heading4_widget.dart';
 
 class Otp2FaScreen extends StatelessWidget {
-  Otp2FaScreen({Key? key}) : super(key: key);
+  Otp2FaScreen({super.key});
   final controller = Get.put(TwoFaOtpController());
   final otpFormKey = GlobalKey<FormState>();
 

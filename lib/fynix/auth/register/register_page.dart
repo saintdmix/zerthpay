@@ -1,9 +1,7 @@
-import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:provider/provider.dart';
 import 'package:qrpay/fynix/components/c_text_form_field.dart';
 import 'package:qrpay/fynix/constants.dart';
 import 'package:qrpay/language/english.dart';

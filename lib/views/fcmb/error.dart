@@ -6,15 +6,15 @@ class ErrorBottomSheet extends StatelessWidget {
   final String? details;
 
   const ErrorBottomSheet({
-    Key? key,
+    super.key,
     required this.message,
     this.details,
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {
     return Container(
-      decoration: BoxDecoration(
+      decoration: const BoxDecoration(
         color: Color(0xFF2A2D3A),
         borderRadius: BorderRadius.only(
           topLeft: Radius.circular(20),
@@ -22,7 +22,7 @@ class ErrorBottomSheet extends StatelessWidget {
         ),
       ),
       child: Padding(
-        padding: EdgeInsets.all(24),
+        padding: const EdgeInsets.all(24),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
@@ -34,21 +34,21 @@ class ErrorBottomSheet extends StatelessWidget {
                 borderRadius: BorderRadius.circular(2),
               ),
             ),
-            SizedBox(height: 20),
+            const SizedBox(height: 20),
             Container(
-              padding: EdgeInsets.all(16),
+              padding: const EdgeInsets.all(16),
               decoration: BoxDecoration(
                 color: Colors.red.withOpacity(0.1),
                 borderRadius: BorderRadius.circular(50),
               ),
-              child: Icon(
+              child: const Icon(
                 Icons.error_outline,
                 color: Colors.red,
                 size: 32,
               ),
             ),
-            SizedBox(height: 16),
-            Text(
+            const SizedBox(height: 16),
+            const Text(
               'Error',
               style: TextStyle(
                 color: Colors.white,
@@ -56,7 +56,7 @@ class ErrorBottomSheet extends StatelessWidget {
                 fontWeight: FontWeight.bold,
               ),
             ),
-            SizedBox(height: 12),
+            const SizedBox(height: 12),
             Text(
               message,
               textAlign: TextAlign.center,
@@ -67,11 +67,11 @@ class ErrorBottomSheet extends StatelessWidget {
               ),
             ),
             if (details != null) ...[
-              SizedBox(height: 12),
+              const SizedBox(height: 12),
               Container(
-                padding: EdgeInsets.all(12),
+                padding: const EdgeInsets.all(12),
                 decoration: BoxDecoration(
-                  color: Color(0xFF1A1B23),
+                  color: const Color(0xFF1A1B23),
                   borderRadius: BorderRadius.circular(8),
                 ),
                 child: Text(
@@ -84,19 +84,19 @@ class ErrorBottomSheet extends StatelessWidget {
                 ),
               ),
             ],
-            SizedBox(height: 24),
+            const SizedBox(height: 24),
             GestureDetector(
               onTap: () => Navigator.pop(context),
               child: Container(
                 width: double.infinity,
-                padding: EdgeInsets.all(16),
+                padding: const EdgeInsets.all(16),
                 decoration: BoxDecoration(
-                  gradient: LinearGradient(
+                  gradient: const LinearGradient(
                     colors: [Color(0xFF00D4B4), Color(0xFF007A6B)],
                   ),
                   borderRadius: BorderRadius.circular(12),
                 ),
-                child: Text(
+                child: const Text(
                   'OK',
                   textAlign: TextAlign.center,
                   style: TextStyle(

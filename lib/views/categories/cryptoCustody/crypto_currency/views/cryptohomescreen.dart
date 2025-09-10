@@ -37,7 +37,7 @@ class _HomescreenCryptState extends State<HomescreenCrypt>
     with TickerProviderStateMixin {
   bool _isvisible = false;
   bool _iscopied = true;
-  TextEditingController _searchController = TextEditingController();
+  final TextEditingController _searchController = TextEditingController();
 
   late AnimationController _fadeController;
   late AnimationController _slideController;
@@ -258,7 +258,7 @@ final image =
                             key: ValueKey(_iscopied),
                             onTap: () => _copyUserId(cryptoProvider),
                             child: Container(
-                              padding: EdgeInsets.all(4),
+                              padding: const EdgeInsets.all(4),
                               decoration: BoxDecoration(
                                 color: CustomColor.primaryLightColor
                                     .withOpacity(0.1),
@@ -345,7 +345,7 @@ Widget _buildWalletSection(BuildContext context,
                         });
                       },
                       child: Container(
-                        padding: EdgeInsets.all(6),
+                        padding: const EdgeInsets.all(6),
                         decoration: BoxDecoration(
                           color: CustomColor.primaryLightColor.withOpacity(0.1),
                           borderRadius: BorderRadius.circular(6),
@@ -386,7 +386,7 @@ Widget _buildWalletSection(BuildContext context,
               SizedBox(height: h * 0.04),
 
               // Action Buttons - Fixed Overflow Issue
-              Container(
+              SizedBox(
                 width: double.infinity,
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.spaceAround,

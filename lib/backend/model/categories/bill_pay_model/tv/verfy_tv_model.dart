@@ -80,9 +80,9 @@ class ResponseData {
 
   Map<String, dynamic> toJson() {
     final Map<String, dynamic> data = <String, dynamic>{};
-    data['status'] = this.status;
-    data['name'] = this.name;
-    data['customernumber'] = this.customernumber;
+    data['status'] = status;
+    data['name'] = name;
+    data['customernumber'] = customernumber;
     return data;
   }
 }

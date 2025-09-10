@@ -24,7 +24,7 @@ class ApiService {
   static Future<InitiateCreateResponse> initiateCreate() async {
     try {
       final response = await http.get(
-        Uri.parse('${baseUrl}/user/virtual-account/initiate-create'),
+        Uri.parse('$baseUrl/user/virtual-account/initiate-create'),
         headers: {
           'Content-Type': 'application/json',
           // Add your authentication headers here if needed
@@ -55,7 +55,7 @@ log("this is the reposne for initiate ${response.body}");
       }
 
       final response = await http.post(
-        Uri.parse('${baseUrl}/user/virtual-account/create'),
+        Uri.parse('$baseUrl/user/virtual-account/create'),
         headers: {
           'Content-Type': 'application/json',
           // Add your authentication headers here if needed

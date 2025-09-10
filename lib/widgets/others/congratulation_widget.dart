@@ -68,7 +68,7 @@ class StatusScreen {
                           borderColor: CustomColor.secondaryLightColor,
                           buttonColor: CustomColor.secondaryLightColor,
                         )
-                      : SizedBox(),
+                      : const SizedBox(),
                   verticalSpace(22),
                   PrimaryButton(
                     title: Strings.okay.tr,

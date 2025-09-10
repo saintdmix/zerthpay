@@ -9,7 +9,7 @@ import 'package:qrpay/Tsaro/navigation/tsara_nav_controller.dart';
 import '../../routes/routes.dart';
 
 class NavigationPage extends StatelessWidget {
-   NavigationPage({Key? key}) : super(key: key);
+   NavigationPage({super.key});
 
   final controller = Get.put(TsaroNavController(), permanent: false);
   final GlobalKey<ScaffoldState> scaffoldKey = GlobalKey();
@@ -20,7 +20,7 @@ class NavigationPage extends StatelessWidget {
           body: Center(
             child: controller.selectedIndex.value == 2 ?
       SingleChildScrollView(
-      child: Container(
+      child: SizedBox(
       height: 790,
       child: controller.widgetOptions.elementAt(controller.selectedIndex.value),)) : controller.widgetOptions.elementAt(controller.selectedIndex.value),
           ),

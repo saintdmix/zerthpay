@@ -8,7 +8,7 @@ import 'package:qrpay/routes/routes.dart';
 import 'package:get/get.dart';
 
 class ZerthPayTransferScreen extends StatefulWidget {
-  const ZerthPayTransferScreen({Key? key}) : super(key: key);
+  const ZerthPayTransferScreen({super.key});
 
   @override
   _ZerthPayTransferScreenState createState() => _ZerthPayTransferScreenState();
@@ -475,7 +475,7 @@ class _ZerthPayTransferScreenState extends State<ZerthPayTransferScreen>
                 ),
               ),
               const SizedBox(height: 40),
-              Container(
+              SizedBox(
                 width: double.infinity,
                 child: ElevatedButton(
                   style: ElevatedButton.styleFrom(

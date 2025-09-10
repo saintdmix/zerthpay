@@ -248,7 +248,13 @@ class _NgnDataTopupWidgetState extends State<NgnDataTopupWidget> {
                 title: dataProvider.isPurchasing
                     ? "Processing..."
                     : "Purchase Data",
-                onPressed: dataProvider.isPurchasing ? () {} : () => _showPinBottomSheet(context, dataProvider),
+                onPressed: dataProvider.isPurchasing
+                    ? () {}
+                    : () => _showPinBottomSheet(
+                          context,
+                          dataProvider,
+                          phoneNumber: widget.phoneNumberController.text,
+                        ),
               ),
             ],
 
@@ -259,19 +265,10 @@ class _NgnDataTopupWidgetState extends State<NgnDataTopupWidget> {
     );
   }
 
-  void _handlePurchase(DataTopupProvider dataProvider, String pin) async {
-    if (widget.phoneNumberController.text.isEmpty) {
-      _showSnackBar("Please enter phone number", isError: true);
-      return;
-    }
-
-    if (pin.length != 4) {
-      _showSnackBar("Please enter a valid 4-digit PIN", isError: true);
-      return;
-    }
-
+  void _handlePurchase(DataTopupProvider dataProvider,
+      {required String pin, required String phoneNumber}) async {
     final result = await dataProvider.purchaseBundle(
-      widget.phoneNumberController.text,
+      phoneNumber,
       pin: pin,
     );
 
@@ -327,14 +324,15 @@ class _NgnDataTopupWidgetState extends State<NgnDataTopupWidget> {
     );
   }
 
-  void _showPinBottomSheet(BuildContext context, DataTopupProvider dataProvider) {
+  void _showPinBottomSheet(BuildContext context, DataTopupProvider dataProvider,
+      {required String phoneNumber}) {
     showModalBottomSheet(
       context: context,
       isScrollControlled: true,
-      builder: (BuildContext context) {
+      builder: (BuildContext bottomSheetContext) {
         return Padding(
           padding: EdgeInsets.only(
-            bottom: MediaQuery.of(context).viewInsets.bottom,
+            bottom: MediaQuery.of(bottomSheetContext).viewInsets.bottom,
             left: Dimensions.paddingSize,
             right: Dimensions.paddingSize,
             top: Dimensions.paddingSize,
@@ -395,8 +393,9 @@ class _NgnDataTopupWidgetState extends State<NgnDataTopupWidget> {
                 title: "Complete Purchase",
                 onPressed: () async {
                   if (_pin.length == 4) {
-                    Navigator.pop(context);
-                    _handlePurchase(dataProvider, _pin);
+                    Navigator.pop(bottomSheetContext);
+                    _handlePurchase(dataProvider,
+                        pin: _pin, phoneNumber: phoneNumber);
                   } else {
                     ScaffoldMessenger.of(context).showSnackBar(
                       const SnackBar(

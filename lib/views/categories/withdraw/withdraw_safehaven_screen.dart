@@ -26,7 +26,7 @@ import '../../../widgets/others/congratulation_widget.dart';
 class WithdrawSafeHavenScreen extends StatefulWidget {
   final bool autoFillAccount;
   
-  WithdrawSafeHavenScreen({super.key, this.autoFillAccount = false});
+  const WithdrawSafeHavenScreen({super.key, this.autoFillAccount = false});
 
   @override
   State<WithdrawSafeHavenScreen> createState() => _WithdrawSafeHavenScreenState();
@@ -132,7 +132,7 @@ class _WithdrawSafeHavenScreenState extends State<WithdrawSafeHavenScreen> {
               verticalSpace(Dimensions.heightSize * .8),
               controller.isInsertLoading
                   ? const CustomLoadingAPI()
-                  : SizedBox(),
+                  : const SizedBox(),
               verticalSpace(Dimensions.heightSize * .8),
               PrimaryInputWidget(
                 controller: controller.beneficiaryNameController,

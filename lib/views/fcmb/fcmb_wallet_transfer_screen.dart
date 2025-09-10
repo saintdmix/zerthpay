@@ -10,7 +10,7 @@ import 'package:qrpay/views/drawer/pn/resetPinProv.dart' as resetPinPage;
 import 'package:get/get.dart';
 
 class FCMBWalletTransferScreen extends StatefulWidget {
-  const FCMBWalletTransferScreen({Key? key}) : super(key: key);
+  const FCMBWalletTransferScreen({super.key});
 
   @override
   _FCMBWalletTransferScreenState createState() => _FCMBWalletTransferScreenState();

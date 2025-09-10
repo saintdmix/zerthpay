@@ -13,8 +13,7 @@ File? imageFile;
 
 class ManualPaymentImageWidget extends StatelessWidget {
   ManualPaymentImageWidget(
-      {Key? key, required this.labelName, required this.fieldName})
-      : super(key: key);
+      {super.key, required this.labelName, required this.fieldName});
 
   final controller = Get.put(DepositController());
   final String labelName;

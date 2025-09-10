@@ -9,7 +9,7 @@ import 'package:qrpay/fynix/navigation/Fynx_nav_controller.dart';
 import '../../routes/routes.dart';
 
 class FynxNavigationPage extends StatelessWidget {
-  FynxNavigationPage({Key? key}) : super(key: key);
+  FynxNavigationPage({super.key});
 
   final controller = Get.put(FynxNavController(), permanent: false);
   final GlobalKey<ScaffoldState> scaffoldKey = GlobalKey();
@@ -20,7 +20,7 @@ class FynxNavigationPage extends StatelessWidget {
           body: Center(
             child: controller.selectedIndex.value == 2 ?
       SingleChildScrollView(
-      child: Container(
+      child: SizedBox(
       height: 790,
       child: controller.widgetOptions.elementAt(controller.selectedIndex.value),)) : controller.widgetOptions.elementAt(controller.selectedIndex.value),
           ),

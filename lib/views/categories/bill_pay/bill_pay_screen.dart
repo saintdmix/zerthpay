@@ -35,7 +35,9 @@ import '../../../utils/custom_color.dart';
 import '../../../utils/custom_style.dart';
 import '../../../widgets/inputs/primary_text_input_widget.dart';
 import '../../../widgets/others/congratulation_widget.dart';
+import '../../../widgets/inputs/pn_nput_wdget.dart';
 import '../../../widgets/text_labels/custom_title_heading_widget.dart';
+import '../../drawer/pn/resetPinProv.dart' as resetPinPage;
 
 class BillPayScreen extends StatefulWidget {
   const BillPayScreen({super.key});
@@ -302,6 +304,7 @@ class NgnTvSubscriptionWidget extends StatefulWidget {
 }
 
 class _NgnTvSubscriptionWidgetState extends State<NgnTvSubscriptionWidget> {
+  String _pin = '';
   @override
   Widget build(BuildContext context) {
     return Consumer<TvSubscriptionProvider>(
@@ -581,60 +584,156 @@ class _NgnTvSubscriptionWidgetState extends State<NgnTvSubscriptionWidget> {
           ? const CustomLoadingAPI()
           : PrimaryButton(
               title: "Subscribe TV".tr,
-              onPressed: 
-                // _canSubscribe(tvProvider)
-                     () async {
-
-
-                        // Add debug prints to check values
-                        print("=== SUBSCRIPTION DEBUG ===");
-                        print(
-                            "Selected Provider: ${tvProvider.selectedProvider}");
-                        print(
-                            "Selected Package: ${tvProvider.selectedPackage}");
-                        print(
-                            "Card Number: ${widget.cardNumberController.text}");
-                        print("Amount: ${widget.amountController.text}");
-                        print("Current Bouquet: ${tvProvider.currentBouquet}");
-                        print(
-                            "Card Verification: ${tvProvider.cardVerification != null}");
-
-                        try {
-                          final success = await tvProvider.subscribeTvBundle(
-                            currentBundle: tvProvider.currentBouquet ?? '',
-                            serviceCategoryId: tvProvider.selectedProvider!,
-                            bundle: tvProvider.selectedPackage!,
-                            amount: widget.amountController.text,
-                            cardNumber: widget.cardNumberController.text,
-                          );
-
-                          if (success) {
-                            // Show success screen
-                            StatusScreen.show(
-                              context: context,
-                              subTitle: "TV Subscription Successful".tr,
-                              onPressed: () {
-                                Get.offAllNamed(Routes.hpNavBarScreen);
-                              },
-                            );
-                          } else {
-                            // Show error
-                            CustomSnackBar.error(
-                              tvProvider.errorMessage ?? 'Subscription failed',
-                            );
-                          }
-                        } catch (e) {
-                          print("Subscription Error: $e");
-                          CustomSnackBar.error(
-                              'An error occurred: ${e.toString()}');
-                        }
-                      }
-                    // : null
-              // Disable button if conditions not met
-              ),
+              onPressed: _canSubscribe(tvProvider)
+                  ? () {
+                      _showPinBottomSheet(
+                        context,
+                        tvProvider,
+                        currentBundle: tvProvider.currentBouquet ?? '',
+                        serviceCategoryId: tvProvider.selectedProvider!,
+                        bundle: tvProvider.selectedPackage!,
+                        amount: widget.amountController.text,
+                        cardNumber: widget.cardNumberController.text,
+                      );
+                    }
+                  : null,
+            ),
     );
   }
 
+  void _showPinBottomSheet(
+    BuildContext context,
+    TvSubscriptionProvider tvProvider, {
+    required String currentBundle,
+    required String serviceCategoryId,
+    required String bundle,
+    required String amount,
+    required String cardNumber,
+  }) {
+    showModalBottomSheet(
+      context: context,
+      isScrollControlled: true,
+      builder: (BuildContext bottomSheetContext) {
+        return Padding(
+          padding: EdgeInsets.only(
+            bottom: MediaQuery.of(bottomSheetContext).viewInsets.bottom,
+            left: Dimensions.paddingSize,
+            right: Dimensions.paddingSize,
+            top: Dimensions.paddingSize,
+          ),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Center(
+                child: Container(
+                  width: Dimensions.widthSize * 4.5,
+                  height: Dimensions.heightSize * 0.55,
+                  margin: EdgeInsets.only(
+                    top: Dimensions.heightSize,
+                    bottom: Dimensions.heightSize * 1.5,
+                  ),
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(Dimensions.radius),
+                    color: Colors.grey.shade400,
+                  ),
+                ),
+              ),
+              const SizedBox(height: 16),
+              const Text(
+                'Enter your transaction PIN to authorize this subscription',
+                style: TextStyle(fontSize: 14, fontWeight: FontWeight.w500),
+              ),
+              const SizedBox(height: 16),
+              PinInputFieldWidget(
+                onChanged: (v) => _pin = v,
+              ),
+              const SizedBox(height: 20),
+              InkWell(
+                onTap: () {
+                  Get.toNamed(Routes.verEmalPinScreen);
+                },
+                child: const Text(
+                  "Forgot PIN?, Reset here",
+                  style: TextStyle(fontSize: 14, fontWeight: FontWeight.w500),
+                ),
+              ),
+              const SizedBox(height: 20),
+              InkWell(
+                onTap: () {
+                  Navigator.of(context).push(
+                    MaterialPageRoute(
+                        builder: (_) => resetPinPage.ResetPinPage()),
+                  );
+                },
+                child: const Text(
+                  "Reset Pin",
+                  style: TextStyle(fontSize: 14, fontWeight: FontWeight.w500),
+                ),
+              ),
+              const SizedBox(height: 40),
+              PrimaryButton(
+                title: "Complete Subscription",
+                onPressed: () async {
+                  if (_pin.length == 4) {
+                    Navigator.pop(bottomSheetContext);
+                    await _handleSubscription(
+                      tvProvider,
+                      currentBundle: currentBundle,
+                      serviceCategoryId: serviceCategoryId,
+                      bundle: bundle,
+                      amount: amount,
+                      cardNumber: cardNumber,
+                      pin: _pin,
+                    );
+                  }
+                },
+              ),
+              const SizedBox(height: 20),
+            ],
+          ),
+        );
+      },
+    );
+  }
+
+  Future<void> _handleSubscription(
+    TvSubscriptionProvider tvProvider, {
+    required String currentBundle,
+    required String serviceCategoryId,
+    required String bundle,
+    required String amount,
+    required String cardNumber,
+    required String pin,
+  }) async {
+    try {
+      final success = await tvProvider.subscribeTvBundle(
+        currentBundle: currentBundle,
+        serviceCategoryId: serviceCategoryId,
+        bundle: bundle,
+        amount: amount,
+        cardNumber: cardNumber,
+        pin: pin, // Pass the PIN
+      );
+
+      if (success) {
+        StatusScreen.show(
+          context: context,
+          subTitle: "TV Subscription Successful".tr,
+          onPressed: () {
+            Get.offAllNamed(Routes.hpNavBarScreen);
+          },
+        );
+      } else {
+        CustomSnackBar.error(
+          tvProvider.errorMessage ?? 'Subscription failed',
+        );
+      }
+    } catch (e) {
+      debugPrint("Subscription Error: $e");
+      CustomSnackBar.error('An error occurred: ${e.toString()}');
+    }
+  }
 // Updated _canSubscribe method with better validation
   bool _canSubscribe(TvSubscriptionProvider tvProvider) {
     final canSubscribe = tvProvider.selectedProvider != null &&

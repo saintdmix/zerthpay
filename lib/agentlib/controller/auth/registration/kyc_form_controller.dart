@@ -554,7 +554,7 @@ class BasicDataController extends GetxController {
     } else {
       isAgree = '';
     }
-    print("this is the fcm token being passsed  ${fcmToken}");
+    print("this is the fcm token being passsed  $fcmToken");
 
     print("this is the fcm platform type beinf gpassed ${_getPlatformType()}");
     Map<String, String> inputBody = {

@@ -7,7 +7,7 @@ import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 
 class DepositScreen extends StatefulWidget {
-  const DepositScreen({Key? key}) : super(key: key);
+  const DepositScreen({super.key});
 
   @override
   _DepositScreenState createState() => _DepositScreenState();
@@ -501,16 +501,16 @@ class _DepositScreenState extends State<DepositScreen>
           borderRadius: BorderRadius.circular(16),
           child: Container(
             alignment: Alignment.center,
-            child: Row(
+            child: const Row(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                const Icon(
+                Icon(
                   Icons.share,
                   color: Colors.white,
                   size: 20,
                 ),
-                const SizedBox(width: 8),
-                const Text(
+                SizedBox(width: 8),
+                Text(
                   'Share Account Details',
                   style: TextStyle(
                     color: Colors.white,

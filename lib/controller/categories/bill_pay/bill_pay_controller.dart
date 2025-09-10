@@ -81,11 +81,6 @@ class BillPayController extends GetxController {
     return BillPayController(mainUserWallet: mainUserWallet);
   }
 
-  @override
-  void onInit() async {
-    super.onInit();
-    // await getBillPayInfoData();
-  }
 
   final _isLoading = false.obs;
 
@@ -598,6 +593,7 @@ class BillPayController extends GetxController {
     required String type,
     required String amount,
     required String billNumber,
+    required String pin,
   }) async {
     isInsertLoading.value = true;
     update();
@@ -609,6 +605,7 @@ class BillPayController extends GetxController {
       'bill_month': selectedBillMonths.value,
       'biller_item_type': 'AUTOMATIC',
       'currency': selectMainWallet.value!.currency.code,
+      'pin': pin,
     };
     // calling login api from api service
     await ApiServices.billPayConfirmedApi(body: inputBody).then((value) {

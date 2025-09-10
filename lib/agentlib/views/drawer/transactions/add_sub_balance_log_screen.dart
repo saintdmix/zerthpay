@@ -13,8 +13,7 @@ import 'package:qrpay/agentlib/widgets/bottom_navbar/transaction_history_widget.
 import 'package:qrpay/agentlib/widgets/expended_item_widget.dart';
 
 class AddSubBalanceLogScreen extends StatelessWidget {
-  const AddSubBalanceLogScreen({Key? key, required this.controller})
-      : super(key: key);
+  const AddSubBalanceLogScreen({super.key, required this.controller});
   final TransactionController controller;
 
   @override

@@ -6,7 +6,6 @@
 // import 'package:flutter/material.dart';
 // import 'package:qrpay/backend/utils/custom_loading_api.dart';
 // // import 'package:flutter_liveness_detection/flutter_liveness_detection.dart';
-import 'dart:io';
 
 import 'package:flutter_tts/flutter_tts.dart';
 import 'package:qrpay/backend/local_storage/local_storage.dart';
@@ -21,9 +20,7 @@ import 'package:get/get.dart';
 import 'package:http/http.dart' as http;
 import 'package:qrpay/backend/services/api_endpoint.dart';
 import 'package:qrpay/controller/profile/update_profile_controller.dart';
-import 'package:qrpay/widgets/dropdown/input_dropdown.dart';
 import 'package:flutter_custom_tabs/flutter_custom_tabs.dart';
-import 'package:qrpay/backend/local_storage/local_storage.dart';
 
 import '../../backend/utils/custom_loading_api.dart';
 import '../../controller/profile/update_kyc_controller.dart';
@@ -33,7 +30,6 @@ import '../../utils/custom_color.dart';
 import '../../utils/dimensions.dart';
 import '../../utils/size.dart';
 import '../../widgets/inputs/primary_input_filed.dart';
-import '../../widgets/text_labels/title_heading4_widget.dart';
 
 class UpdateKycScreenn extends StatefulWidget {
   const UpdateKycScreenn({super.key});

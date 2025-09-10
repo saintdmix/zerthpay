@@ -8,7 +8,7 @@ import 'package:qrpay/utils/basic_screen_imports.dart';
 import 'package:qrpay/views/categories/cryptoCustody/provider/cryptoProv.dart';
 
 class CryptoConversionScreen extends StatefulWidget {
-  const CryptoConversionScreen({Key? key}) : super(key: key);
+  const CryptoConversionScreen({super.key});
 
   @override
   State<CryptoConversionScreen> createState() => _CryptoConversionScreenState();

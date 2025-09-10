@@ -54,7 +54,7 @@ class CryptoProvider with ChangeNotifier {
 
     try {
       final response = await http.post(
-        Uri.parse('${baseUrl}${ApiEndpoint.convertWalletToCrypto}'),
+        Uri.parse('$baseUrl${ApiEndpoint.convertWalletToCrypto}'),
         headers: {
           'Authorization': 'Bearer $token',
           'Content-Type': 'application/json',
@@ -95,7 +95,7 @@ class CryptoProvider with ChangeNotifier {
 
     try {
       final response = await http.post(
-        Uri.parse('${baseUrl}${ApiEndpoint.convertCryptoToWallet}'),
+        Uri.parse('$baseUrl${ApiEndpoint.convertCryptoToWallet}'),
         headers: {
           'Authorization': 'Bearer $token',
           'Content-Type': 'application/json',
@@ -220,7 +220,7 @@ class CryptoProvider with ChangeNotifier {
 
     try {
       final response = await http.post(
-        Uri.parse('${baseUrl}/user/crypto/internal-transfer'),
+        Uri.parse('$baseUrl/user/crypto/internal-transfer'),
         headers: {
           'Authorization': 'Bearer $token',
           'Content-Type': 'application/json',
@@ -301,7 +301,7 @@ class CryptoProvider with ChangeNotifier {
   Future<void> _getBalances(String token) async {
     try {
       final response = await http.get(
-        Uri.parse('${ApiEndpoint.getBalance}'),
+        Uri.parse(ApiEndpoint.getBalance),
         headers: {
           'Authorization': 'Bearer ${LocalStorages.getToken()!}',
           'Content-Type': 'application/json',
@@ -326,7 +326,7 @@ class CryptoProvider with ChangeNotifier {
   Future<void> _getCurrencies(String token) async {
     try {
       final response = await http.get(
-        Uri.parse('${ApiEndpoint.getCureencies}'),
+        Uri.parse(ApiEndpoint.getCureencies),
         headers: {
           'Authorization': 'Bearer $token',
           'Content-Type': 'application/json',
@@ -474,7 +474,7 @@ class CryptoProvider with ChangeNotifier {
 
     try {
       final response = await http.post(
-        Uri.parse('${baseUrl}/user/crypto/fund-account'),
+        Uri.parse('$baseUrl/user/crypto/fund-account'),
         headers: {
           'Authorization': 'Bearer $token',
           'Content-Type': 'application/json',

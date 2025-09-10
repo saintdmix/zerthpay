@@ -79,7 +79,7 @@ class WithdrawScreen extends StatelessWidget {
                 } else if (controller.selectedCurrencyAlias.value.contains('zerth')) {
                   // Check if KYC data is available
                   try {
-                    final kycStatus = ycController.kycModelData.data?.kycStatus;
+                    final kycStatus = ycController.kycModelData.data.kycStatus;
                     if (kycStatus == 0) {
                       CustomSnackBar.error("Please submit kyc information!");
                       Get.toNamed(Routes.updateKycScreen);

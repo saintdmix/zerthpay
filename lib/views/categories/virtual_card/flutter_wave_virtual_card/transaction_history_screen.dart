@@ -30,7 +30,7 @@ class TransactionHistoryScreen extends StatelessWidget {
   }
 
   _bodyWidget(BuildContext context) {
-    final data = controller.cardTransactionModel?.data.cardTransactions;
+    final data = controller.cardTransactionModel.data.cardTransactions;
     return data != null
         ? ListView.builder(
             padding: EdgeInsets.symmetric(

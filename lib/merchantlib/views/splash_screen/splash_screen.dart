@@ -8,7 +8,7 @@ import 'package:qrpay/merchantlib/controller/app_settings/app_settings_controlle
 import 'package:qrpay/merchantlib/language/language_controller.dart';
 
 class SplashScreen extends StatelessWidget {
-  SplashScreen({Key? key}) : super(key: key);
+  SplashScreen({super.key});
   final controller = Get.put(MerchantAppSettingsController());
   final languageController = Get.find<MerchantLanguageController>();
   @override

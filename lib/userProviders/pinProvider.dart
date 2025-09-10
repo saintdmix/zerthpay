@@ -99,7 +99,7 @@ class PinProvider extends ChangeNotifier {
     try {
       const String baseUrl = ApiEndpoint.baseUrl;
       final response = await http.post(
-        Uri.parse('${baseUrl}/user/user/reset-pin'),
+        Uri.parse('$baseUrl/user/user/reset-pin'),
         headers: {
           'Content-Type': 'application/json',
           // Add authorization header if needed

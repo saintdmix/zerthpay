@@ -47,13 +47,13 @@ class _SendscreenState extends State<Sendscreen> {
     var w = MediaQuery.of(context).size.width.round();
 
     return Scaffold(
-      backgroundColor: theme.colorScheme.background,
+      backgroundColor: theme.colorScheme.surface,
       appBar: AppBar(
-        backgroundColor: theme.colorScheme.background,
+        backgroundColor: theme.colorScheme.surface,
         elevation: 0,
         leading: IconButton(
           icon: Icon(Icons.arrow_back_ios_new_rounded,
-              color: theme.colorScheme.onBackground),
+              color: theme.colorScheme.onSurface),
           onPressed: () => Get.back(),
         ),
         title: Text(
@@ -74,10 +74,10 @@ class _SendscreenState extends State<Sendscreen> {
               decoration: InputDecoration(
                 hintText: 'Search crypto...',
                 hintStyle: TextStyle(
-                  color: theme.colorScheme.onBackground.withOpacity(0.5),
+                  color: theme.colorScheme.onSurface.withOpacity(0.5),
                 ),
                 prefixIcon: Icon(Icons.search_rounded,
-                    color: theme.colorScheme.onBackground.withOpacity(0.7)),
+                    color: theme.colorScheme.onSurface.withOpacity(0.7)),
                 filled: true,
                 fillColor: theme.colorScheme.surface,
                 border: OutlineInputBorder(
@@ -86,7 +86,7 @@ class _SendscreenState extends State<Sendscreen> {
                 ),
                 contentPadding: EdgeInsets.symmetric(vertical: h * 0.015),
               ),
-              style: TextStyle(color: theme.colorScheme.onBackground),
+              style: TextStyle(color: theme.colorScheme.onSurface),
             ),
           ),
           Expanded(
@@ -94,7 +94,7 @@ class _SendscreenState extends State<Sendscreen> {
               width: double.infinity,
               decoration: BoxDecoration(
                 color: theme.colorScheme.surface,
-                borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+                borderRadius: const BorderRadius.vertical(top: Radius.circular(24)),
                 boxShadow: [
                   BoxShadow(
                     color: Colors.black.withOpacity(0.1),
@@ -117,7 +117,7 @@ class _SendscreenState extends State<Sendscreen> {
                     return Center(
                       child: Text(
                         'Error: ${cryptoProvider.error}',
-                        style: TextStyle(color: Colors.red),
+                        style: const TextStyle(color: Colors.red),
                       ),
                     );
                   }
@@ -133,9 +133,9 @@ class _SendscreenState extends State<Sendscreen> {
                             Icons.search_off_rounded,
                             size: 60,
                             color:
-                                theme.colorScheme.onBackground.withOpacity(0.3),
+                                theme.colorScheme.onSurface.withOpacity(0.3),
                           ),
-                          SizedBox(height: 16),
+                          const SizedBox(height: 16),
                           Text(
                             'No cryptocurrencies found',
                             style: theme.brightness == Brightness.dark
@@ -158,7 +158,7 @@ class _SendscreenState extends State<Sendscreen> {
                     separatorBuilder: (context, index) => Divider(
                       height: h * 0.03,
                       thickness: 0.5,
-                      color: theme.colorScheme.onBackground.withOpacity(0.1),
+                      color: theme.colorScheme.onSurface.withOpacity(0.1),
                     ),
                     itemBuilder: (context, index) {
                       final currency = currencies[index];
@@ -216,11 +216,11 @@ class _SendscreenState extends State<Sendscreen> {
                                             : CustomStyle
                                                 .lightHeading3TextStyle,
                                       ),
-                                      SizedBox(height: 2),
+                                      const SizedBox(height: 2),
                                       Text(
                                         symbol,
                                         style: TextStyle(
-                                          color: theme.colorScheme.onBackground
+                                          color: theme.colorScheme.onSurface
                                               .withOpacity(0.6),
                                           fontSize: w * 0.03,
                                         ),
@@ -241,12 +241,12 @@ class _SendscreenState extends State<Sendscreen> {
                                         fontSize: w * 0.035,
                                       ),
                                     ),
-                                    SizedBox(height: 2),
+                                    const SizedBox(height: 2),
                                     Text(
                                       symbol,
                                       style: TextStyle(
                                         fontSize: w * 0.03,
-                                        color: theme.colorScheme.onBackground
+                                        color: theme.colorScheme.onSurface
                                             .withOpacity(0.6),
                                       ),
                                     ),

@@ -19,7 +19,7 @@ import 'package:qrpay/agentlib/utils/dimensions.dart';
 File? imageFile;
 
 class ImagePickerWidget extends StatelessWidget {
-  ImagePickerWidget({Key? key}) : super(key: key);
+  ImagePickerWidget({super.key});
   final controller = Get.put(UpdateProfileController());
   final imgController = Get.put(ProfileImagePicker());
 

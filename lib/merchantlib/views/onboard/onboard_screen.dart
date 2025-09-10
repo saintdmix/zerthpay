@@ -16,7 +16,7 @@ import 'package:qrpay/merchantlib/controller/splash_onboard/onboard_controller.d
 import 'package:qrpay/merchantlib/utils/strings.dart';
 
 class OnboardScreen extends StatelessWidget {
-  OnboardScreen({Key? key}) : super(key: key);
+  OnboardScreen({super.key});
   final controller = Get.put(OnBoardController());
   final appSettingsController = Get.put(MerchantAppSettingsController());
 
@@ -31,7 +31,7 @@ class OnboardScreen extends StatelessWidget {
               child: PageView.builder(
                 physics: const BouncingScrollPhysics(),
                 controller: controller.pageController,
-                onPageChanged: controller.selectedIndex,
+                onPageChanged: controller.selectedIndex.call,
                 itemCount: appSettingsController.onboardScreen.length,
                 itemBuilder: (context, index) {
                   var data = appSettingsController.onboardScreen[index];

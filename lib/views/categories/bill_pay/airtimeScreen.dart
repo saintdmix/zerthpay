@@ -167,7 +167,7 @@ class _NgnAirtimeTopupWidgetState extends State<NgnAirtimeTopupWidget> {
               title: "Buy Airtime".tr,
               onPressed: () {
                 if (_canPurchase(airtimeProvider)) {
-                  _showPinBottomSheet(context, airtimeProvider);
+                  _showPinBottomSheet(context, airtimeProvider, airtimeProvider.selectedNetwork!);
                 }
               },
             ),
@@ -182,14 +182,15 @@ class _NgnAirtimeTopupWidgetState extends State<NgnAirtimeTopupWidget> {
         double.parse(widget.amountController.text) > 0;
   }
 
-  void _showPinBottomSheet(BuildContext context, AirtimeProvider airtimeProvider) {
+  void _showPinBottomSheet(
+      BuildContext context, AirtimeProvider airtimeProvider, String serviceId) {
     showModalBottomSheet(
       context: context,
       isScrollControlled: true,
-      builder: (BuildContext context) {
+      builder: (BuildContext bottomSheetContext) {
         return Padding(
           padding: EdgeInsets.only(
-            bottom: MediaQuery.of(context).viewInsets.bottom,
+            bottom: MediaQuery.of(bottomSheetContext).viewInsets.bottom,
             left: Dimensions.paddingSize,
             right: Dimensions.paddingSize,
             top: Dimensions.paddingSize,
@@ -250,12 +251,13 @@ class _NgnAirtimeTopupWidgetState extends State<NgnAirtimeTopupWidget> {
                 title: "Complete Purchase",
                 onPressed: () async {
                   if (_pin.length == 4) {
-                    Navigator.pop(context);
-                    final success = await airtimeProvider.purchaseAirtime(
-                      serviceCategoryId: airtimeProvider.selectedNetwork!,
-                      amount: widget.amountController.text,
-                      phoneNumber: widget.phoneNumberController.text,
-                    );
+                    Navigator.pop(bottomSheetContext);
+                                      final success = await airtimeProvider.purchaseAirtime(
+                    serviceCategoryId: serviceId,
+                    amount: widget.amountController.text,
+                    phoneNumber: widget.phoneNumberController.text,
+                    pin: _pin,
+                  );
 
                     if (success) {
                       StatusScreen.show(

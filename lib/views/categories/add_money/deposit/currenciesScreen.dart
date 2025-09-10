@@ -9,6 +9,8 @@ import 'package:qrpay/views/categories/add_money/deposit/cryptoDepositProvider.d
 import 'package:qrpay/views/categories/add_money/deposit/cryptoDepositScreen.dart';
 import 'package:qrpay/views/categories/add_money/deposit/cryptoMinimumAmount.dart';
 class CryptoCurrenciesScreen extends StatefulWidget {
+  const CryptoCurrenciesScreen({super.key});
+
   @override
   _CryptoCurrenciesScreenState createState() => _CryptoCurrenciesScreenState();
 }

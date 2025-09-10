@@ -73,6 +73,7 @@ class AirtimeProvider extends ChangeNotifier {
     required String serviceCategoryId,
     required String amount,
     required String phoneNumber,
+    required String pin,
   }) async {
     _isPurchaseLoading = true;
     _errorMessage = null;
@@ -90,6 +91,7 @@ class AirtimeProvider extends ChangeNotifier {
           'serviceCategoryId': serviceCategoryId,
           'amount': amount,
           'phone_number': phoneNumber,
+          'pin': pin,
         }),
       );
 

@@ -3,7 +3,6 @@ import 'package:get/get.dart';
 import 'package:qrpay/backend/model/brand/brand_model.dart';
 import 'package:qrpay/backend/utils/custom_snackbar.dart';
 import 'package:qrpay/controller/categories/virtual_card/pay_scribe_virtual_card/pay_scribe_adfund_controller.dart';
-import 'package:qrpay/controller/categories/virtual_card/pay_scribe_virtual_card/virtual_card_pay_scribe_controller.dart';
 import 'package:qrpay/utils/responsive_layout.dart';
 import 'package:qrpay/widgets/appbar/appbar_widget.dart';
 import 'package:qrpay/widgets/others/customInput_widget.dart/pay_scribe_add_fund_keybaord.dart';

@@ -44,7 +44,7 @@ class VerifyOTPPinScreen extends StatelessWidget {
     return Column(
       children: [
         verticalSpace(Dimensions.heightSize * 2),
-        TitleHeading4Widget(
+        const TitleHeading4Widget(
           text: 'Enter the otp sent to your email below.',
           fontWeight: FontWeight.w600,
         ),

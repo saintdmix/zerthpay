@@ -23,7 +23,7 @@ class RequestMoneyInputWithDropdown extends StatefulWidget {
   final TextEditingController controller;
 
   const RequestMoneyInputWithDropdown({
-    Key? key,
+    super.key,
     required this.controller,
     required this.hint,
     this.icon = "",
@@ -31,7 +31,7 @@ class RequestMoneyInputWithDropdown extends StatefulWidget {
     this.maxLines = 1,
     this.paddings,
     required this.label,
-  }) : super(key: key);
+  });
 
   @override
   State<RequestMoneyInputWithDropdown> createState() =>

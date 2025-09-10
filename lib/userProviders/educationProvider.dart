@@ -217,6 +217,7 @@ class EducationProvider with ChangeNotifier {
     required String amount,
     required String phoneNumber,
     required String profileId,
+    required String pin,
   }) async {
     _isPurchasing = true;
     _errorMessage = '';
@@ -242,6 +243,7 @@ class EducationProvider with ChangeNotifier {
           'amount': amount,
           'phone_number': phoneNumber,
           'profile_id': profileId,
+          'pin': pin,
         }),
       );
 
@@ -252,7 +254,14 @@ class EducationProvider with ChangeNotifier {
         return true;
       } else {
         final errorResponse = json.decode(response.body);
-        _errorMessage = errorResponse['message']["error"][0] ?? 'Purchase failed';
+        final errorValue = errorResponse['message']['error'];
+        if (errorValue is List) {
+          _errorMessage = errorValue.isNotEmpty ? errorValue[0] : 'Purchase failed';
+        } else if (errorValue is String) {
+          _errorMessage = errorValue;
+        } else {
+          _errorMessage = 'Purchase failed';
+        }
         return false;
       }
     } catch (e) {

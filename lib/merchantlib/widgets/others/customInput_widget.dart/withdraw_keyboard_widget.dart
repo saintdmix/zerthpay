@@ -20,11 +20,11 @@ import 'package:qrpay/merchantlib/widgets/text_labels/title_heading4_widget.dart
 
 class WithdrawKeyboardWidget extends StatelessWidget {
   WithdrawKeyboardWidget({
-    Key? key,
+    super.key,
     required this.buttonText,
     required this.onTap,
     required this.isLoading,
-  }) : super(key: key);
+  });
   final String buttonText;
   final VoidCallback onTap;
   final controller = Get.put(WithdrawController());

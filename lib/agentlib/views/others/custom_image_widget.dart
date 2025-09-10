@@ -3,7 +3,7 @@ import 'package:flutter_svg/svg.dart';
 // ignore_for_file: deprecated_member_use
 class CustomImageWidget extends StatelessWidget {
   const CustomImageWidget({
-    Key? key,
+    super.key,
     required this.path,
     this.height = 20.00,
     this.width = 25.00,
@@ -11,7 +11,7 @@ class CustomImageWidget extends StatelessWidget {
     this.borderRadius = BorderRadius.zero,
     this.color,
     this.fit,
-  }) : super(key: key);
+  });
 
   final String path;
   final double? height;

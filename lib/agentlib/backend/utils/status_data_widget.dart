@@ -1,8 +1,7 @@
 import 'package:qrpay/agentlib/utils/basic_screen_imports.dart';
 
 class StatusDataWidget extends StatelessWidget {
-  const StatusDataWidget({Key? key, required this.text, required this.icon})
-      : super(key: key);
+  const StatusDataWidget({super.key, required this.text, required this.icon});
 
   final String text;
   final IconData icon;

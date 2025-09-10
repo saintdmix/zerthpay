@@ -26,7 +26,7 @@ class CountryInputWidget extends StatefulWidget {
   final TextEditingController controller;
 
   const CountryInputWidget({
-    Key? key,
+    super.key,
     required this.controller,
     required this.hint,
     this.isValidator = true,
@@ -37,7 +37,7 @@ class CountryInputWidget extends StatefulWidget {
     required this.countryCode,
     this.keyBoardType,
     this.textInputAction,
-  }) : super(key: key);
+  });
 
   @override
   State<CountryInputWidget> createState() => _PrimaryInputWidgetState();

@@ -23,8 +23,6 @@ import 'package:qrpay/agentlib/views/navbar/bottom_navbar_screen.dart';
 import 'package:qrpay/agentlib/views/navbar/dashboard_screen.dart';
 import 'package:qrpay/agentlib/views/navbar/notification_screen.dart';
 import 'package:qrpay/agentlib/views/onboard/onboard_screen.dart';
-import 'package:qrpay/agentlib/views/profile/2fa/enable_2fa_screen.dart';
-import 'package:qrpay/agentlib/views/profile/2fa/two_fa_otp_screen.dart';
 import 'package:qrpay/agentlib/views/profile/my_wallet_screen.dart';
 import 'package:qrpay/agentlib/views/profile/profile_screen.dart';
 import 'package:qrpay/agentlib/views/profile/update_kyc_screen.dart';

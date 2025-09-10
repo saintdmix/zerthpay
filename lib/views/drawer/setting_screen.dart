@@ -26,7 +26,7 @@ class SettingScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return ResponsiveLayout(
       mobileScaffold: Scaffold(
-        appBar: AppBarWidget(text: Strings.settings),
+        appBar: const AppBarWidget(text: Strings.settings),
         body: _bodyWidget(context),
       ),
     );

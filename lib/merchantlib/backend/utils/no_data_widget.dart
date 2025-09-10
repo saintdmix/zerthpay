@@ -8,7 +8,7 @@ import 'package:qrpay/merchantlib/utils/dimensions.dart';
 import 'package:qrpay/merchantlib/utils/strings.dart';
 
 class NoDataWidget extends StatelessWidget {
-  const NoDataWidget({Key? key, this.title}) : super(key: key);
+  const NoDataWidget({super.key, this.title});
   final String? title;
 
   @override

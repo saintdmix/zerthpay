@@ -26,7 +26,7 @@ class CopyRequestMoneyInputWidget extends StatefulWidget {
   final languageController = Get.put(AgentLanguageController());
 
   CopyRequestMoneyInputWidget({
-    Key? key,
+    super.key,
     required this.controller,
     required this.hint,
     this.icon = "",
@@ -37,7 +37,7 @@ class CopyRequestMoneyInputWidget extends StatefulWidget {
     this.onTap,
     required this.suffixIcon,
     this.suffixColor,
-  }) : super(key: key);
+  });
 
   @override
   State<CopyRequestMoneyInputWidget> createState() =>

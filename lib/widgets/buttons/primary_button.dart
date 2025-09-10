@@ -8,7 +8,7 @@ class PrimaryButton extends StatelessWidget {
   const PrimaryButton({
     super.key,
     required this.title,
-    required this.onPressed,
+    this.onPressed,
     this.borderColor,
     this.borderWidth = 0,
     this.height,
@@ -21,7 +21,7 @@ class PrimaryButton extends StatelessWidget {
     this.disable = false,
   });
   final String title;
-  final VoidCallback onPressed;
+  final VoidCallback? onPressed;
   final Color? borderColor;
   final double borderWidth;
   final double? height;

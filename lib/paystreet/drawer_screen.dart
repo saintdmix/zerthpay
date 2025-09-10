@@ -14,6 +14,8 @@ class DrawerScreen extends StatelessWidget{
   final controller = Get.put(UpdateProfileController());
   final logOutController = Get.put(LogOutController());
 
+  DrawerScreen({super.key});
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(

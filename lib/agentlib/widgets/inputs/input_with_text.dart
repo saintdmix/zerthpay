@@ -24,7 +24,7 @@ class InputWithText extends StatefulWidget {
   final Function(String)? onChanged;
 
   const InputWithText({
-    Key? key,
+    super.key,
     required this.controller,
     required this.hint,
     this.icon = "",
@@ -34,7 +34,7 @@ class InputWithText extends StatefulWidget {
     this.onChanged,
     required this.label,
     required this.suffixText,
-  }) : super(key: key);
+  });
 
   @override
   State<InputWithText> createState() => _PrimaryInputWidgetState();

@@ -1,10 +1,7 @@
 import 'package:get/get.dart';
-import 'package:qrpay/controller/referral/referral_controller.dart';
 
 import '../controller/navbar/dashboard_controller.dart';
 import '../controller/wallets/wallets_controller.dart';
-import '../holypay/controller/dashboard_controller.dart';
-import '../paycom/controller/paycomdashboard_controller.dart';
 
 
 

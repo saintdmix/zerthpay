@@ -10,11 +10,11 @@ class CustomTextButton extends StatelessWidget {
   final Color color;
 
   const CustomTextButton({
-    Key? key,
+    super.key,
     required this.onPressed,
     required this.text,
     this.color = CustomColor.primaryTextColor,
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {

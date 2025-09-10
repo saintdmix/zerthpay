@@ -6,7 +6,7 @@ import '../text_labels/title_heading3_widget.dart';
 
 class PrimaryButton extends StatelessWidget {
   const PrimaryButton({
-    Key? key,
+    super.key,
     required this.title,
     required this.onPressed,
     this.borderColor,
@@ -19,7 +19,7 @@ class PrimaryButton extends StatelessWidget {
     this.fontSize,
     this.fontWeight,
     this.radius,
-  }) : super(key: key);
+  });
   final String title;
   final VoidCallback onPressed;
   final Color? borderColor;

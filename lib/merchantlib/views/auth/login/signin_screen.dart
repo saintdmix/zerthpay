@@ -9,7 +9,6 @@ import 'package:qrpay/agentlib/views/auth/login/signin_screen.dart'
 import 'package:qrpay/views/splash_screen/splash_screen.dart'
     as customer_splashscreen;
 import 'package:qrpay/views/auth/login/signin_screen.dart' as customer_signin;
-import 'package:qrpay/controller/auth/login/signin_controller.dart';
 import 'package:qrpay/merchantlib/custom_assets/assets.gen.dart';
 import 'package:qrpay/merchantlib/utils/responsive_layout.dart';
 import 'package:qrpay/merchantlib/utils/size.dart';
@@ -31,7 +30,6 @@ import 'package:qrpay/merchantlib/utils/custom_color.dart';
 import 'package:qrpay/merchantlib/utils/dimensions.dart';
 import 'package:qrpay/merchantlib/widgets/inputs/password_input_widget.dart';
 import 'package:qrpay/merchantlib/widgets/inputs/primary_input_filed.dart';
-import 'package:qrpay/views/splash_screen/splash_screen.dart';
 
 class SignInScreen extends StatefulWidget {
   const SignInScreen({super.key});

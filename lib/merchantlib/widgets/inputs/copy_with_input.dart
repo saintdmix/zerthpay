@@ -25,7 +25,7 @@ class CopyInputWidget extends StatefulWidget {
   final receiveMoneyController = Get.put(MoneyReceiverController());
 
   CopyInputWidget({
-    Key? key,
+    super.key,
     required this.controller,
     required this.hint,
     this.icon = "",
@@ -37,7 +37,7 @@ class CopyInputWidget extends StatefulWidget {
     required this.suffixIcon,
     this.suffixColor,
     this.readOnly,
-  }) : super(key: key);
+  });
 
   @override
   State<CopyInputWidget> createState() => _PrimaryInputWidgetState();

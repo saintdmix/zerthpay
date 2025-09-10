@@ -13,8 +13,7 @@ File? imageFile;
 
 class ManualImageInputWidget extends StatelessWidget {
   ManualImageInputWidget(
-      {Key? key, required this.labelName, required this.fieldName})
-      : super(key: key);
+      {super.key, required this.labelName, required this.fieldName});
 
   final basicDataController = Get.put(BasicDataController());
   final String labelName;

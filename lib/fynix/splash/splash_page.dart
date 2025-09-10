@@ -4,7 +4,6 @@ import 'package:qrpay/backend/utils/custom_loading_api.dart';
 import 'package:qrpay/controller/app_settings/app_settings_controller.dart';
 import 'package:qrpay/language/language_controller.dart';
 
-import '../../routes/routes.dart';
 
 
 class FynxSplashPage extends StatefulWidget {

@@ -5,8 +5,7 @@ import 'package:qrpay/agentlib/utils/custom_color.dart';
 import 'package:qrpay/agentlib/utils/dimensions.dart';
 
 class OtpInputTextFieldWidget extends StatelessWidget {
-  const OtpInputTextFieldWidget({Key? key, required this.controller})
-      : super(key: key);
+  const OtpInputTextFieldWidget({super.key, required this.controller});
 
   final TextEditingController controller;
 

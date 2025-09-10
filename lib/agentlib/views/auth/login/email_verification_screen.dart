@@ -19,7 +19,7 @@ import 'package:qrpay/agentlib/widgets/text_labels/title_heading2_widget.dart';
 import 'package:qrpay/agentlib/widgets/text_labels/title_heading4_widget.dart';
 
 class EmailVerificationScreen extends StatelessWidget {
-  EmailVerificationScreen({Key? key}) : super(key: key);
+  EmailVerificationScreen({super.key});
   final controller = Get.put(SMSVerificationController());
   final _otpFormKey = GlobalKey<FormState>();
   final signInController = Get.find<AgentSignInController>();

@@ -532,7 +532,7 @@ class MyFCMBTransferScreen extends StatelessWidget {
               children: [
                 Row(
                   children: [
-                    Icon(
+                    const Icon(
                       Icons.info_outline,
                       color: Colors.orange,
                     ),

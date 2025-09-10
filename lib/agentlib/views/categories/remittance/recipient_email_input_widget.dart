@@ -22,7 +22,7 @@ class RecipientEmailInputWidget extends StatefulWidget {
       Get.put(AddMySenderRecipientController());
 
   RecipientEmailInputWidget({
-    Key? key,
+    super.key,
     required this.controller,
     required this.hint,
     this.icon = "",
@@ -35,7 +35,7 @@ class RecipientEmailInputWidget extends StatefulWidget {
     this.onChanged,
     this.onFieldSubmitted,
     this.readOnly,
-  }) : super(key: key);
+  });
 
   @override
   State<RecipientEmailInputWidget> createState() => _PrimaryInputWidgetState();
@@ -56,7 +56,7 @@ class _PrimaryInputWidgetState extends State<RecipientEmailInputWidget> {
     super.dispose();
   }
 
-  final languageController = Get.put(AgentLanguageController());
+  final languageController = Get.find<AgentLanguageController>();
 
   @override
   Widget build(BuildContext context) {

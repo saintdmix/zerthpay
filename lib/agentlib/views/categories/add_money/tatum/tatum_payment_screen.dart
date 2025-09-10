@@ -39,7 +39,7 @@ class TatumPaymentScreen extends StatelessWidget {
             _qrCodeWidget(),
             ...controller.inputFields.map((element) {
               return element;
-            }).toList(),
+            }),
             _copyAddressWidget(context),
             _buttonWidget(context)
           ],

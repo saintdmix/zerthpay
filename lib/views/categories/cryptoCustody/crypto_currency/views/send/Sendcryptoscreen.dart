@@ -76,7 +76,7 @@ class _SendcryptodetailscreenState extends State<Sendcryptodetailscreen> {
     }
 
     final cryptoProvider = Provider.of<CryptoProvider>(context, listen: false);
-    String token = "${LocalStorages.getToken()!}";
+    String token = LocalStorages.getToken()!;
 
     final result = await cryptoProvider.performInternalTransfer(
       token: token,
@@ -113,13 +113,13 @@ class _SendcryptodetailscreenState extends State<Sendcryptodetailscreen> {
     var w = MediaQuery.of(context).size.width.round();
 
     return Scaffold(
-      backgroundColor: theme.colorScheme.background,
+      backgroundColor: theme.colorScheme.surface,
       appBar: AppBar(
-        backgroundColor: theme.colorScheme.background,
+        backgroundColor: theme.colorScheme.surface,
         elevation: 0,
         leading: IconButton(
           icon: Icon(Icons.arrow_back_ios_new_rounded,
-              color: theme.colorScheme.onBackground),
+              color: theme.colorScheme.onSurface),
           onPressed: () => Get.back(),
         ),
         title: Text(
@@ -152,17 +152,17 @@ class _SendcryptodetailscreenState extends State<Sendcryptodetailscreen> {
                   ),
                   child: TextField(
                     controller: _recipientController,
-                    style: TextStyle(color: theme.colorScheme.onBackground),
+                    style: TextStyle(color: theme.colorScheme.onSurface),
                     decoration: InputDecoration(
                       hintText: 'Enter recipient sub partner ID',
                       hintStyle: TextStyle(
-                        color: theme.colorScheme.onBackground.withOpacity(0.5),
+                        color: theme.colorScheme.onSurface.withOpacity(0.5),
                       ),
                       border: InputBorder.none,
                       contentPadding: EdgeInsets.all(w * 0.04),
                       prefixIcon: Icon(Icons.person_outline_rounded,
                           color:
-                              theme.colorScheme.onBackground.withOpacity(0.7)),
+                              theme.colorScheme.onSurface.withOpacity(0.7)),
                     ),
                   ),
                 ),
@@ -212,11 +212,11 @@ class _SendcryptodetailscreenState extends State<Sendcryptodetailscreen> {
                                   ? CustomStyle.darkHeading3TextStyle
                                   : CustomStyle.lightHeading3TextStyle,
                             ),
-                            SizedBox(height: 2),
+                            const SizedBox(height: 2),
                             Text(
                               selectedCurrency['symbol'] ?? '',
                               style: TextStyle(
-                                color: theme.colorScheme.onBackground
+                                color: theme.colorScheme.onSurface
                                     .withOpacity(0.6),
                                 fontSize: w * 0.03,
                               ),
@@ -246,7 +246,7 @@ class _SendcryptodetailscreenState extends State<Sendcryptodetailscreen> {
                     Text(
                       '${selectedCurrency['symbol']} bal: ${availableBalance.toStringAsFixed(4)}',
                       style: TextStyle(
-                        color: theme.colorScheme.onBackground.withOpacity(0.7),
+                        color: theme.colorScheme.onSurface.withOpacity(0.7),
                         fontSize: w * 0.03,
                       ),
                     ),
@@ -260,21 +260,21 @@ class _SendcryptodetailscreenState extends State<Sendcryptodetailscreen> {
                   child: TextField(
                     controller: _amountController,
                     keyboardType:
-                        TextInputType.numberWithOptions(decimal: true),
+                        const TextInputType.numberWithOptions(decimal: true),
                     style: TextStyle(
-                      color: theme.colorScheme.onBackground,
+                      color: theme.colorScheme.onSurface,
                       fontSize: w * 0.045,
                     ),
                     decoration: InputDecoration(
                       hintText: '0.00',
                       hintStyle: TextStyle(
                           color:
-                              theme.colorScheme.onBackground.withOpacity(0.5)),
+                              theme.colorScheme.onSurface.withOpacity(0.5)),
                       border: InputBorder.none,
                       contentPadding: EdgeInsets.all(w * 0.04),
                       prefixIcon: Icon(Icons.monetization_on_outlined,
                           color:
-                              theme.colorScheme.onBackground.withOpacity(0.7)),
+                              theme.colorScheme.onSurface.withOpacity(0.7)),
                       suffixIcon: IconButton(
                         icon: Text(
                           'MAX',

@@ -63,7 +63,7 @@ class CustomDataDropDown extends StatelessWidget {
                 return DropdownMenuItem<Provider>(
                   value: value,
                   child: Text(
-                    value!.name!,
+                    value.name!,
                     style: CustomStyle.lightHeading3TextStyle,
                   ),
                 );

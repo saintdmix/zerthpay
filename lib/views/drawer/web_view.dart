@@ -60,7 +60,7 @@ class WebScreen extends StatelessWidget {
           valueListenable: isLoading,
           builder: (context, isLoading, _) {
             return isLoading
-                ? Center(child: CustomLoadingAPI())
+                ? const Center(child: CustomLoadingAPI())
                 : const SizedBox.shrink();
           },
         ),

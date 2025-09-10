@@ -109,17 +109,17 @@ class Provider {
 
   Map<String, dynamic> toJson() {
     final Map<String, dynamic> data = <String, dynamic>{};
-    data['_id'] = this.sId;
-    data['name'] = this.name;
-    data['identifier'] = this.identifier;
-    data['service'] = this.service;
-    data['vendor'] = this.vendor;
-    data['isFixedAmount'] = this.isFixedAmount;
-    data['description'] = this.description;
-    data['logoUrl'] = this.logoUrl;
-    data['createdAt'] = this.createdAt;
-    data['updatedAt'] = this.updatedAt;
-    data['__v'] = this.iV;
+    data['_id'] = sId;
+    data['name'] = name;
+    data['identifier'] = identifier;
+    data['service'] = service;
+    data['vendor'] = vendor;
+    data['isFixedAmount'] = isFixedAmount;
+    data['description'] = description;
+    data['logoUrl'] = logoUrl;
+    data['createdAt'] = createdAt;
+    data['updatedAt'] = updatedAt;
+    data['__v'] = iV;
     return data;
   }
 }

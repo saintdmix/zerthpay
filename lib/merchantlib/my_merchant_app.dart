@@ -9,7 +9,7 @@ import 'package:qrpay/merchantlib/utils/strings.dart';
 import 'package:qrpay/merchantlib/utils/theme.dart';
 
 class MyMerchantApp extends StatelessWidget {
-  const MyMerchantApp({Key? key}) : super(key: key);
+  const MyMerchantApp({super.key});
 
   @override
   Widget build(BuildContext context) {

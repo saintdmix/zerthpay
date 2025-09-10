@@ -17,8 +17,7 @@ import 'package:qrpay/agentlib/widgets/expended_item_widget.dart';
 import 'package:qrpay/agentlib/widgets/inputs/primary_input_filed.dart';
 
 class AddMoneyLogScreen extends StatelessWidget {
-  const AddMoneyLogScreen({Key? key, required this.controller})
-      : super(key: key);
+  const AddMoneyLogScreen({super.key, required this.controller});
   final TransactionController controller;
 
   @override
@@ -154,7 +153,7 @@ class AddMoneyLogScreen extends StatelessWidget {
             if (data.status == 'Waiting' && data.confirm == true) ...[
               ...controller.inputFields.map((element) {
                 return element;
-              }).toList(),
+              }),
               Obx(
                 () => controller.isTatumConfirmLoading
                     ? const CustomLoadingAPI()

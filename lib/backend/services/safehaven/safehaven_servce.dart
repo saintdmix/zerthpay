@@ -1047,7 +1047,7 @@ class SafehavenServices {
       if (mapResponse != null) {
         VirtualAccountModel vcModel = VirtualAccountModel.fromJson(mapResponse);
         // CustomSnackBar.success(loginModel.message.success.first.toString());
-        print("::::::::::DSF::::${mapResponse}");
+        print("::::::::::DSF::::$mapResponse");
         return vcModel;
       }
     } catch (e) {
@@ -1068,7 +1068,7 @@ class SafehavenServices {
       if (mapResponse != null) {
         InitVAModel vcModel = InitVAModel.fromJson(mapResponse);
         // CustomSnackBar.success(loginModel.message.success.first.toString());
-        print("::::::::::DSF::::${mapResponse}");
+        print("::::::::::DSF::::$mapResponse");
         return vcModel;
       }
     } catch (e) {
@@ -1089,7 +1089,7 @@ class SafehavenServices {
       if (mapResponse != null) {
         VirtualAccountModel vcModel = VirtualAccountModel.fromJson(mapResponse);
         // CustomSnackBar.success(loginModel.message.success.first.toString());
-        print("::::::::::DSF::::${mapResponse}");
+        print("::::::::::DSF::::$mapResponse");
         return vcModel;
       }
     } catch (e) {
@@ -1110,7 +1110,7 @@ class SafehavenServices {
       if (mapResponse != null) {
         BillCountryModel countryModel = BillCountryModel.fromJson(mapResponse);
         // CustomSnackBar.success(loginModel.message.success.first.toString());
-        print("::::::::::DSF::::${mapResponse}");
+        print("::::::::::DSF::::$mapResponse");
         return countryModel;
       }
     } catch (e) {
@@ -1130,11 +1130,11 @@ class SafehavenServices {
       if (mapResponse != null) {
         NgnBillPayInfoModel modelData =
             NgnBillPayInfoModel.fromJson(mapResponse);
-        print("::::::::::DSF::::${mapResponse}");
+        print("::::::::::DSF::::$mapResponse");
         return modelData;
       }
     } catch (e) {
-      print("::::::::::DSF::::${mapResponse}");
+      print("::::::::::DSF::::$mapResponse");
       log.e('🐞🐞🐞 err from bill pay info api service ==> $e 🐞🐞🐞');
       CustomSnackBar.error('Something went Wrong! in bill pay info Api');
       return null;
@@ -1151,11 +1151,11 @@ class SafehavenServices {
           .post(billPayInfoURL, body, code: 200, showResult: true);
       if (mapResponse != null) {
         SelectDataModel modelData = SelectDataModel.fromJson(mapResponse);
-        print("::::::::::DSF::::${mapResponse}");
+        print("::::::::::DSF::::$mapResponse");
         return modelData;
       }
     } catch (e) {
-      print("::::::::::DSF::::${mapResponse}");
+      print("::::::::::DSF::::$mapResponse");
       log.e('🐞🐞🐞 err from bill pay info api service ==> $e 🐞🐞🐞');
       CustomSnackBar.error('Something went Wrong! in bill pay info Api');
       return null;
@@ -1172,11 +1172,11 @@ class SafehavenServices {
           .post(billPayInfoURL, body, code: 200, showResult: true);
       if (mapResponse != null) {
         CommonSuccessModel modelData = CommonSuccessModel.fromJson(mapResponse);
-        print("::::::::::DSF::::${mapResponse}");
+        print("::::::::::DSF::::$mapResponse");
         return modelData;
       }
     } catch (e) {
-      print("::::::::::DSF::::${mapResponse}");
+      print("::::::::::DSF::::$mapResponse");
       log.e('🐞🐞🐞 err from bill pay info api service ==> $e 🐞🐞🐞');
       CustomSnackBar.error('Something went Wrong! in bill pay info Api');
       return null;
@@ -1193,11 +1193,11 @@ class SafehavenServices {
           .post(billPayInfoURL, body, code: 200, showResult: false);
       if (mapResponse != null) {
         VerifiedTvModel modelData = VerifiedTvModel.fromJson(mapResponse);
-        print("::::::::::DSF::::${mapResponse}");
+        print("::::::::::DSF::::$mapResponse");
         return modelData;
       }
     } catch (e) {
-      print("::::::::::DSF::::${mapResponse}");
+      print("::::::::::DSF::::$mapResponse");
       log.e('🐞🐞🐞 err from bill pay info api service ==> $e 🐞🐞🐞');
       CustomSnackBar.error('Something went Wrong! in bill pay info Api');
       return null;
@@ -1214,11 +1214,11 @@ class SafehavenServices {
           .post(billPayInfoURL, body, code: 200, showResult: true);
       if (mapResponse != null) {
         SelectTvModel modelData = SelectTvModel.fromJson(mapResponse);
-        print("::::::::::DSF::::${mapResponse}");
+        print("::::::::::DSF::::$mapResponse");
         return modelData;
       }
     } catch (e) {
-      print("::::::::::DSF::::${mapResponse}");
+      print("::::::::::DSF::::$mapResponse");
       log.e('🐞🐞🐞 err from bill pay info api service ==> $e 🐞🐞🐞');
       CustomSnackBar.error('Something went Wrong! in bill pay info Api');
       return null;
@@ -1235,11 +1235,11 @@ class SafehavenServices {
           .post(billPayInfoURL, body, code: 200, showResult: false);
       if (mapResponse != null) {
         DataSuccessModel modelData = DataSuccessModel.fromJson(mapResponse);
-        print("::::::::::DSF::::${mapResponse}");
+        print("::::::::::DSF::::$mapResponse");
         return modelData;
       }
     } catch (e) {
-      print("::::::::::DSF::::${mapResponse}");
+      print("::::::::::DSF::::$mapResponse");
       log.e('🐞🐞🐞 err from bill pay info api service ==> $e 🐞🐞🐞');
       CustomSnackBar.error('Something went Wrong! in bill pay info Api');
       return null;
@@ -1255,11 +1255,11 @@ class SafehavenServices {
           .get(billPayInfoURL, showResult: false);
       if (mapResponse != null) {
         DataInfoModel modelData = DataInfoModel.fromJson(mapResponse);
-        print("::::::::::DSF::::${mapResponse}");
+        print("::::::::::DSF::::$mapResponse");
         return modelData;
       }
     } catch (e) {
-      print("::::::::::DSF::::${mapResponse}");
+      print("::::::::::DSF::::$mapResponse");
       log.e('🐞🐞🐞 err from bill pay info api service ==> $e 🐞🐞🐞');
       CustomSnackBar.error('Something went Wrong! in bill pay info Api');
       return null;
@@ -1275,11 +1275,11 @@ class SafehavenServices {
           .get(billPayInfoURL, showResult: false);
       if (mapResponse != null) {
         TVInfoModel modelData = TVInfoModel.fromJson(mapResponse);
-        print("::::::::::DSF::::${mapResponse}");
+        print("::::::::::DSF::::$mapResponse");
         return modelData;
       }
     } catch (e) {
-      print("::::::::::DSF::::${mapResponse}");
+      print("::::::::::DSF::::$mapResponse");
       log.e('🐞🐞🐞 err from bill pay info api service ==> $e 🐞🐞🐞');
       CustomSnackBar.error('Something went Wrong! in bill pay info Api');
       return null;
@@ -1504,7 +1504,7 @@ class SafehavenServices {
       {required Map<String, dynamic> body}) async {
     try {
       // Use the new endpoint and form-urlencoded format
-      final url = '${ApiEndpoint.mainDomain}/api/user/wallet/transfer';
+      const url = '${ApiEndpoint.mainDomain}/api/user/wallet/transfer';
       
       // Extract values from body
       final accountNumber = body['account_number'] ?? '';
@@ -1560,7 +1560,7 @@ class SafehavenServices {
           SafehavenApiEndpoint.withdrawURL, body,
           code: 200, showResult: true);
 
-      print("this is the reposense ${mapResponse}");
+      print("this is the reposense $mapResponse");
       if (mapResponse != null) {
         WithdrawFlutterWaveInsertModel sendMoneyManualInsertModel =
             WithdrawFlutterWaveInsertModel.fromJson(mapResponse);

@@ -787,8 +787,8 @@ class _MobileTopUpScreenState extends State<MobileTopUpScreen> {
               fontWeight: FontWeight.w600,
               color: Get.isDarkMode ? CustomColor.primaryDarkTextColor : CustomColor.primaryTextColor,
             ),
-          ) : SizedBox(),
-          selectedWallet!.value!.currency.code == 'NGN' ? verticalSpace(Dimensions.heightSize * 0.5) : SizedBox(),
+          ) : const SizedBox(),
+          selectedWallet!.value!.currency.code == 'NGN' ? verticalSpace(Dimensions.heightSize * 0.5) : const SizedBox(),
           selectedWallet!.value!.currency.code == 'NGN' ? CustomTopupDropDown(
             // itemsList: controller.topupNgnInfoModel.data!.billType!,
             // selectMethod: controller.operatorSelected,
@@ -812,8 +812,8 @@ class _MobileTopUpScreenState extends State<MobileTopUpScreen> {
                       // Do something with the operator name if needed
                     }
                   },
-          ): SizedBox(),
-          selectedWallet!.value!.currency.code == 'NGN' ? verticalSpace(Dimensions.heightSize * 0.5) : SizedBox(),
+          ): const SizedBox(),
+          selectedWallet!.value!.currency.code == 'NGN' ? verticalSpace(Dimensions.heightSize * 0.5) : const SizedBox(),
           if (controller.isGettingOperator.value) ...[
             verticalSpace(Dimensions.heightSize * 0.5),
             if (controller.detectOperatorModel.data.data!.denominationType != 'FIXED')

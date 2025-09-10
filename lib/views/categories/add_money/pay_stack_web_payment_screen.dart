@@ -5,7 +5,6 @@ import 'package:get/get.dart';
 import '../../../merchantlib/backend/utils/custom_loading_api.dart';
 import '../../../controller/categories/deposit/deposti_controller.dart';
 // import '../../../language/english.dart';
-import '../../../merchantlib/utils/strings.dart';
 import '../../../routes/routes.dart';
 import '../../../widgets/appbar/appbar_widget.dart';
 import '../../../widgets/others/congratulation_widget.dart';

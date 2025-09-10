@@ -11,8 +11,8 @@ import 'package:qrpay/agentlib/widgets/expended_item_widget.dart';
 
 class RequestMoneyLogScreen extends StatelessWidget {
   RequestMoneyLogScreen({
-    Key? key,
-  }) : super(key: key);
+    super.key,
+  });
   final controller = Get.put(RequestMoneyLogsController());
 
   @override

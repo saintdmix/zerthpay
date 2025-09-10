@@ -78,7 +78,7 @@ class UpdateKycScreen extends StatelessWidget {
                           children: [
                             ...controller.inputFields.map((element) {
                               return element;
-                            }).toList(),
+                            }),
                           ],
                         ),
                       );

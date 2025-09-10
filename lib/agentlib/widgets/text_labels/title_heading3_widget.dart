@@ -6,7 +6,7 @@ import 'package:qrpay/agentlib/utils/custom_style.dart';
 
 class TitleHeading3Widget extends StatelessWidget {
   const TitleHeading3Widget({
-    Key? key,
+    super.key,
     required this.text,
     this.textAlign,
     this.textOverflow,
@@ -16,7 +16,7 @@ class TitleHeading3Widget extends StatelessWidget {
     this.fontSize,
     this.fontWeight,
     this.color,
-  }) : super(key: key);
+  });
 
   final String text;
   final TextAlign? textAlign;

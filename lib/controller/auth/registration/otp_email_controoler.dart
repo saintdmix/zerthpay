@@ -4,7 +4,6 @@ import 'package:qrpay/routes/routes.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:qrpay/backend/services/api_services.dart';
-import 'package:qrpay/backend/model/app_settings/app_settings_model.dart';
 
 import 'kyc_form_controller.dart';
 

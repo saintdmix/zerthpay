@@ -324,17 +324,17 @@ class _CreateAccountDialogState extends State<CreateAccountDialog> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(
+                      const Text(
                         'DEBUG INFO:',
                         style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
                       ),
                       Text(
                         'Error: ${provider.error ?? "null"}',
-                        style: TextStyle(color: Colors.white, fontSize: 12),
+                        style: const TextStyle(color: Colors.white, fontSize: 12),
                       ),
                       Text(
                         'IsLoading: ${provider.isLoading}',
-                        style: TextStyle(color: Colors.white, fontSize: 12),
+                        style: const TextStyle(color: Colors.white, fontSize: 12),
                       ),
                       if (provider.error != null && provider.error!.isNotEmpty) ...[
                         const SizedBox(height: 8),

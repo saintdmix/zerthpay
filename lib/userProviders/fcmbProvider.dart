@@ -74,7 +74,7 @@ class AccountProvider extends ChangeNotifier {
     setError(null);
 
     try {
-      final url = '$BASE_URL/api/create-zerthpay-wallet';
+      const url = '$BASE_URL/api/create-zerthpay-wallet';
       final requestBody = {'dob': dob};
       
       print("Making request to: $url");
@@ -174,7 +174,7 @@ class AccountProvider extends ChangeNotifier {
     setError(null);
 
     try {
-      final url = '$BASE_URL/api/account-details';
+      const url = '$BASE_URL/api/account-details';
       print("Fetching account details from: $url");
       print("Bearer Token: ${_bearerToken != null ? 'Present' : 'Missing'}");
       
@@ -404,7 +404,7 @@ class AccountProvider extends ChangeNotifier {
     required String pin,
   }) async {
     try {
-      final url = '$BASE_URL/api/user/wallet/transfer-wallet';
+      const url = '$BASE_URL/api/user/wallet/transfer-wallet';
       
       final finalRemark = remark.isNotEmpty ? remark : 'FCMB Transfer';
       final bodyString = 'amount=${Uri.encodeComponent(amount)}&wallet_account=${Uri.encodeComponent(walletAccount.trim())}&remark=${Uri.encodeComponent(finalRemark)}&pin=${Uri.encodeComponent(pin)}';
@@ -472,7 +472,7 @@ class AccountProvider extends ChangeNotifier {
     log("Bearer Token: ${_bearerToken != null ? 'Present' : 'Missing'}");
 
     try {
-      final url = '$BASE_URL/api/user/wallet';
+      const url = '$BASE_URL/api/user/wallet';
       log("Making request to: $url");
 
       final response = await http.get(
@@ -522,7 +522,7 @@ class AccountProvider extends ChangeNotifier {
     log("Bearer Token: ${_bearerToken != null ? 'Present' : 'Missing'}");
 
     try {
-      final url = '$BASE_URL/api/user/wallet/confirm/account';
+      const url = '$BASE_URL/api/user/wallet/confirm/account';
       log("Making verification request to: $url");
 
       final requestBody = {
@@ -584,7 +584,7 @@ class AccountProvider extends ChangeNotifier {
     log("Bearer Token: ${_bearerToken != null ? 'Present' : 'Missing'}");
 
     try {
-      final url = '$BASE_URL/api/user/wallet/transfer-wallet-bank';
+      const url = '$BASE_URL/api/user/wallet/transfer-wallet-bank';
       log("Making transfer request to: $url");
       
       final finalRemark = remark?.isNotEmpty == true ? remark! : 'Transfer to User';

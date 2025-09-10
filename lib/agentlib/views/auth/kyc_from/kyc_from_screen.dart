@@ -193,7 +193,7 @@ class KycFromScreen extends StatelessWidget {
               children: [
                 ...kycController.inputFields.map((element) {
                   return element;
-                }).toList(),
+                }),
                 verticalSpace(Dimensions.heightSize * 0.5),
               ],
             );
@@ -228,7 +228,7 @@ class KycFromScreen extends StatelessWidget {
                       fillColor: WidgetStateProperty.all(
                           Theme.of(context).primaryColor),
                       value: kycController.termsAndCondition.value,
-                      onChanged: kycController.termsAndCondition,
+                      onChanged: kycController.termsAndCondition.call,
                       side: WidgetStateBorderSide.resolveWith(
                         (states) => BorderSide(
                           width: 1.4,

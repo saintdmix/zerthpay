@@ -11,7 +11,7 @@ import 'package:qrpay/agentlib/utils/drawer_utils.dart';
 import 'package:qrpay/agentlib/views/others/custom_image_widget.dart';
 
 class CustomDrawer extends StatelessWidget {
-  CustomDrawer({Key? key}) : super(key: key);
+  CustomDrawer({super.key});
   final controller = Get.put(UpdateProfileController());
   final logOutController = Get.put(LogOutController());
 

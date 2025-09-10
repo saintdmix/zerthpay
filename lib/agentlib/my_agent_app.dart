@@ -11,7 +11,7 @@ import 'package:pusher_beams/pusher_beams.dart';
 import 'package:qrpay/agentlib/routes/routes.dart';
 
 class MyAgentApp extends StatefulWidget {
-  const MyAgentApp({Key? key}) : super(key: key);
+  const MyAgentApp({super.key});
 
   @override
   State<MyAgentApp> createState() => _MyAgentAppState();
@@ -58,7 +58,7 @@ class _MyAgentAppState extends State<MyAgentApp> with WidgetsBindingObserver {
         getPages: Routes.list,
         initialBinding: BindingsBuilder(
           () {
-            Get.put(AgentLanguageController());
+            
           },
         ),
         builder: (context, widget) {

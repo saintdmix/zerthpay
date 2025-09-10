@@ -48,7 +48,7 @@ class HPBottomNavBarScreen extends StatelessWidget {
         floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
         body: hpBottomNavBarController.selectedIndex.value == 1 ?
         SingleChildScrollView(
-          child: Container(
+          child: SizedBox(
             height: 790,
             child: hpBottomNavBarController
                   .page[hpBottomNavBarController.selectedIndex.value],
@@ -63,7 +63,7 @@ class HPBottomNavBarScreen extends StatelessWidget {
   buildHPBottomNavigationMenu(BuildContext context, HPNavbarController hpBottomNavBarController) {
     return BottomAppBar(
       color: Colors.white,
-     child: Container(
+     child: SizedBox(
        height: 107,
        child: Row(
          mainAxisAlignment: MainAxisAlignment.spaceEvenly,
@@ -73,28 +73,28 @@ class HPBottomNavBarScreen extends StatelessWidget {
                hpBottomNavBarController.selectedPage(0);
                },
              child: Image.asset('assets/hpcon/navIcon4.png', width: 24, height: 24,
-               color: hpBottomNavBarController.selectedIndex.value == 0 ? CustomColor.primaryLightColor : Color(0xffBDBDBD),),
+               color: hpBottomNavBarController.selectedIndex.value == 0 ? CustomColor.primaryLightColor : const Color(0xffBDBDBD),),
            ),
            InkWell(
              onTap: (){
       hpBottomNavBarController.selectedPage(1);
              },
              child: Image.asset('assets/hpcon/navIcon.png', width: 24, height: 24,
-               color: hpBottomNavBarController.selectedIndex.value == 1 ? CustomColor.primaryLightColor: Color(0xffBDBDBD),),
+               color: hpBottomNavBarController.selectedIndex.value == 1 ? CustomColor.primaryLightColor: const Color(0xffBDBDBD),),
            ),
            InkWell(
              onTap: (){
                hpBottomNavBarController.selectedPage(2);
              },
              child: Image.asset('assets/hpcon/navIcon2.png',width: 24, height: 24,
-               color: hpBottomNavBarController.selectedIndex.value == 2? CustomColor.primaryLightColor : Color(0xffBDBDBD),),
+               color: hpBottomNavBarController.selectedIndex.value == 2? CustomColor.primaryLightColor : const Color(0xffBDBDBD),),
            ),
            InkWell(
              onTap: (){
                hpBottomNavBarController.selectedPage(3);
              },
              child: Image.asset('assets/hpcon/navIcon5.png', width: 24, height: 24,
-               color: hpBottomNavBarController.selectedIndex.value == 3 ? CustomColor.primaryLightColor : Color(0xffBDBDBD),),
+               color: hpBottomNavBarController.selectedIndex.value == 3 ? CustomColor.primaryLightColor : const Color(0xffBDBDBD),),
            ),
          ],
        )

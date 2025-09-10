@@ -5,10 +5,12 @@ import 'package:get_storage/get_storage.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
+import 'package:get/get.dart';
 
 import 'backend/services/notification_service.dart';
 import 'backend/utils/network_check/dependency_injection.dart';
 import 'my_app.dart';
+import 'agentlib/language/language_controller.dart';
 
 
 Future<void> _firebaseMessagingBackgroundHandler(RemoteMessage message) async {
@@ -44,6 +46,7 @@ void main() async {
   // it can slow down startup. It's often better to handle network errors
   // as they occur rather than checking for connectivity upfront.
   InternetCheckDependencyInjection.init();
+  Get.put(AgentLanguageController());
   // main app
   runApp(const MyApp());
 }

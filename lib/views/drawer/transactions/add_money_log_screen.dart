@@ -180,7 +180,7 @@ class AddMoneyLogScreen extends StatelessWidget {
                   );
                 }
                 return const SizedBox.shrink();
-              }).toList(),
+              }),
             Obx(
               () => controller.isTatumConfirmLoading
                   ? const CustomLoadingAPI()

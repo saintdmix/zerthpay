@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
-import 'package:qrpay/Tsaro/components/c_elevated_button.dart';
 import 'package:qrpay/Tsaro/constants.dart';
 
 import '../../routes/routes.dart';

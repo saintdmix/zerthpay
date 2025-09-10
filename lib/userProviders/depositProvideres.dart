@@ -30,7 +30,7 @@ class DepositProvider with ChangeNotifier {
     notifyListeners();
 
     try {
-      final url = '${ApiEndpoint.staticAccount}';
+      final url = ApiEndpoint.staticAccount;
       print('Making request to: $url');
 
       final response = await http.post(

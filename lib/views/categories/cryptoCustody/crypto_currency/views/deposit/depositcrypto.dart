@@ -55,22 +55,22 @@ class Depositcryptoscreen extends StatelessWidget {
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  Icon(
+                  const Icon(
                     Icons.error_outline_rounded,
                     size: 48,
                     color: Colors.red,
                   ),
-                  SizedBox(height: 16),
+                  const SizedBox(height: 16),
                   Text(
                     'Error: ${cryptoProvider.error}',
-                    style: TextStyle(color: Colors.red),
+                    style: const TextStyle(color: Colors.red),
                     textAlign: TextAlign.center,
                   ),
-                  SizedBox(height: 16),
+                  const SizedBox(height: 16),
                   ElevatedButton(
                     onPressed: () =>
                         cryptoProvider.refreshData(LocalStorages.getToken()!, context),
-                    child: Text('Retry'),
+                    child: const Text('Retry'),
                   ),
                 ],
               ),
@@ -87,7 +87,7 @@ class Depositcryptoscreen extends StatelessWidget {
                     size: 48,
                     color: theme.colorScheme.onBackground.withOpacity(0.5),
                   ),
-                  SizedBox(height: 16),
+                  const SizedBox(height: 16),
                   Text(
                     'No cryptocurrencies available',
                     style: theme.brightness == Brightness.dark
@@ -183,7 +183,7 @@ class Depositcryptoscreen extends StatelessWidget {
                                             : CustomStyle
                                                 .lightHeading3TextStyle,
                                       ),
-                                      SizedBox(height: 4),
+                                      const SizedBox(height: 4),
                                       Text(
                                         'Balance: ${balance.toStringAsFixed(4)} $symbol',
                                         style: TextStyle(
@@ -208,7 +208,7 @@ class Depositcryptoscreen extends StatelessWidget {
                                         color: theme.colorScheme.onBackground,
                                       ),
                                     ),
-                                    SizedBox(height: 4),
+                                    const SizedBox(height: 4),
                                     Text(
                                       symbol,
                                       style: TextStyle(

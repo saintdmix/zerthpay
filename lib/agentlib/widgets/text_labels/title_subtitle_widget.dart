@@ -8,11 +8,10 @@ import 'title_heading1_widget.dart';
 
 class TitleSubTitleWidget extends StatelessWidget {
   const TitleSubTitleWidget(
-      {Key? key,
+      {super.key,
       required this.title,
       required this.subtitle,
-      this.crossAxisAlignment = CrossAxisAlignment.start})
-      : super(key: key);
+      this.crossAxisAlignment = CrossAxisAlignment.start});
   final String title, subtitle;
   final CrossAxisAlignment crossAxisAlignment;
 

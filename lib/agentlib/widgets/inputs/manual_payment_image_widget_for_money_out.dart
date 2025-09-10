@@ -13,8 +13,7 @@ File? imageFile;
 
 class ManualPaymentImageWidgetForMoneyOut extends StatelessWidget {
   ManualPaymentImageWidgetForMoneyOut(
-      {Key? key, required this.labelName, required this.fieldName})
-      : super(key: key);
+      {super.key, required this.labelName, required this.fieldName});
 
   final controller = Get.put(WithdrawController());
   final String labelName;

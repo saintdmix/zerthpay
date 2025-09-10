@@ -159,7 +159,7 @@ class _BankAccountScreenState extends State<BankAccountScreen> {
                                         Navigator.of(context).push(
                                             MaterialPageRoute(
                                                 builder: (_) =>
-                                                    VirtualAccountScreen()));
+                                                    const VirtualAccountScreen()));
 
                                         // profController.profileModel.data?.user
                                         //             .kycnfo.validationId ==
@@ -395,7 +395,7 @@ class _BankAccountScreenState extends State<BankAccountScreen> {
                                 Get.back();
                               },
                             )
-                          : SizedBox(),
+                          : const SizedBox(),
                       const SizedBox(height: 22),
                       InkWell(
                         onTap: () async {

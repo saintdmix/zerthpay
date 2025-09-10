@@ -18,10 +18,10 @@ class CryptoDepositScreen extends StatefulWidget {
   final MinimumAmountData minimumAmount;
 
   const CryptoDepositScreen({
-    Key? key,
+    super.key,
     required this.currency,
     required this.minimumAmount,
-  }) : super(key: key);
+  });
 
   @override
   _CryptoDepositScreenState createState() => _CryptoDepositScreenState();
@@ -206,7 +206,7 @@ class _CryptoDepositScreenState extends State<CryptoDepositScreen> {
                 SizedBox(height: Dimensions.heightSize),
                 TextFormField(
                   controller: _amountController,
-                  keyboardType: TextInputType.numberWithOptions(decimal: true),
+                  keyboardType: const TextInputType.numberWithOptions(decimal: true),
                   inputFormatters: [
                     FilteringTextInputFormatter.allow(RegExp(r'^\d+\.?\d{0,8}')),
                   ],
@@ -245,14 +245,14 @@ class _CryptoDepositScreenState extends State<CryptoDepositScreen> {
                     ),
                     errorBorder: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(Dimensions.radius),
-                      borderSide: BorderSide(
+                      borderSide: const BorderSide(
                         color: CustomColor.yellowColor,
                         width: 1,
                       ),
                     ),
                     focusedErrorBorder: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(Dimensions.radius),
-                      borderSide: BorderSide(
+                      borderSide: const BorderSide(
                         color: CustomColor.yellowColor,
                         width: 2,
                       ),
@@ -318,7 +318,7 @@ class _CryptoDepositScreenState extends State<CryptoDepositScreen> {
                     children: [
                       Row(
                         children: [
-                          Icon(
+                          const Icon(
                             Icons.info_outline,
                             color: CustomColor.yellowColor,
                             size: 20,
@@ -529,7 +529,7 @@ class _CryptoDepositScreenState extends State<CryptoDepositScreen> {
                     : CustomColor.primaryLightColor,
                 title: Row(
                   children: [
-                    Icon(
+                    const Icon(
                       Icons.check_circle,
                       color: Colors.green,
                       size: 30,
@@ -575,7 +575,7 @@ class _CryptoDepositScreenState extends State<CryptoDepositScreen> {
             },
           );
 
-          Timer(Duration(seconds: 2), () {
+          Timer(const Duration(seconds: 2), () {
             if (Navigator.canPop(context)) {
               Navigator.of(context).pop();
               _launchURL(checkoutUrl);
@@ -608,7 +608,7 @@ class _CryptoDepositScreenState extends State<CryptoDepositScreen> {
               : CustomColor.primaryLightColor,
           title: Row(
             children: [
-              Icon(
+              const Icon(
                 Icons.error_outline,
                 color: CustomColor.yellowColor,
                 size: 30,

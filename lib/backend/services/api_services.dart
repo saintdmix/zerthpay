@@ -208,7 +208,7 @@ class ApiServices {
         code: 200,
       );
 
-      log.e("this is the response after logging in ${mapResponse}");
+      log.e("this is the response after logging in $mapResponse");
       if (mapResponse != null) {
         LoginModel loginModel = LoginModel.fromJson(mapResponse);
         // CustomSnackBar.success(loginModel.message.success.first.toString());
@@ -1999,7 +1999,7 @@ class ApiServices {
         showResult: false,
       );
 
-      print("this is the responseeeeeee ${mapResponse}");
+      print("this is the responseeeeeee $mapResponse");
       // log("this is the response ${mapResponse}");
 
       if (mapResponse != null) {

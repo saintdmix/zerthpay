@@ -6,7 +6,7 @@ import 'back_button.dart';
 // custom appbar
 class PrimaryAppBar extends StatelessWidget implements PreferredSizeWidget {
   const PrimaryAppBar({
-    Key? key,
+    super.key,
     required this.appBar,
     required this.title,
     this.backgroundColor,
@@ -18,7 +18,7 @@ class PrimaryAppBar extends StatelessWidget implements PreferredSizeWidget {
     this.bottom,
     this.toolbarHeight,
     this.appbarSize,
-  }) : super(key: key);
+  });
 
   final Widget title;
   final AppBar appBar;

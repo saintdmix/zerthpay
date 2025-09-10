@@ -38,7 +38,7 @@ class _PdfViewerView extends State<PdfViewerView> {
               ),
               Row(
                 children: [
-                  SizedBox(width: 16),
+                  const SizedBox(width: 16),
                   Expanded(
                     child: PrimaryButton(
                       title: "Share",
@@ -48,14 +48,14 @@ class _PdfViewerView extends State<PdfViewerView> {
                       },
                     ),
                   ),
-                  SizedBox(width: 16),
+                  const SizedBox(width: 16),
                   Expanded(
                     child: PrimaryButton(
                       title: "Report",
                       onPressed: () {},
                     ),
                   ),
-                  SizedBox(width: 16),
+                  const SizedBox(width: 16),
                 ],
               ),
               SizedBox(

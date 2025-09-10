@@ -3,11 +3,10 @@ import 'package:qrpay/agentlib/widgets/text_labels/title_heading5_widget.dart';
 
 class LimitWithExchangeRateWidget extends StatelessWidget {
   const LimitWithExchangeRateWidget(
-      {Key? key,
+      {super.key,
       required this.fee,
       required this.limit,
-      required this.exchangeRate})
-      : super(key: key);
+      required this.exchangeRate});
   final String fee;
   final String limit;
   final String exchangeRate;

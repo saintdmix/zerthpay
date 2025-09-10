@@ -3,8 +3,6 @@
 import 'package:flutter/services.dart';
 import 'package:dotted_border/dotted_border.dart';
 import 'package:qrpay/agentlib/utils/basic_screen_imports.dart';
-import 'package:qrpay/agentlib/widgets/appbar/appbar_widget.dart';
-import 'package:qrpay/agentlib/widgets/buttons/primary_button.dart';
 import 'package:qrpay/backend/utils/custom_snackbar.dart';
 import 'package:qrpay/controller/referral/referral_controller.dart';
 import 'package:qrpay/routes/routes.dart';

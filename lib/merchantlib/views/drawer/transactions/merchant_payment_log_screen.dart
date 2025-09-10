@@ -13,8 +13,7 @@ import 'package:qrpay/merchantlib/widgets/bottom_navbar/transaction_history_widg
 import 'package:qrpay/merchantlib/widgets/others/expended_item_widget.dart';
 
 class MerchantPaymentLogScreen extends StatelessWidget {
-  const MerchantPaymentLogScreen({Key? key, required this.controller})
-      : super(key: key);
+  const MerchantPaymentLogScreen({super.key, required this.controller});
   final TransactionController controller;
 
   @override

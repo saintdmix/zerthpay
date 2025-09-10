@@ -24,6 +24,8 @@ import '../merchantlib/utils/strings.dart';
 
 class HolypayDashboard extends StatelessWidget {
   final controller = Get.put(DashBoardController());
+
+  HolypayDashboard({super.key});
   @override
   Widget build(BuildContext context) {
         return StreamBuilder<DashboardModel>(

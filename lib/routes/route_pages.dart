@@ -339,7 +339,7 @@ class RoutePageList {
     ),
     GetPage(
       name: Routes.billPayPreviewScreen,
-      page: () => BillPayPreviewScreen(),
+      page: () => const BillPayPreviewScreen(),
     ),
     GetPage(
       name: Routes.makePaymentQRCodeScreen,
@@ -425,7 +425,7 @@ class RoutePageList {
     ),
     GetPage(
       name: Routes.updateKycScreen,
-      page: () => UpdateKycScreenn(),
+      page: () => const UpdateKycScreenn(),
     ),
     GetPage(
       name: Routes.enable2FaScreen,

@@ -2,8 +2,7 @@ import 'package:qrpay/agentlib/utils/basic_screen_imports.dart';
 import 'package:qrpay/agentlib/widgets/text_labels/title_heading5_widget.dart';
 
 class LimitWidget extends StatelessWidget {
-  const LimitWidget({Key? key, required this.fee, required this.limit})
-      : super(key: key);
+  const LimitWidget({super.key, required this.fee, required this.limit});
   final String fee;
   final String limit;
 

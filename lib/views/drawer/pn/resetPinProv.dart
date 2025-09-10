@@ -9,10 +9,10 @@ class PinInputFieldWidget extends StatelessWidget {
   final String? value;
 
   const PinInputFieldWidget({
-    Key? key,
+    super.key,
     required this.onChanged,
     this.value,
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -52,7 +52,7 @@ class PinInputFieldWidget extends StatelessWidget {
 // screens/change_pin_screen.dart
 
 class ResetPinPage extends StatelessWidget {
-  ResetPinPage({Key? key}) : super(key: key);
+  ResetPinPage({super.key});
 
   final _formKey = GlobalKey<FormState>();
 

@@ -4,9 +4,9 @@ import 'package:qrpay/agentlib/utils/dimensions.dart';
 
 class CustomLoadingAPI extends StatelessWidget {
   const CustomLoadingAPI({
-    Key? key,
+    super.key,
     this.colors,
-  }) : super(key: key);
+  });
   final Color? colors;
 
   @override

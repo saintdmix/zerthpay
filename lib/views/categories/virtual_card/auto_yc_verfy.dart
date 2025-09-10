@@ -91,7 +91,7 @@ class AutoKycScreen extends StatelessWidget {
       child: Column(
         crossAxisAlignment: crossStart,
         children: [
-          Text(
+          const Text(
             'In order to proceed kindly verify your id and also ensure your account is funded as a fee is required for the verification',
             style: TextStyle(fontSize: 14, fontWeight: FontWeight.w500),
           ),
@@ -102,13 +102,13 @@ class AutoKycScreen extends StatelessWidget {
             controller: kycController.idNumberController,
           ),
           verticalSpace(Dimensions.heightSize * 0.9),
-          TitleHeading4Widget(
+          const TitleHeading4Widget(
             text: 'ID Type',
             fontWeight: FontWeight.w600,
           ),
           verticalSpace(Dimensions.heightSize * 0.9),
           InputDropDown(
-            itemsList: ["BVN", "NIN"],
+            itemsList: const ["BVN", "NIN"],
             selectMethod: kycController.selectedIDType,
             onChanged: (v) => kycController.selectedIDType.value = v!,
           ),

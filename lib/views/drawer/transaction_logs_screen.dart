@@ -31,7 +31,7 @@ import 'transactions/virtual_card_log_screen.dart';
 import 'transactions/withdraw_log_screen.dart';
 
 class TransactionLogScreen extends StatefulWidget {
-  TransactionLogScreen({super.key});
+  const TransactionLogScreen({super.key});
 
   @override
   State<TransactionLogScreen> createState() => _TransactionLogScreenState();

@@ -329,7 +329,7 @@ class SignInController extends GetxController {
   Future<LoginModel?> loginProcess() async {
     _isLoading.value = true;
     update();
-    print("this is the fcm token being passsed  ${fcmToken}");
+    print("this is the fcm token being passsed  $fcmToken");
 
     print("this is the fcm platform type beinf gpassed ${_getPlatformType()}");
     try {

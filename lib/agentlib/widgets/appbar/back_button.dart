@@ -6,7 +6,7 @@ import 'package:qrpay/agentlib/utils/dimensions.dart';
 import 'package:qrpay/agentlib/views/others/custom_image_widget.dart';
 
 class BackButtonWidget extends StatelessWidget {
-  const BackButtonWidget({Key? key, this.onTap}) : super(key: key);
+  const BackButtonWidget({super.key, this.onTap});
 
   final VoidCallback? onTap;
 

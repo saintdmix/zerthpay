@@ -14,7 +14,7 @@ import '../../widgets/drawer/drawer_widget.dart';
 import '../../widgets/text_labels/title_heading4_widget.dart';
 
 class BottomNavBarScreen extends StatefulWidget {
-  BottomNavBarScreen({super.key});
+  const BottomNavBarScreen({super.key});
 
   @override
   State<BottomNavBarScreen> createState() => _BottomNavBarScreenState();

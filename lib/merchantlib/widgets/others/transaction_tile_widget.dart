@@ -10,7 +10,7 @@ import 'package:qrpay/merchantlib/widgets/text_labels/custom_title_heading_widge
 
 class TransactionItemTileWidget extends StatelessWidget {
   const TransactionItemTileWidget(
-      {Key? key,
+      {super.key,
       required this.title,
       this.value = "",
       this.richText = "",
@@ -19,8 +19,7 @@ class TransactionItemTileWidget extends StatelessWidget {
       this.richText2 = "",
       this.onTap,
       this.valueColor,
-      this.textWrap = false})
-      : super(key: key);
+      this.textWrap = false});
 
   final String title, value, richText, richText2, statusText;
   final Color? color;

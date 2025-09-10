@@ -28,12 +28,12 @@ class _RecieveCryptoState extends State<RecieveCrypto> {
                   ListTile(
                     leading: InkWell(
                       onTap: () => Get.back(),
-                      child: Icon(
+                      child: const Icon(
                         Icons.arrow_drop_down,
                         color: Appcolor.textcolor,
                       ),
                     ),
-                    title: Text(
+                    title: const Text(
                       'Recieve Crypto',
                       style: TextStyle(
                         fontWeight: FontWeight.w700,
@@ -46,7 +46,7 @@ class _RecieveCryptoState extends State<RecieveCrypto> {
                       autocorrect: true,
                       decoration: InputDecoration(
                         hintText: 'Search',
-                        prefixIcon: Icon(Icons.search),
+                        prefixIcon: const Icon(Icons.search),
                         isDense: true,
                         fillColor: const Color.fromARGB(213, 184, 182, 182),
                         filled: true,
@@ -77,9 +77,9 @@ class _RecieveCryptoState extends State<RecieveCrypto> {
                     Column(
                       children: List.generate(appdatalist.length, (index) {
                         return ListTile(
-                          contentPadding: EdgeInsets.all(0),
+                          contentPadding: const EdgeInsets.all(0),
                           minVerticalPadding: 0,
-                          trailing: Column(
+                          trailing: const Column(
                             crossAxisAlignment: CrossAxisAlignment.end,
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: [],
@@ -89,7 +89,7 @@ class _RecieveCryptoState extends State<RecieveCrypto> {
                             children: [
                               Text(
                                 appdatalist[index]['crypto'],
-                                style: TextStyle(fontWeight: FontWeight.w600),
+                                style: const TextStyle(fontWeight: FontWeight.w600),
                               ),
                               Text(
                                 appdatalist[index]['price'],

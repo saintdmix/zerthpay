@@ -48,7 +48,7 @@ class _SignInScreenState extends State<SignInScreen> {
   final forgotPasswordFormKey = GlobalKey<FormState>();
 
   final fingerprintController = Get.put(AgentFingerprintController());
-  final languageController = Get.put(AgentLanguageController());
+  final languageController = Get.find<AgentLanguageController>();
 
   @override
   Widget build(BuildContext context) {

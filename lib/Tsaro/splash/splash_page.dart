@@ -1,10 +1,7 @@
-import 'package:flutter/material.dart';
-import 'package:get/get.dart';
 import 'package:qrpay/agentlib/utils/basic_screen_imports.dart';
 import 'package:qrpay/controller/app_settings/app_settings_controller.dart';
 import 'package:qrpay/language/language_controller.dart';
 
-import '../../routes/routes.dart';
 
 
 class SplashPage extends StatefulWidget {

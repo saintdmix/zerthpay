@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:qrpay/agentlib/utils/basic_screen_imports.dart';
 
 class TransferTutorialScreen extends StatelessWidget {
-  const TransferTutorialScreen({Key? key}) : super(key: key);
+  const TransferTutorialScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -255,7 +255,7 @@ class TransferTutorialScreen extends StatelessWidget {
                 ),
               ],
             ),
-          )).toList(),
+          )),
           
           const SizedBox(height: 16),
           
@@ -308,7 +308,7 @@ class TransferTutorialScreen extends StatelessWidget {
                 ],
               ),
             );
-          }).toList(),
+          }),
         ],
       ),
     );

@@ -382,8 +382,46 @@ class _NgnInsuranceWidgetState extends State<NgnInsuranceWidget> {
             provider.isPurchaseLoading
                 ? const Center(child: CustomLoadingAPI())
                 : PrimaryButton(
-                    title: "Purchase Insurance",
-                    onPressed: _isFormValid() ? () => _showPinBottomSheet(context, widget.insuranceProvider) : () {},
+                    title: "Purchase Insurance".tr,
+                    onPressed: _isFormValid()
+                        ? () {
+                            final insuranceData = provider.insuranceData!;
+                            final selectedPackageObj =
+                                provider.insurancePackages.firstWhere(
+                              (p) =>
+                                  "${p.name} - ₦${p.variationAmount}" ==
+                                  selectedPackage,
+                            );
+                            final selectedVehicleMakeObj =
+                                insuranceData.vehicleMakes.firstWhere(
+                              (m) => m.vehicleMakeName == selectedVehicleMake,
+                            );
+                            final selectedVehicleModelObj =
+                                provider.vehicleModels.firstWhere(
+                              (m) => m.vehicleModelName == selectedVehicleModel,
+                            );
+                            final selectedColorObj =
+                                insuranceData.colors.firstWhere(
+                              (c) => c.colourName == selectedColor,
+                            );
+                            final selectedStateObj =
+                                insuranceData.states.firstWhere(
+                              (s) => s.stateName == selectedState,
+                            );
+                            final selectedLgaObj = provider.lgas.firstWhere(
+                              (l) => l.lgaName == selectedLga,
+                            );
+                            _showPinBottomSheet(context, provider,
+                                packageCode: selectedPackageObj.variationCode,
+                                vehicleMakeCode:
+                                    selectedVehicleMakeObj.vehicleMakeCode,
+                                vehicleModelCode:
+                                    selectedVehicleModelObj.vehicleModelCode,
+                                colorCode: selectedColorObj.colourCode,
+                                stateCode: selectedStateObj.stateCode,
+                                lgaCode: selectedLgaObj.lgaCode);
+                          }
+                        : () {},
                     borderWidth: 1.75,
                   ),
                 
@@ -410,44 +448,30 @@ class _NgnInsuranceWidgetState extends State<NgnInsuranceWidget> {
         selectedLga != null;
   }
 
-  void _purchaseInsurance(InsuranceProvider provider) async {
-    final insuranceData = provider.insuranceData!;
-
-    // Get the selected values
-    final selectedPackageObj = provider.insurancePackages.firstWhere(
-      (p) => "${p.name} - ₦${p.variationAmount}" == selectedPackage,
-    );
-    final selectedVehicleMakeObj = insuranceData.vehicleMakes.firstWhere(
-      (m) => m.vehicleMakeName == selectedVehicleMake,
-    );
-    final selectedVehicleModelObj = provider.vehicleModels.firstWhere(
-      (m) => m.vehicleModelName == selectedVehicleModel,
-    );
-    final selectedColorObj = insuranceData.colors.firstWhere(
-      (c) => c.colourName == selectedColor,
-    );
-    final selectedStateObj = insuranceData.states.firstWhere(
-      (s) => s.stateName == selectedState,
-    );
-    final selectedLgaObj = provider.lgas.firstWhere(
-      (l) => l.lgaName == selectedLga,
-    );
-
+  void _purchaseInsurance(InsuranceProvider provider,
+      {required String packageCode,
+      required String vehicleMakeCode,
+      required String vehicleModelCode,
+      required String colorCode,
+      required String stateCode,
+      required String lgaCode,
+      required String pin}) async {
     final result = await provider.purchaseInsurance(
       billType: 'ui-insure',
       phone: widget.phoneNumberController.text,
-      packageCode: selectedPackageObj.variationCode,
+      packageCode: packageCode,
       insuredName: insuredNameController.text,
       chasisNumber: chasisNumberController.text,
       plateNumber: plateNumberController.text,
-      vehicleMake: selectedVehicleMakeObj.vehicleMakeCode,
-      vehicleModel: selectedVehicleModelObj.vehicleModelCode,
-      vehicleColor: selectedColorObj.colourCode,
+      vehicleMake: vehicleMakeCode,
+      vehicleModel: vehicleModelCode,
+      vehicleColor: colorCode,
       yearOfMake: yearOfMakeController.text,
-      state: selectedStateObj.stateCode,
-      lga: selectedLgaObj.lgaCode,
+      state: stateCode,
+      lga: lgaCode,
       email: widget.emailController.text,
       amount: selectedAmount,
+      pin: pin,
     );
 
     if (result != null) {
@@ -473,14 +497,20 @@ class _NgnInsuranceWidgetState extends State<NgnInsuranceWidget> {
     }
   }
 
-  void _showPinBottomSheet(BuildContext context, InsuranceProvider provider) {
+  void _showPinBottomSheet(BuildContext context, InsuranceProvider provider,
+      {required String packageCode,
+      required String vehicleMakeCode,
+      required String vehicleModelCode,
+      required String colorCode,
+      required String stateCode,
+      required String lgaCode}) {
     showModalBottomSheet(
       context: context,
       isScrollControlled: true,
-      builder: (BuildContext context) {
+      builder: (BuildContext bottomSheetContext) {
         return Padding(
           padding: EdgeInsets.only(
-            bottom: MediaQuery.of(context).viewInsets.bottom,
+            bottom: MediaQuery.of(bottomSheetContext).viewInsets.bottom,
             left: Dimensions.paddingSize,
             right: Dimensions.paddingSize,
             top: Dimensions.paddingSize,
@@ -541,8 +571,15 @@ class _NgnInsuranceWidgetState extends State<NgnInsuranceWidget> {
                 title: "Complete Purchase",
                 onPressed: () async {
                   if (_pin.length == 4) {
-                    Navigator.pop(context);
-                    _purchaseInsurance(provider);
+                    Navigator.pop(bottomSheetContext);
+                    _purchaseInsurance(provider,
+                        packageCode: packageCode,
+                        vehicleMakeCode: vehicleMakeCode,
+                        vehicleModelCode: vehicleModelCode,
+                        colorCode: colorCode,
+                        stateCode: stateCode,
+                        lgaCode: lgaCode,
+                        pin: _pin);
                   }
                 },
               ),

@@ -1,7 +1,5 @@
-import 'dart:io';
 import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
-import 'package:qrpay/backend/services/api_endpoint.dart';
 
 class IDVerificationController extends GetxController {
   final ImagePicker _picker = ImagePicker();

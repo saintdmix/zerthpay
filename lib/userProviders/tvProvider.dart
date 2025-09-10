@@ -109,12 +109,12 @@ class TvSubscriptionProvider extends ChangeNotifier {
   Map<String, String> get _headers => {
         'Content-Type': 'application/json',
         'Accept': 'application/json',
-        if (_accessToken != null) 'Authorization': 'Bearer $_accessToken',
+        'Authorization': 'Bearer $_accessToken',
       };
 
   Map<String, String> get _formHeaders => {
         'Accept': 'application/json',
-        if (_accessToken != null) 'Authorization': 'Bearer $_accessToken',
+        'Authorization': 'Bearer $_accessToken',
       };
 
   // Get TV Providers
@@ -237,6 +237,7 @@ class TvSubscriptionProvider extends ChangeNotifier {
     required String bundle,
     required String amount,
     required String cardNumber,
+    required String pin,
   }) async {
     _isSubscribeLoading = true;
     _errorMessage = null;
@@ -255,21 +256,21 @@ class TvSubscriptionProvider extends ChangeNotifier {
       request.fields['bundle'] = bundle;
       request.fields['amount'] = amount;
       request.fields['cardNumber'] = cardNumber;
+      request.fields['pin'] = pin;
 
       final streamedResponse = await request.send();
       final response = await http.Response.fromStream(streamedResponse);
 
-      print("this is th eresoponse  of tv ${json.decode(response.body)}"); 
       if (response.statusCode == 200) {
         final data = json.decode(response.body);
-        _successMessage =
+        _successMessage = data['message']?['success']?.first ??
             'Subscription successful';
         _errorMessage = null;
         return true;
       } else {
         final errorData = json.decode(response.body);
-        _errorMessage =
-           'Subscription failed';
+        _errorMessage = errorData['message']?['error']?.first ??
+            'Subscription failed';
         return false;
       }
     } catch (e) {

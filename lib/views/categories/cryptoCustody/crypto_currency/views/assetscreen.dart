@@ -1,25 +1,15 @@
-import 'package:flutter/material.dart';
 import 'package:qrpay/utils/basic_screen_imports.dart';
-import 'package:qrpay/views/categories/cryptoCustody/crypto_currency/constants/colors.dart';
-import 'package:qrpay/views/categories/cryptoCustody/crypto_currency/constants/colors.dart';
-import 'package:qrpay/views/categories/cryptoCustody/crypto_currency/constants/data.dart';
-import 'package:qrpay/views/categories/cryptoCustody/crypto_currency/constants/images.dart';
-import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:qrpay/views/categories/cryptoCustody/provider/cryptoProv.dart';
 // Import your CryptoProvider and other necessary files
 // import 'your_crypto_provider.dart';
 // import 'your_app_colors.dart';
-import 'package:flutter/material.dart';
-import 'package:provider/provider.dart';
 // Import your CryptoProvider and other necessary files
 // import 'your_crypto_provider.dart';
 // import 'your_app_colors.dart';
 // import 'custom_style.dart';
 // import 'custom_color.dart';
 // import 'dimensions.dart';
-import 'package:flutter/material.dart';
-import 'package:provider/provider.dart';
 // Import your CryptoProvider and other necessary files
 // import 'your_crypto_provider.dart';
 // import 'your_app_colors.dart';

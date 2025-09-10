@@ -1,19 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:qrpay/controller/navbar/navbar_controller.dart';
-import 'package:qrpay/custom_assets/assets.gen.dart';
-import 'package:qrpay/holypay/controller/hpnavbar_controller.dart';
 import 'package:qrpay/paycom/controller/pcnavbar_controller.dart';
-import 'package:qrpay/routes/routes.dart';
-import 'package:qrpay/views/others/custom_image_widget.dart';
-import 'package:qrpay/widgets/logo/basic_logo_widget.dart';
 
-import '../../language/english.dart';
-import '../../utils/custom_color.dart';
-import '../../utils/dimensions.dart';
-import '../../widgets/bottom_navbar/bottom_navber.dart';
-import '../../widgets/drawer/drawer_widget.dart';
-import '../../widgets/text_labels/title_heading4_widget.dart';
 
 class PCBottomNavBarScreen extends StatelessWidget {
   final pcBottomNavBarController = Get.put(PCNavbarController(), permanent: false);

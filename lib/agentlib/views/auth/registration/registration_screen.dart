@@ -24,7 +24,7 @@ class RegistrationScreen extends StatelessWidget {
 
   final _signUpFormKey = GlobalKey<FormState>();
   final controller = Get.put(RegistrationController());
-  final languageController = Get.put(AgentLanguageController());
+  final languageController = Get.find<AgentLanguageController>();
 
   @override
   Widget build(BuildContext context) {

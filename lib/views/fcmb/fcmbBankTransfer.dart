@@ -8,7 +8,7 @@ import 'package:qrpay/routes/routes.dart';
 import 'package:get/get.dart';
 
 class BankTransferScreen extends StatefulWidget {
-  const BankTransferScreen({Key? key}) : super(key: key);
+  const BankTransferScreen({super.key});
 
   @override
   _BankTransferScreenState createState() => _BankTransferScreenState();
@@ -376,9 +376,9 @@ void _filterBanks() {
               ),
               child: Row(
                 children: [
-                  Icon(
+                  const Icon(
                     Icons.account_balance,
-                    color: const Color(0xFF00D4B4),
+                    color: Color(0xFF00D4B4),
                     size: 20,
                   ),
                   const SizedBox(width: 12),
@@ -457,9 +457,9 @@ void _filterBanks() {
                 fontWeight: FontWeight.w500,
               ),
               decoration: InputDecoration(
-                prefixIcon: Icon(
+                prefixIcon: const Icon(
                   Icons.account_box,
-                  color: const Color(0xFF00D4B4),
+                  color: Color(0xFF00D4B4),
                   size: 20,
                 ),
                 suffixIcon: _isVerifyingAccount
@@ -680,9 +680,9 @@ void _filterBanks() {
                 fontSize: 16,
               ),
               decoration: InputDecoration(
-                prefixIcon: Icon(
+                prefixIcon: const Icon(
                   Icons.message_outlined,
-                  color: const Color(0xFF00D4B4),
+                  color: Color(0xFF00D4B4),
                   size: 20,
                 ),
                 hintText: 'Enter transfer description',
@@ -831,9 +831,9 @@ void _filterBanks() {
                             fontSize: 16,
                           ),
                           decoration: InputDecoration(
-                            prefixIcon: Icon(
+                            prefixIcon: const Icon(
                               Icons.search,
-                              color: const Color(0xFF00D4B4),
+                              color: Color(0xFF00D4B4),
                               size: 20,
                             ),
                             hintText: 'Search banks...',
@@ -986,7 +986,7 @@ void _showPinBottomSheet() {
               ),
             ),
             const SizedBox(height: 40),
-            Container(
+            SizedBox(
               width: double.infinity,
               child: ElevatedButton(
                 style: ElevatedButton.styleFrom(
