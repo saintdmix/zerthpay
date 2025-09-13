@@ -61,7 +61,7 @@ class FCMBTransferExplanationScreen extends StatelessWidget {
                 ),
                 verticalSpace(Dimensions.heightSize),
                 Text(
-                  "To transfer money to other Nigerian banks, you must first transfer your funds to your FCMB wallet. This is a required step to ensure secure and instant transfers.",
+                  "To transfer money to other Nigerian banks, you must first transfer your funds to your FCMB MFB wallet. This is a required step to ensure secure and instant transfers.",
                   style: TextStyle(
                     color: Colors.blue.shade700,
                     fontSize: Dimensions.headingTextSize5,
@@ -69,7 +69,7 @@ class FCMBTransferExplanationScreen extends StatelessWidget {
                 ),
                 verticalSpace(Dimensions.heightSize),
                 Text(
-                  "Once your money is in your FCMB wallet, you can then transfer it to any Nigerian bank account of your choice.",
+                  "Once your money is in your FCMB MFB wallet, you can then transfer it to any Nigerian bank account of your choice.",
                   style: TextStyle(
                     color: Colors.blue.shade700,
                     fontSize: Dimensions.headingTextSize5,
@@ -80,7 +80,7 @@ class FCMBTransferExplanationScreen extends StatelessWidget {
           ),
           verticalSpace(Dimensions.heightSize * 3),
           PrimaryButton(
-            title: "Proceed to FCMB Wallet",
+            title: "Proceed to FCMB MFB Wallet",
             onPressed: () => _proceedToWallet(context),
           ),
           verticalSpace(Dimensions.heightSize * 2),
@@ -114,9 +114,9 @@ class FCMBTransferExplanationScreen extends StatelessWidget {
       barrierDismissible: false,
       builder: (BuildContext context) {
         return AlertDialog(
-          title: const Text("FCMB Wallet Required"),
+          title: const Text("FCMB MFB Account Required"),
           content: const Text(
-            "You need to create an FCMB wallet account before you can transfer money. Would you like to create one now?",
+            "You need to create an FCMB MFB bank account before you can transfer money. Would you like to create one now?",
           ),
           actions: [
             TextButton(

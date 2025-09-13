@@ -201,7 +201,7 @@ class _ZerthPayTransferScreenState extends State<ZerthPayTransferScreen>
           ),
           const SizedBox(height: 8),
           Text(
-            'Send money instantly to another ZerthPay user',
+            'Send money instantly to your ZERTH Pay wallet',
             textAlign: TextAlign.center,
             style: TextStyle(
               color: Colors.white.withOpacity(0.8),

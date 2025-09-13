@@ -341,7 +341,7 @@ void _showTransferOptions() {
           _buildTransferOption(
             icon: Icons.account_balance_wallet_rounded,
             title: 'ZerthPay Wallet',
-            subtitle: 'Transfer to another ZerthPay user',
+            subtitle: 'Move Funds into your ZERTH Pay NGN Wallet',
             onTap: () {
               Navigator.pop(context);
               _navigateToTransferScreen('zerthpay');
@@ -351,7 +351,7 @@ void _showTransferOptions() {
           _buildTransferOption(
             icon: Icons.swap_horiz,
             title: 'FCMB to FCMB',
-            subtitle: 'Transfer to another FCMB account',
+            subtitle: 'Send Money to another FCMB MFB Account',
             onTap: () {
               Navigator.pop(context);
               _navigateToTransferScreen('fcmb');
@@ -361,7 +361,7 @@ void _showTransferOptions() {
           _buildTransferOption(
             icon: Icons.account_balance_rounded,
             title: 'Other Banks',
-            subtitle: 'Transfer to any Nigerian bank',
+            subtitle: 'Send Funds to Any Other Bank Account',
             onTap: () {
               Navigator.pop(context);
               _navigateToTransferScreen('bank');

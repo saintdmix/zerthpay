@@ -89,7 +89,7 @@ class _TransactionLogScreenState extends State<TransactionLogScreen>
       () => Text(
         languageController.getTranslation(text),
         textAlign: TextAlign.center,
-        maxLines: 2,
+        maxLines: 1,
         overflow: TextOverflow.ellipsis,
         style: (isSelected
                 ? CustomStyle.lightHeading4TextStyle
@@ -97,7 +97,7 @@ class _TransactionLogScreenState extends State<TransactionLogScreen>
                     color: CustomColor.primaryLightTextColor,
                   ))
             .copyWith(
-          fontSize: Dimensions.headingTextSize5,
+          fontSize: Dimensions.headingTextSize6,
           fontWeight: isSelected ? FontWeight.w600 : FontWeight.normal,
         ),
       ),
@@ -195,7 +195,7 @@ class _TransactionLogScreenState extends State<TransactionLogScreen>
                 color: isSelected
                     ? CustomColor.primaryLightColor
                     : Colors.transparent,
-                borderRadius: BorderRadius.circular(Dimensions.radius * 2),
+                borderRadius: BorderRadius.circular(Dimensions.radius * 1),
                 border: Border.all(
                   color: isSelected
                       ? CustomColor.primaryLightColor
