@@ -74,7 +74,7 @@ class AccountProvider extends ChangeNotifier {
     setError(null);
 
     try {
-      const url = '$BASE_URL/api/create-zerthpay-wallet';
+      const url = '$BASE_URL/api/create-fcmb-wallet';
       final requestBody = {'dob': dob};
       
       print("Making request to: $url");
